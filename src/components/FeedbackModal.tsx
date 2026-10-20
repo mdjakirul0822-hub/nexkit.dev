@@ -55,8 +55,14 @@ export function FeedbackModal() {
 
       {/* Feedback Modal */}
       {isOpen && (
-        <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/80 backdrop-blur-md animate-in fade-in duration-200">
-          <div className="relative w-full max-w-md rounded-2xl border border-white/10 bg-[#090b12] p-6 shadow-2xl overflow-hidden">
+        <div
+          onClick={() => setIsOpen(false)}
+          className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/80 backdrop-blur-md animate-in fade-in duration-200"
+        >
+          <div
+            onClick={(e) => e.stopPropagation()}
+            className="relative w-full max-w-md rounded-2xl border border-white/10 bg-[#090b12] p-6 shadow-2xl overflow-hidden"
+          >
             <button
               onClick={() => setIsOpen(false)}
               className="absolute top-4 right-4 p-1.5 rounded-lg text-slate-500 hover:text-white bg-slate-800/60 transition-colors"

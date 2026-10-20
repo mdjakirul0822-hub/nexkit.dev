@@ -41,8 +41,14 @@ export function CommandPalette({ isOpen, onClose, onSelectTool }: CommandPalette
   });
 
   return (
-    <div className="fixed inset-0 z-50 flex items-start justify-center pt-20 px-4 bg-black/75 backdrop-blur-md animate-in fade-in duration-200">
-      <div className="w-full max-w-xl rounded-2xl border border-white/10 bg-[#090b12] shadow-2xl overflow-hidden">
+    <div
+      onClick={onClose}
+      className="fixed inset-0 z-50 flex items-start justify-center pt-20 px-4 bg-black/75 backdrop-blur-md animate-in fade-in duration-200"
+    >
+      <div
+        onClick={(e) => e.stopPropagation()}
+        className="w-full max-w-xl rounded-2xl border border-white/10 bg-[#090b12] shadow-2xl overflow-hidden"
+      >
         {/* Search Input Bar */}
         <div className="p-4 border-b border-white/5 flex items-center gap-3">
           <Search className="w-5 h-5 text-cyan-400 shrink-0" />

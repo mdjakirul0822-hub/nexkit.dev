@@ -16,7 +16,7 @@ export function AutonixToolsGrid({ onSelectTool, onOpenCommand }: AutonixToolsGr
   const [search, setSearch] = useState('');
 
   const categories = [
-    { id: 'all', label: 'All Tools (27)' },
+    { id: 'all', label: `All Tools (${TOOLS.length})` },
     { id: 'ai-schemas', label: 'AI & Agent Workflows' },
     { id: 'security-code', label: 'Security & Code' },
     { id: 'web-devops', label: 'Web & DevOps' },
