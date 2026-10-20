@@ -31,9 +31,9 @@ export function ToolFaqSection({ tool }: ToolFaqSectionProps) {
   ];
 
   return (
-    <section className="mt-12 rounded-2xl border border-white/10 bg-[#090b12] p-6 sm:p-8">
-      <div className="flex items-center gap-2 mb-6 text-slate-200">
-        <HelpCircle className="w-5 h-5 text-cyan-400" />
+    <section className="mt-12 rounded-3xl border border-[#e5e4df] bg-white p-6 sm:p-8 shadow-xs">
+      <div className="flex items-center gap-2 mb-6 text-[#111827]">
+        <HelpCircle className="w-5 h-5 text-[#ff5722]" />
         <h3 className="text-lg font-bold">Frequently Asked Questions</h3>
       </div>
 
@@ -43,22 +43,22 @@ export function ToolFaqSection({ tool }: ToolFaqSectionProps) {
           return (
             <div
               key={idx}
-              className="rounded-xl border border-white/5 bg-slate-900/60 overflow-hidden transition-all"
+              className="rounded-2xl border border-[#e5e4df] bg-[#faf9f6] overflow-hidden transition-all"
             >
               <button
                 onClick={() => setOpenIdx(isOpen ? null : idx)}
-                className="w-full p-4 text-left flex items-center justify-between gap-4 text-xs sm:text-sm font-semibold text-slate-200 hover:text-cyan-300 transition-colors"
+                className="w-full p-4 text-left flex items-center justify-between gap-4 text-xs sm:text-sm font-semibold text-[#111827] hover:text-[#ff5722] transition-colors"
               >
                 <span>{faq.q}</span>
                 <ChevronDown
                   className={`w-4 h-4 text-slate-400 shrink-0 transition-transform duration-200 ${
-                    isOpen ? 'rotate-180 text-cyan-400' : ''
+                    isOpen ? 'rotate-180 text-[#ff5722]' : ''
                   }`}
                 />
               </button>
 
               {isOpen && (
-                <div className="px-4 pb-4 pt-1 text-xs text-slate-400 leading-relaxed font-sans border-t border-white/[0.04]">
+                <div className="px-4 pb-4 pt-1 text-xs text-slate-600 leading-relaxed font-sans border-t border-[#e5e4df]">
                   {faq.a}
                 </div>
               )}

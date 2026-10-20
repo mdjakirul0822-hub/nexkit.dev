@@ -31,19 +31,19 @@ export function AutonixNavbar({ onOpenCommand }: AutonixNavbarProps) {
 
           {/* Center Links matching video */}
           <nav className="hidden md:flex items-center gap-7 text-[13px] font-medium text-slate-600">
-            <a href="#solutions" className="hover:text-[#111827] transition-colors">
+            <Link href="/#solutions" className="hover:text-[#111827] transition-colors">
               Solutions
-            </a>
-            <a href="#features" className="hover:text-[#111827] transition-colors">
+            </Link>
+            <Link href="/#features" className="hover:text-[#111827] transition-colors">
               Features
-            </a>
-            <a href="#command-center" className="hover:text-[#111827] transition-colors">
+            </Link>
+            <Link href="/#command-center" className="hover:text-[#111827] transition-colors">
               Command Center
-            </a>
-            <a href="#tools" className="hover:text-[#111827] transition-colors flex items-center gap-1 text-[#ff5722]">
+            </Link>
+            <Link href="/#tools" className="hover:text-[#111827] transition-colors flex items-center gap-1 text-[#ff5722]">
               <Sparkles className="w-3.5 h-3.5" />
               <span>26 Tools</span>
-            </a>
+            </Link>
             <a
               href="https://nexvoro.tech"
               target="_blank"
@@ -73,20 +73,20 @@ export function AutonixNavbar({ onOpenCommand }: AutonixNavbarProps) {
             </button>
           )}
 
-          <a
-            href="#tools"
+          <Link
+            href="/#tools"
             className="text-xs font-semibold text-slate-600 hover:text-[#111827] transition-colors px-2 py-1"
           >
             100% Free
-          </a>
+          </Link>
 
           {/* Black Pill Button matching video */}
-          <a
-            href="#tools"
+          <Link
+            href="/#tools"
             className="inline-flex items-center justify-center px-4 py-2 rounded-full bg-[#111827] text-white text-xs font-semibold hover:bg-black transition-all shadow-sm hover:shadow"
           >
             Start Free
-          </a>
+          </Link>
         </div>
       </div>
     </header>

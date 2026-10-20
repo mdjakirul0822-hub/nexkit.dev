@@ -1,7 +1,8 @@
 "use client";
 
 import React, { useState } from 'react';
-import { Search, ArrowRight, ShieldCheck } from 'lucide-react';
+import Link from 'next/link';
+import { Search, ArrowRight, ShieldCheck, ExternalLink } from 'lucide-react';
 import { TOOLS } from '@/data/tools';
 import { MicroTool, ToolCategory } from '@/types';
 import { ToolIcon } from '@/components/ToolIcon';
@@ -117,11 +118,21 @@ export function AutonixToolsGrid({ onSelectTool, onOpenCommand }: AutonixToolsGr
                 </div>
               </div>
 
-              <div className="pt-4 mt-4 border-t border-slate-100 flex items-center justify-between text-xs font-semibold text-slate-400 group-hover:text-[#ff5722] transition-colors">
-                <span className="text-[11px] font-mono text-slate-400 uppercase tracking-wider">
+              <div className="pt-4 mt-4 border-t border-slate-100 flex items-center justify-between text-xs font-semibold">
+                <span className="text-[11px] font-mono text-slate-400 uppercase tracking-wider group-hover:text-[#ff5722] flex items-center gap-1 transition-colors">
                   Launch tool
+                  <ArrowRight className="w-3.5 h-3.5 group-hover:translate-x-1 transition-transform" />
                 </span>
-                <ArrowRight className="w-3.5 h-3.5 group-hover:translate-x-1 transition-transform" />
+
+                <Link
+                  href={`/tools/${tool.id}`}
+                  onClick={(e) => e.stopPropagation()}
+                  className="inline-flex items-center gap-1 text-[11px] font-mono font-medium text-slate-400 hover:text-[#111827] px-2 py-0.5 rounded-full bg-slate-100 hover:bg-slate-200 transition-colors"
+                  title="Open dedicated full page"
+                >
+                  <span>Full page</span>
+                  <ExternalLink className="w-3 h-3 text-slate-400" />
+                </Link>
               </div>
             </div>
           ))}

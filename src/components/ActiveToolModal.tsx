@@ -1,7 +1,8 @@
 "use client";
 
-import React, { useEffect } from 'react';
-import { X, Sparkles, ArrowRight, ShieldCheck } from 'lucide-react';
+import React, { useEffect, useState } from 'react';
+import Link from 'next/link';
+import { X, Sparkles, ArrowRight, ShieldCheck, Maximize2, Minimize2, ExternalLink } from 'lucide-react';
 import { MicroTool } from '@/types';
 import { ToolIcon } from './ToolIcon';
 import { MultiAiPlayground } from './tools/MultiAiPlayground';
@@ -37,13 +38,28 @@ interface ActiveToolModalProps {
 }
 
 export function ActiveToolModal({ tool, onClose }: ActiveToolModalProps) {
+  const [isMaximized, setIsMaximized] = useState(false);
+
+  // Reset maximize when modal is closed or opened with a new tool
+  useEffect(() => {
+    if (!tool) {
+      setIsMaximized(false);
+    }
+  }, [tool]);
+
   useEffect(() => {
     const handleKeyDown = (e: KeyboardEvent) => {
-      if (e.key === 'Escape') onClose();
+      if (e.key === 'Escape') {
+        if (isMaximized) {
+          setIsMaximized(false);
+        } else {
+          onClose();
+        }
+      }
     };
     window.addEventListener('keydown', handleKeyDown);
     return () => window.removeEventListener('keydown', handleKeyDown);
-  }, [onClose]);
+  }, [onClose, isMaximized]);
 
   if (!tool) return null;
 
@@ -107,10 +123,20 @@ export function ActiveToolModal({ tool, onClose }: ActiveToolModalProps) {
   };
 
   return (
-    <div className="fixed inset-0 z-50 flex items-center justify-center p-3 sm:p-6 bg-black/60 backdrop-blur-2xl animate-in fade-in duration-200 overflow-y-auto">
-      <div className="relative w-full max-w-5xl rounded-3xl border border-white/15 bg-[#090d18]/65 backdrop-blur-3xl shadow-[0_25px_60px_-15px_rgba(0,0,0,0.7)] overflow-hidden my-auto">
+    <div
+      className={`fixed inset-0 z-50 flex items-center justify-center bg-black/70 backdrop-blur-2xl animate-in fade-in duration-200 ${
+        isMaximized ? 'p-0' : 'p-3 sm:p-6 overflow-y-auto'
+      }`}
+    >
+      <div
+        className={`relative bg-[#090d18] flex flex-col overflow-hidden transition-all duration-200 ${
+          isMaximized
+            ? 'w-screen h-screen max-w-none rounded-none border-none'
+            : 'w-full max-w-5xl rounded-3xl border border-white/15 backdrop-blur-3xl shadow-[0_25px_60px_-15px_rgba(0,0,0,0.7)] my-auto max-h-[92vh]'
+        }`}
+      >
         {/* Modal Top Header */}
-        <div className="px-6 py-4 border-b border-white/10 bg-white/[0.03] flex items-center justify-between">
+        <div className="px-6 py-4 border-b border-white/10 bg-white/[0.03] flex items-center justify-between shrink-0">
           <div className="flex items-center gap-3">
             <div className="w-10 h-10 rounded-2xl bg-cyan-500/15 border border-cyan-500/30 text-cyan-400 flex items-center justify-center backdrop-blur-md">
               <ToolIcon name={tool.iconName} className="w-5 h-5" />
@@ -128,10 +154,39 @@ export function ActiveToolModal({ tool, onClose }: ActiveToolModalProps) {
             </div>
           </div>
 
-          <div className="flex items-center gap-3">
+          {/* Action buttons: Full Page link, Maximize/Minimize toggle, Close */}
+          <div className="flex items-center gap-2">
+            {/* Direct Full Page Route link */}
+            <Link
+              href={`/tools/${tool.id}`}
+              target="_blank"
+              title="Open in dedicated full page tab"
+              className="hidden sm:inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-white/[0.05] hover:bg-white/[0.1] text-xs font-semibold text-slate-300 hover:text-white transition-colors border border-white/10"
+            >
+              <span>Full Page</span>
+              <ExternalLink className="w-3.5 h-3.5 text-cyan-400" />
+            </Link>
+
+            {/* Maximize / Restore Toggle */}
+            <button
+              onClick={() => setIsMaximized(!isMaximized)}
+              title={isMaximized ? "Exit Fullscreen" : "Fullscreen Mode"}
+              className="p-2 rounded-xl bg-white/[0.05] hover:bg-white/[0.1] text-slate-400 hover:text-white transition-colors border border-white/10"
+              aria-label={isMaximized ? "Exit Fullscreen" : "Fullscreen Mode"}
+            >
+              {isMaximized ? (
+                <Minimize2 className="w-4 h-4 text-cyan-400" />
+              ) : (
+                <Maximize2 className="w-4 h-4" />
+              )}
+            </button>
+
+            {/* Close Button */}
             <button
               onClick={onClose}
+              title="Close (Esc)"
               className="p-2 rounded-xl bg-white/[0.05] hover:bg-white/[0.1] text-slate-400 hover:text-white transition-colors border border-white/10"
+              aria-label="Close modal"
             >
               <X className="w-4 h-4" />
             </button>
@@ -139,25 +194,30 @@ export function ActiveToolModal({ tool, onClose }: ActiveToolModalProps) {
         </div>
 
         {/* Modal Body - Tool UI */}
-        <div className="p-6 max-h-[75vh] overflow-y-auto space-y-4">
+        <div
+          className={`p-6 overflow-y-auto space-y-4 flex-1 ${
+            isMaximized ? 'max-h-none' : 'max-h-[75vh]'
+          }`}
+        >
           {renderToolComponent()}
         </div>
 
-        {/* Modal Footer - Trojan Horse Conversion Banner */}
-        <div className="px-6 py-3.5 border-t border-white/10 bg-black/40 backdrop-blur-md flex flex-col sm:flex-row items-center justify-between gap-3 text-xs">
+        {/* Modal Footer - Free & Privacy Banner */}
+        <div className="px-6 py-3.5 border-t border-white/10 bg-black/40 backdrop-blur-md flex flex-col sm:flex-row items-center justify-between gap-3 text-xs shrink-0">
           <div className="flex items-center gap-2 text-slate-300">
             <ShieldCheck className="w-4 h-4 text-emerald-400 shrink-0" />
-            <span>Runs locally in browser • No API keys stored or transmitted</span>
+            <span>100% Free & Client-Side • Zero telemetry • No API keys stored</span>
           </div>
 
           <a
-            href="#pro-starter"
-            onClick={onClose}
-            className="flex items-center gap-1.5 text-xs font-semibold text-violet-300 hover:text-violet-200 transition-colors"
+            href="https://nexvoro.tech"
+            target="_blank"
+            rel="noopener noreferrer"
+            className="flex items-center gap-1.5 text-xs font-semibold text-slate-300 hover:text-white transition-colors"
           >
-            <Sparkles className="w-3.5 h-3.5 text-violet-400" />
-            <span>Need full SaaS Auth & Stripe? Explore NexKit Pro</span>
-            <ArrowRight className="w-3.5 h-3.5" />
+            <Sparkles className="w-3.5 h-3.5 text-[#ff5722]" />
+            <span>Custom Engineering & AI Systems by Nexvoro Studio</span>
+            <ArrowRight className="w-3.5 h-3.5 text-[#ff5722]" />
           </a>
         </div>
       </div>

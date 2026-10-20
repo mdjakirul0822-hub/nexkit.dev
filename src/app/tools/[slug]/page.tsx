@@ -2,12 +2,12 @@ import React from 'react';
 import { notFound } from 'next/navigation';
 import type { Metadata } from 'next';
 import { TOOLS } from '@/data/tools';
-import { Navbar } from '@/components/layout/Navbar';
-import { Footer } from '@/components/layout/Footer';
+import { AutonixNavbar } from '@/components/autonix/AutonixNavbar';
+import { AutonixFooter } from '@/components/autonix/AutonixFooter';
+import { NexvoroStudioBanner } from '@/components/autonix/NexvoroStudioBanner';
 import { ToolIcon } from '@/components/ToolIcon';
 import { RelatedTools } from '@/components/RelatedTools';
 import { ToolFaqSection } from '@/components/ToolFaqSection';
-import { ProBoilerplateSection } from '@/components/ProBoilerplateSection';
 import { MultiAiPlayground } from '@/components/tools/MultiAiPlayground';
 import { AgentRouterStudio } from '@/components/tools/AgentRouterStudio';
 import { PromptTokenOptimizer } from '@/components/tools/PromptTokenOptimizer';
@@ -34,7 +34,7 @@ import { CryptoDcaStudio } from '@/components/tools/CryptoDcaStudio';
 import { Base64Studio } from '@/components/tools/Base64Studio';
 import { RegexTesterStudio } from '@/components/tools/RegexTesterStudio';
 import { ImageCompressorStudio } from '@/components/tools/ImageCompressorStudio';
-import { ArrowLeft, ShieldCheck, Zap } from 'lucide-react';
+import { ArrowLeft, ShieldCheck, Sparkles } from 'lucide-react';
 import Link from 'next/link';
 
 export async function generateStaticParams() {
@@ -167,73 +167,79 @@ export default async function ToolPage({
   };
 
   return (
-    <div className="min-h-screen bg-[#07090e] text-slate-100 selection:bg-cyan-500/30 selection:text-cyan-200">
+    <div className="min-h-screen bg-[#f4f3f0] text-[#111827] selection:bg-[#ff5722]/20 selection:text-[#ff5722]">
       <script
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
       />
 
-      <Navbar />
+      <AutonixNavbar />
 
-      <main className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-10">
-        {/* Back navigation */}
-        <div className="mb-6">
+      <main className="max-w-[1360px] mx-auto px-4 sm:px-6 lg:px-8 py-8 sm:py-12">
+        {/* Back navigation & Quick breadcrumb */}
+        <div className="mb-6 flex items-center justify-between">
           <Link
-            href="/"
-            className="inline-flex items-center gap-2 text-xs font-mono text-slate-400 hover:text-cyan-400 transition-colors"
+            href="/#tools"
+            className="inline-flex items-center gap-2 text-xs font-mono font-semibold text-slate-600 hover:text-[#111827] px-3.5 py-2 rounded-full bg-white border border-[#e5e4df] shadow-xs hover:border-slate-300 transition-all"
           >
-            <ArrowLeft className="w-4 h-4" />
-            <span>Back to All Micro-Tools</span>
+            <ArrowLeft className="w-3.5 h-3.5" />
+            <span>← Back to All 26 Micro-Tools</span>
           </Link>
+
+          <span className="text-[11px] font-mono text-slate-400 uppercase tracking-wider hidden sm:inline">
+            Standalone Full-Page Mode
+          </span>
         </div>
 
-        {/* Tool Header Banner */}
-        <div className="p-6 sm:p-8 rounded-2xl border border-white/10 bg-[#090b12] mb-8 relative overflow-hidden shadow-2xl">
-          <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+        {/* Tool Header Banner - Crisp White Porcelain Card */}
+        <div className="p-6 sm:p-8 rounded-3xl border border-[#e5e4df] bg-white mb-8 relative overflow-hidden shadow-xs">
+          <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-6">
             <div className="flex items-center gap-4">
-              <div className="w-14 h-14 rounded-2xl bg-cyan-500/10 border border-cyan-500/30 text-cyan-400 flex items-center justify-center shrink-0">
+              <div className="w-14 h-14 rounded-2xl bg-slate-100 border border-slate-200 text-slate-700 flex items-center justify-center shrink-0">
                 <ToolIcon name={tool.iconName} className="w-7 h-7" />
               </div>
               <div>
-                <div className="flex items-center gap-2">
-                  <h1 className="text-2xl sm:text-3xl font-extrabold text-white tracking-tight">
+                <div className="flex flex-wrap items-center gap-2">
+                  <h1 className="text-2xl sm:text-3xl font-black text-[#111827] tracking-tight">
                     {tool.name}
                   </h1>
                   {tool.badge && (
-                    <span className="text-[11px] font-mono px-2.5 py-0.5 rounded-full bg-cyan-950 text-cyan-300 border border-cyan-800">
+                    <span className="text-[11px] font-mono font-semibold px-2.5 py-0.5 rounded-full bg-[#fff7ed] text-[#c2410c] border border-[#fed7aa]">
                       {tool.badge}
                     </span>
                   )}
                 </div>
-                <p className="mt-1 text-xs sm:text-sm text-slate-400 max-w-2xl">
+                <p className="mt-1 text-xs sm:text-sm text-slate-600 max-w-2xl leading-relaxed">
                   {tool.description}
                 </p>
               </div>
             </div>
 
-            <div className="flex items-center gap-2 font-mono text-xs text-emerald-400 bg-emerald-950/40 px-3 py-1.5 rounded-xl border border-emerald-800/40 shrink-0 self-start sm:self-auto">
-              <ShieldCheck className="w-4 h-4" />
-              <span>100% Client-Side Private</span>
+            <div className="flex items-center gap-2 font-mono text-xs text-emerald-700 bg-emerald-50 px-3.5 py-2 rounded-2xl border border-emerald-200 shrink-0 self-start sm:self-auto shadow-xs">
+              <ShieldCheck className="w-4 h-4 text-emerald-600 shrink-0" />
+              <span>100% Client-Side Private • Free Forever</span>
             </div>
           </div>
         </div>
 
-        {/* The Live Interactive Tool */}
-        <div className="rounded-2xl border border-white/10 bg-[#090b12] p-6 shadow-2xl mb-8">
+        {/* The Live Interactive Tool - Generous Canvas */}
+        <div className="rounded-3xl border border-[#e5e4df] bg-[#090d18] text-white p-6 sm:p-8 shadow-md mb-12">
           {renderTool()}
         </div>
 
         {/* SEO FAQ Section */}
         <ToolFaqSection tool={tool} />
 
-        {/* Point 10: Related Tools (Keep users exploring the platform) */}
+        {/* Related Tools */}
         <RelatedTools currentToolId={tool.id} />
 
-        {/* Trojan Horse Conversion Section */}
-        <ProBoilerplateSection />
+        {/* Nexvoro Studio Agency Pillar Banner */}
+        <div className="mt-16">
+          <NexvoroStudioBanner />
+        </div>
       </main>
 
-      <Footer />
+      <AutonixFooter />
     </div>
   );
 }
