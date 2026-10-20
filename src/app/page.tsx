@@ -1,6 +1,6 @@
 "use client";
 
-import React, { useState } from 'react';
+import React, { useState, useEffect } from 'react';
 import { Navbar } from '@/components/layout/Navbar';
 import { Hero } from '@/components/Hero';
 import { HowNexKitWorks } from '@/components/HowNexKitWorks';
@@ -17,6 +17,17 @@ export default function HomePage() {
   const [selectedCategory, setSelectedCategory] = useState<ToolCategory>('all');
   const [activeTool, setActiveTool] = useState<MicroTool | null>(null);
   const [isCommandOpen, setIsCommandOpen] = useState(false);
+
+  useEffect(() => {
+    const handleGlobalKey = (e: KeyboardEvent) => {
+      if ((e.metaKey || e.ctrlKey) && e.key.toLowerCase() === 'k') {
+        e.preventDefault();
+        setIsCommandOpen((prev) => !prev);
+      }
+    };
+    window.addEventListener('keydown', handleGlobalKey);
+    return () => window.removeEventListener('keydown', handleGlobalKey);
+  }, []);
 
   const handleOpenTool = (toolId: string) => {
     const found = TOOLS.find((t) => t.id === toolId);
