@@ -137,9 +137,9 @@ export function AnimatedBackground() {
       />
 
       {/* 3. LIVE CODING ENGINE IN BACKGROUND (Visible behind transparent Crystal Glass) */}
-      <div className="absolute inset-0 flex justify-between px-6 lg:px-16 opacity-35 select-none overflow-hidden font-mono text-[11px] leading-relaxed">
+      <div className="absolute inset-0 flex justify-between px-6 lg:px-16 opacity-20 select-none overflow-hidden font-mono text-[11px] leading-relaxed pointer-events-none">
         {/* Left Background Live Typing Stream */}
-        <div className="w-[480px] max-w-[45vw] pt-24 hidden md:block">
+        <div className="w-[480px] max-w-[45vw] pt-28 hidden md:block">
           <div className="flex items-center gap-2 pb-2 mb-3 border-b border-white/10 text-[10px] text-slate-400">
             <span className="w-2 h-2 rounded-full bg-emerald-400 animate-ping inline-block" />
             <span className="text-emerald-300 font-bold uppercase tracking-wider">Live Background Engine</span>
@@ -159,7 +159,7 @@ export function AnimatedBackground() {
         </div>
 
         {/* Right Background Streaming Logs & Compiler Output */}
-        <div className="w-[450px] max-w-[40vw] pt-32 hidden lg:flex flex-col space-y-8 text-[10px] text-slate-400">
+        <div className="w-[420px] max-w-[36vw] pt-48 hidden xl:flex flex-col space-y-6 text-[10px] text-slate-400">
           <div className="flex items-center gap-2 pb-2 border-b border-white/10 text-[10px]">
             <span className="w-2 h-2 rounded-full bg-cyan-400 animate-pulse inline-block" />
             <span className="text-cyan-300 font-bold uppercase tracking-wider">Terminal Compiler Log</span>

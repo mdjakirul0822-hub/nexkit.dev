@@ -8,6 +8,7 @@ import { ToolIcon } from '@/components/ToolIcon';
 import { RelatedTools } from '@/components/RelatedTools';
 import { ToolFaqSection } from '@/components/ToolFaqSection';
 import { ProBoilerplateSection } from '@/components/ProBoilerplateSection';
+import { MultiAiPlayground } from '@/components/tools/MultiAiPlayground';
 import { AiAgentCostPlanner } from '@/components/tools/AiAgentCostPlanner';
 import { ApiBreakingChecker } from '@/components/tools/ApiBreakingChecker';
 import { PrivacyDataExposureChecker } from '@/components/tools/PrivacyDataExposureChecker';
@@ -25,6 +26,11 @@ import { CronHumanizer } from '@/components/tools/CronHumanizer';
 import { UuidNanoId } from '@/components/tools/UuidNanoId';
 import { SvgToReact } from '@/components/tools/SvgToReact';
 import { CodeSnippetSnap } from '@/components/tools/CodeSnippetSnap';
+import { ContractInvoiceStudio } from '@/components/tools/ContractInvoiceStudio';
+import { CryptoDcaStudio } from '@/components/tools/CryptoDcaStudio';
+import { Base64Studio } from '@/components/tools/Base64Studio';
+import { RegexTesterStudio } from '@/components/tools/RegexTesterStudio';
+import { ImageCompressorStudio } from '@/components/tools/ImageCompressorStudio';
 import { ArrowLeft, ShieldCheck, Zap } from 'lucide-react';
 import Link from 'next/link';
 
@@ -76,6 +82,8 @@ export default async function ToolPage({
 
   const renderTool = () => {
     switch (tool.id) {
+      case 'multi-ai-playground':
+        return <MultiAiPlayground />;
       case 'ai-agent-cost-planner':
         return <AiAgentCostPlanner />;
       case 'api-breaking-checker':
@@ -110,6 +118,16 @@ export default async function ToolPage({
         return <SvgToReact />;
       case 'code-beautifier-snap':
         return <CodeSnippetSnap />;
+      case 'contract-invoice':
+        return <ContractInvoiceStudio />;
+      case 'crypto-dca-estimator':
+        return <CryptoDcaStudio />;
+      case 'base64-studio':
+        return <Base64Studio />;
+      case 'regex-tester':
+        return <RegexTesterStudio />;
+      case 'image-compressor':
+        return <ImageCompressorStudio />;
       default:
         return <JsonToTypeSafe />;
     }

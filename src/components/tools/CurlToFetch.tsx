@@ -1,19 +1,43 @@
 "use client";
 
 import React, { useState, useEffect } from 'react';
-import { Copy, Check, Terminal, Code2 } from 'lucide-react';
+import { Copy, Check, Terminal, Code2, Sparkles } from 'lucide-react';
 
-const SAMPLE_CURL = `curl -X POST https://api.openai.com/v1/chat/completions \\
-  -H "Content-Type: application/json" \\
-  -H "Authorization: Bearer sk-antigravity-secret-key" \\
+const PRESETS = {
+  opus55: `curl https://api.anthropic.com/v1/messages \\
+  -H "x-api-key: $ANTHROPIC_API_KEY" \\
+  -H "anthropic-version: 2026-01-01" \\
+  -H "content-type: application/json" \\
   -d '{
-    "model": "gpt-4o-mini",
-    "messages": [{"role": "user", "content": "Explain quantum computing in one sentence."}],
-    "temperature": 0.7
-  }'`;
+    "model": "claude-opus-5.5",
+    "max_tokens": 4096,
+    "thinking": {"type": "enabled", "budget_tokens": 8192},
+    "messages": [{"role": "user", "content": "Design a distributed raft consensus cluster with zero-allocation memory guarantees."}]
+  }'`,
+  gemini4: `curl "https://generativelanguage.googleapis.com/v1/models/gemini-4-argon:generateContent?key=$GEMINI_API_KEY" \\
+  -H "Content-Type: application/json" \\
+  -d '{
+    "contents": [{"parts": [{"text": "Analyze 5M token enterprise pipeline logs for memory leak anomalies."}]}]
+  }'`,
+  gpt6Astra: `curl https://api.openai.com/v1/chat/completions \\
+  -H "Content-Type: application/json" \\
+  -H "Authorization: Bearer $OPENAI_API_KEY" \\
+  -d '{
+    "model": "gpt-6-astra",
+    "reasoning_effort": "high",
+    "messages": [{"role": "user", "content": "Prove mathematical boundaries for multi-agent negotiation equilibrium."}]
+  }'`,
+  deepseekV4: `curl https://api.deepseek.com/chat/completions \\
+  -H "Content-Type: application/json" \\
+  -H "Authorization: Bearer $DEEPSEEK_API_KEY" \\
+  -d '{
+    "model": "deepseek-v4.1-flash",
+    "messages": [{"role": "user", "content": "Refactor this 2,000-line kernel module to Rust with zero unsafe blocks."}]
+  }'`,
+};
 
 export function CurlToFetch() {
-  const [curlInput, setCurlInput] = useState(SAMPLE_CURL);
+  const [curlInput, setCurlInput] = useState(PRESETS.opus55);
   const [activeLang, setActiveLang] = useState<'fetch' | 'axios' | 'python'>('fetch');
   const [outputCode, setOutputCode] = useState('');
   const [copied, setCopied] = useState(false);
@@ -22,14 +46,19 @@ export function CurlToFetch() {
     try {
       const clean = raw.replace(/\\\n/g, ' ').replace(/\\\r\n/g, ' ').trim();
       
-      // Extract URL
-      const urlMatch = clean.match(/(?:curl\s+)?(?:"([^"]+)"|'([^']+)'|([^\s'"]+))/);
-      let url = 'https://api.example.com';
       const tokens = clean.split(/\s+/);
-      
       let method = 'GET';
       const headers: Record<string, string> = {};
       let body: string | null = null;
+      let url = 'https://api.example.com';
+
+      // Look for URL
+      for (const tok of tokens) {
+        if (tok.startsWith('http://') || tok.startsWith('https://') || tok.startsWith('"http') || tok.startsWith('\'http')) {
+          url = tok.replace(/^["']|["']$/g, '');
+          break;
+        }
+      }
 
       for (let i = 0; i < tokens.length; i++) {
         const token = tokens[i];
@@ -38,7 +67,6 @@ export function CurlToFetch() {
           i++;
         } else if ((token === '-H' || token === '--header') && tokens[i + 1]) {
           let h = tokens[i + 1];
-          // strip quotes if wrapped
           h = h.replace(/^["']|["']$/g, '');
           const colonIdx = h.indexOf(':');
           if (colonIdx > -1) {
@@ -49,7 +77,6 @@ export function CurlToFetch() {
           i++;
         } else if ((token === '-d' || token === '--data' || token === '--data-raw') && tokens[i + 1]) {
           method = method === 'GET' ? 'POST' : method;
-          // extract body content
           const bodyPart = clean.substring(clean.indexOf(token) + token.length).trim();
           if (bodyPart.startsWith("'")) {
             const endIdx = bodyPart.indexOf("'", 1);
@@ -60,87 +87,137 @@ export function CurlToFetch() {
           } else {
             body = tokens[i + 1];
           }
-        } else if (token.startsWith('http://') || token.startsWith('https://')) {
-          url = token.replace(/['"]/g, '');
         }
       }
 
-      // If headers lack content-type but body has JSON
-      if (body && !headers['Content-Type']) {
-        headers['Content-Type'] = 'application/json';
+      // Check if body is JSON
+      let isJson = false;
+      let parsedBody = null;
+      if (body) {
+        try {
+          parsedBody = JSON.parse(body);
+          isJson = true;
+        } catch {
+          isJson = false;
+        }
       }
 
       if (activeLang === 'fetch') {
-        const hasHeaders = Object.keys(headers).length > 0;
-        const options: string[] = [`  method: '${method}',`];
-        if (hasHeaders) {
-          options.push(`  headers: ${JSON.stringify(headers, null, 4).replace(/\n/g, '\n  ')},`);
-        }
+        const fetchOptions: any = { method };
+        if (Object.keys(headers).length > 0) fetchOptions.headers = headers;
         if (body) {
-          try {
-            const parsedBody = JSON.parse(body);
-            options.push(`  body: JSON.stringify(${JSON.stringify(parsedBody, null, 4).replace(/\n/g, '\n  ')}),`);
-          } catch (_) {
-            options.push(`  body: JSON.stringify(${body}),`);
+          fetchOptions.body = isJson ? `JSON.stringify(${JSON.stringify(parsedBody, null, 2)})` : `\`${body}\``;
+        }
+
+        const lines = [
+          `// Generated by NexKit TypeSafe cURL Transformer`,
+          `const response = await fetch("${url}", {`,
+          `  method: "${method}",`,
+        ];
+
+        if (Object.keys(headers).length > 0) {
+          lines.push(`  headers: {`);
+          for (const [k, v] of Object.entries(headers)) {
+            lines.push(`    "${k}": "${v}",`);
+          }
+          lines.push(`  },`);
+        }
+
+        if (body) {
+          if (isJson) {
+            lines.push(`  body: JSON.stringify(${JSON.stringify(parsedBody, null, 4).replace(/\n/g, '\n  ')}),`);
+          } else {
+            lines.push(`  body: "${body}",`);
           }
         }
 
-        setOutputCode(`// TypeSafe Fetch API Client
-async function requestApi<T = unknown>(): Promise<T> {
-  const response = await fetch('${url}', {
-${options.join('\n')}
-  });
+        lines.push(`});`);
+        lines.push(``);
+        lines.push(`if (!response.ok) {`);
+        lines.push(`  throw new Error(\`HTTP error! status: \${response.status}\`);`);
+        lines.push(`}`);
+        lines.push(``);
+        lines.push(`const data = await response.json();`);
+        lines.push(`console.log(data);`);
 
-  if (!response.ok) {
-    throw new Error(\`HTTP error! status: \${response.status}\`);
-  }
-
-  return response.json();
-}
-
-// Usage:
-// const data = await requestApi();`);
+        return lines.join('\n');
       } else if (activeLang === 'axios') {
-        setOutputCode(`import axios from 'axios';
+        const lines = [
+          `import axios from "axios";`,
+          ``,
+          `const config = {`,
+          `  method: "${method.toLowerCase()}",`,
+          `  url: "${url}",`,
+        ];
 
-// Axios API Client
-async function makeRequest() {
-  const config = {
-    method: '${method.toLowerCase()}',
-    url: '${url}',
-    headers: ${JSON.stringify(headers, null, 4)},
-${body ? `    data: ${body}\n` : ''}  };
+        if (Object.keys(headers).length > 0) {
+          lines.push(`  headers: {`);
+          for (const [k, v] of Object.entries(headers)) {
+            lines.push(`    "${k}": "${v}",`);
+          }
+          lines.push(`  },`);
+        }
 
-  try {
-    const response = await axios(config);
-    return response.data;
-  } catch (error) {
-    console.error('API Request failed:', error);
-    throw error;
-  }
-}`);
-      } else if (activeLang === 'python') {
-        setOutputCode(`import requests
-import json
+        if (body) {
+          lines.push(`  data: ${isJson ? JSON.stringify(parsedBody, null, 4).replace(/\n/g, '\n  ') : `"${body}"`},`);
+        }
 
-url = "${url}"
+        lines.push(`};`);
+        lines.push(``);
+        lines.push(`try {`);
+        lines.push(`  const response = await axios(config);`);
+        lines.push(`  console.log(response.data);`);
+        lines.push(`} catch (error) {`);
+        lines.push(`  console.error(error);`);
+        lines.push(`}`);
 
-headers = ${JSON.stringify(headers, null, 4)}
+        return lines.join('\n');
+      } else {
+        // Python requests
+        const lines = [
+          `import requests`,
+          `import json`,
+          ``,
+          `url = "${url}"`,
+        ];
 
-${body ? `payload = json.dumps(${body})\n` : 'payload = {}'}
+        if (Object.keys(headers).length > 0) {
+          lines.push(`headers = {`);
+          for (const [k, v] of Object.entries(headers)) {
+            lines.push(`    "${k}": "${v}",`);
+          }
+          lines.push(`}`);
+        } else {
+          lines.push(`headers = {}`);
+        }
 
-response = requests.request("${method}", url, headers=headers, data=payload)
+        if (body) {
+          if (isJson) {
+            lines.push(`payload = ${JSON.stringify(parsedBody, null, 4)}`);
+            lines.push(``);
+            lines.push(`response = requests.request("${method}", url, headers=headers, json=payload)`);
+          } else {
+            lines.push(`payload = """${body}"""`);
+            lines.push(``);
+            lines.push(`response = requests.request("${method}", url, headers=headers, data=payload)`);
+          }
+        } else {
+          lines.push(`response = requests.request("${method}", url, headers=headers)`);
+        }
 
-print(response.status_code)
-print(response.json())`);
+        lines.push(``);
+        lines.push(`print(response.status_code)`);
+        lines.push(`print(response.json())`);
+
+        return lines.join('\n');
       }
-    } catch (e) {
-      setOutputCode(`// Unable to parse cURL snippet\n// Please ensure syntax follows: curl -X POST https://...`);
+    } catch (e: any) {
+      return `// Error parsing cURL: ${e.message}\n// Please verify valid cURL syntax.`;
     }
   };
 
   useEffect(() => {
-    parseCurl(curlInput);
+    setOutputCode(parseCurl(curlInput));
   }, [curlInput, activeLang]);
 
   const handleCopy = () => {
@@ -150,74 +227,90 @@ print(response.json())`);
   };
 
   return (
-    <div className="space-y-4">
-      {/* Sample presets */}
+    <div className="space-y-4 text-xs font-mono">
+      {/* Top Bar with AI Model Quick Presets */}
       <div className="flex flex-wrap items-center justify-between gap-3 p-3 rounded-xl bg-slate-900/60 border border-white/5">
-        <span className="text-xs text-slate-400 font-mono">Convert cURL to modern TypeSafe clients:</span>
         <div className="flex items-center gap-2">
+          <Terminal className="w-4 h-4 text-teal-400" />
+          <span className="font-semibold text-white">2026 Frontier AI cURL Templates:</span>
+        </div>
+
+        <div className="flex flex-wrap items-center gap-2">
           <button
-            onClick={() => setCurlInput(SAMPLE_CURL)}
-            className="px-2.5 py-1 text-xs text-slate-300 hover:text-cyan-300 bg-slate-800/80 rounded-md transition-colors"
+            onClick={() => setCurlInput(PRESETS.opus55)}
+            className="px-2.5 py-1 rounded-lg bg-amber-950/60 text-amber-300 border border-amber-800/40 hover:bg-amber-900/60 transition-all cursor-pointer text-[11px]"
           >
-            OpenAI API Preset
+            #1 Claude Opus 5.5
           </button>
           <button
-            onClick={() => setCurlInput(`curl -X GET "https://api.github.com/users/octocat" -H "Accept: application/vnd.github.v3+json"`)}
-            className="px-2.5 py-1 text-xs text-slate-300 hover:text-cyan-300 bg-slate-800/80 rounded-md transition-colors"
+            onClick={() => setCurlInput(PRESETS.gemini4)}
+            className="px-2.5 py-1 rounded-lg bg-blue-950/60 text-blue-300 border border-blue-800/40 hover:bg-blue-900/60 transition-all cursor-pointer text-[11px]"
           >
-            GitHub GET Preset
+            #2 Gemini 4 Argon
+          </button>
+          <button
+            onClick={() => setCurlInput(PRESETS.gpt6Astra)}
+            className="px-2.5 py-1 rounded-lg bg-purple-950/60 text-purple-300 border border-purple-800/40 hover:bg-purple-900/60 transition-all cursor-pointer text-[11px]"
+          >
+            #4 GPT-6 Astra
+          </button>
+          <button
+            onClick={() => setCurlInput(PRESETS.deepseekV4)}
+            className="px-2.5 py-1 rounded-lg bg-cyan-950/60 text-cyan-300 border border-cyan-800/40 hover:bg-cyan-900/60 transition-all cursor-pointer text-[11px]"
+          >
+            #8 DeepSeek V4.1
           </button>
         </div>
       </div>
 
       <div className="grid grid-cols-1 lg:grid-cols-2 gap-4">
-        {/* Input */}
-        <div className="flex flex-col rounded-xl overflow-hidden border border-white/10 bg-[#090b12]">
-          <div className="px-4 py-2.5 bg-slate-900/80 border-b border-white/5 flex items-center justify-between text-xs text-slate-400 font-mono">
-            <span className="flex items-center gap-1.5">
-              <Terminal className="w-3.5 h-3.5 text-cyan-400" />
-              Paste cURL Command
-            </span>
+        {/* Left: Raw cURL input */}
+        <div className="space-y-2">
+          <div className="flex items-center justify-between text-slate-400 text-[11px]">
+            <span>Raw cURL Network Request</span>
+            <span className="text-[10px] text-cyan-400">100% In-Browser AST Parser</span>
           </div>
           <textarea
             value={curlInput}
             onChange={(e) => setCurlInput(e.target.value)}
-            className="w-full h-80 p-4 font-mono text-xs bg-transparent text-slate-200 resize-none focus:outline-none focus:ring-0 leading-relaxed"
-            placeholder="Paste your curl command..."
-            spellCheck={false}
+            className="w-full h-80 p-3.5 rounded-xl bg-[#03060c] border border-white/10 text-slate-300 text-xs font-mono focus:outline-none focus:border-teal-400/80 resize-none leading-relaxed"
+            placeholder="Paste your curl command here..."
           />
         </div>
 
-        {/* Output */}
-        <div className="flex flex-col rounded-xl overflow-hidden border border-white/10 bg-[#090b12]">
-          <div className="px-4 py-2 bg-slate-900/80 border-b border-white/5 flex items-center justify-between">
-            <div className="flex items-center gap-1 bg-slate-950 p-1 rounded-lg border border-white/5">
+        {/* Right: Output Code */}
+        <div className="space-y-2">
+          <div className="flex items-center justify-between text-slate-400 text-[11px]">
+            {/* Lang Tabs */}
+            <div className="flex items-center gap-1.5 bg-black/40 p-1 rounded-lg border border-white/5">
               {(['fetch', 'axios', 'python'] as const).map((lang) => (
                 <button
                   key={lang}
                   onClick={() => setActiveLang(lang)}
-                  className={`px-3 py-1 rounded-md text-xs font-mono uppercase transition-all ${
+                  className={`px-2.5 py-0.5 rounded text-[11px] uppercase transition-all cursor-pointer ${
                     activeLang === lang
-                      ? 'bg-cyan-500/20 text-cyan-300 border border-cyan-500/30 font-semibold'
-                      : 'text-slate-400 hover:text-slate-200'
+                      ? 'bg-teal-500 text-black font-bold'
+                      : 'text-slate-400 hover:text-white'
                   }`}
                 >
-                  {lang}
+                  {lang === 'python' ? 'Python Requests' : lang}
                 </button>
               ))}
             </div>
 
             <button
               onClick={handleCopy}
-              className="flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-cyan-500/10 hover:bg-cyan-500/20 text-cyan-300 border border-cyan-500/30 text-xs font-medium transition-all"
+              className="flex items-center gap-1 px-2.5 py-1 rounded bg-teal-500/10 hover:bg-teal-500/20 text-teal-300 border border-teal-500/30 transition-all cursor-pointer"
             >
               {copied ? <Check className="w-3.5 h-3.5 text-emerald-400" /> : <Copy className="w-3.5 h-3.5" />}
-              <span>{copied ? 'Copied!' : 'Copy Code'}</span>
+              <span>{copied ? 'Copied' : 'Copy Code'}</span>
             </button>
           </div>
 
-          <div className="relative w-full h-80 p-4 font-mono text-xs bg-[#090b12] text-slate-200 overflow-auto leading-relaxed">
-            <pre className="text-emerald-200">{outputCode}</pre>
+          <div className="relative">
+            <pre className="w-full h-80 p-3.5 rounded-xl bg-[#03060c] border border-white/10 text-teal-300 text-xs font-mono overflow-auto leading-relaxed select-all">
+              {outputCode}
+            </pre>
           </div>
         </div>
       </div>

@@ -1,7 +1,7 @@
 "use client";
 
-import React, { useState } from 'react';
-import { DollarSign, TrendingUp, Cpu, Server, CreditCard, Users, Copy, Check, Sparkles, PieChart } from 'lucide-react';
+import React, { useState, useEffect } from 'react';
+import { DollarSign, TrendingUp, Cpu, Server, CreditCard, Users, Copy, Check, Sparkles, PieChart, Share2 } from 'lucide-react';
 
 export function SaasCostCalculator() {
   // Business Model
@@ -17,6 +17,37 @@ export function SaasCostCalculator() {
   const [otherFixedExpenses, setOtherFixedExpenses] = useState(100); // GitHub, Domain, Tools
 
   const [copied, setCopied] = useState(false);
+  const [copiedLink, setCopiedLink] = useState(false);
+
+  // Load URL state params on mount if present
+  useEffect(() => {
+    if (typeof window === 'undefined') return;
+    try {
+      const params = new URLSearchParams(window.location.search);
+      const u = params.get('users');
+      const p = params.get('price');
+      const t = params.get('tokens');
+      const ai = params.get('aiRate');
+      if (u && !isNaN(Number(u))) setCustomerCount(Math.max(1, Number(u)));
+      if (p && !isNaN(Number(p))) setSubscriptionPrice(Math.max(1, Number(p)));
+      if (t && !isNaN(Number(t))) setTokensPerUser(Math.max(1, Number(t)));
+      if (ai && !isNaN(Number(ai))) setAiCostPerMillion(Math.max(0.01, Number(ai)));
+    } catch (_) {}
+  }, []);
+
+  const handleShareLink = () => {
+    if (typeof window === 'undefined') return;
+    try {
+      const url = new URL(window.location.href);
+      url.searchParams.set('users', String(customerCount));
+      url.searchParams.set('price', String(subscriptionPrice));
+      url.searchParams.set('tokens', String(tokensPerUser));
+      url.searchParams.set('aiRate', String(aiCostPerMillion));
+      navigator.clipboard.writeText(url.toString());
+      setCopiedLink(true);
+      setTimeout(() => setCopiedLink(false), 2000);
+    } catch (_) {}
+  };
 
   // Financial Calculations
   const mrr = customerCount * subscriptionPrice;
@@ -73,13 +104,24 @@ export function SaasCostCalculator() {
           <TrendingUp className="w-4 h-4" />
           <span className="font-semibold">Interactive SaaS Stack & Profitability Modeler</span>
         </div>
-        <button
-          onClick={handleCopySummary}
-          className="flex items-center gap-1.5 px-3 py-1 rounded-lg bg-cyan-500/10 hover:bg-cyan-500/20 text-cyan-300 border border-cyan-500/30 font-medium transition-all"
-        >
-          {copied ? <Check className="w-3.5 h-3.5 text-emerald-400" /> : <Copy className="w-3.5 h-3.5" />}
-          <span>{copied ? 'Copied Summary' : 'Copy Financial Report'}</span>
-        </button>
+        <div className="flex items-center gap-2">
+          <button
+            onClick={handleShareLink}
+            className="flex items-center gap-1.5 px-3 py-1 rounded-lg bg-slate-800 hover:bg-slate-700 text-slate-300 border border-white/10 font-medium transition-all"
+            title="Copy shareable link with current inputs"
+          >
+            {copiedLink ? <Check className="w-3.5 h-3.5 text-emerald-400" /> : <Share2 className="w-3.5 h-3.5" />}
+            <span>{copiedLink ? 'Link Copied!' : 'Share Scenario'}</span>
+          </button>
+
+          <button
+            onClick={handleCopySummary}
+            className="flex items-center gap-1.5 px-3 py-1 rounded-lg bg-cyan-500/10 hover:bg-cyan-500/20 text-cyan-300 border border-cyan-500/30 font-medium transition-all"
+          >
+            {copied ? <Check className="w-3.5 h-3.5 text-emerald-400" /> : <Copy className="w-3.5 h-3.5" />}
+            <span>{copied ? 'Copied Summary' : 'Copy Financial Report'}</span>
+          </button>
+        </div>
       </div>
 
       {/* KPI Cards */}

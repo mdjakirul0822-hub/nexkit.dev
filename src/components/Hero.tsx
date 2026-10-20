@@ -1,22 +1,20 @@
 "use client";
 
-import React, { useState } from 'react';
+import React from 'react';
 import {
   Search,
-  Copy,
-  Check,
   ArrowRight,
   Sparkles,
-  Shield,
+  ShieldCheck,
+  Video,
+  BarChart3,
   Code2,
-  Zap,
   Terminal,
+  Cpu,
+  Calculator,
   FileText,
-  Asterisk,
-  LayoutGrid,
-  Code,
-  Image as ImageIcon,
-  Camera,
+  ChevronRight,
+  Flame,
 } from 'lucide-react';
 
 interface HeroProps {
@@ -28,7 +26,7 @@ interface HeroProps {
   onOpenCommand?: () => void;
 }
 
-const POPULAR_SEARCHES = ['json', 'jwt', 'curl', 'markdown', 'base64'];
+const POPULAR_TAGS = ['Top 10 AI', 'AI Arena', 'JSON', 'JWT', 'cURL', 'Markdown', 'UUID'];
 
 export function Hero({
   searchQuery,
@@ -36,146 +34,59 @@ export function Hero({
   onSelectCategory,
   onOpenTool,
 }: HeroProps) {
-  const [copiedCode, setCopiedCode] = useState(false);
-
-  const handleCopyCode = () => {
-    navigator.clipboard.writeText(`interface User {\n  id: string;\n  name: string;\n  status: string;\n}`);
-    setCopiedCode(true);
-    setTimeout(() => setCopiedCode(false), 2000);
-  };
-
   return (
-    <section className="relative pt-6 pb-16 overflow-hidden">
-      {/* Vertical Decorative Side Text matching photo: BUILD FASTER WITH NEXKIT */}
-      <div className="hidden 2xl:flex flex-col items-center gap-1 absolute left-6 top-48 text-[9px] font-mono tracking-[0.35em] text-slate-500/50 select-none uppercase">
-        <span>B</span>
-        <span>U</span>
-        <span>I</span>
-        <span>L</span>
-        <span>D</span>
-        <span className="my-1.5" />
-        <span>F</span>
-        <span>A</span>
-        <span>S</span>
-        <span>T</span>
-        <span>E</span>
-        <span>R</span>
-        <span className="my-1.5" />
-        <span>W</span>
-        <span>I</span>
-        <span>T</span>
-        <span>H</span>
-        <span className="my-1.5" />
-        <span>N</span>
-        <span>E</span>
-        <span>X</span>
-        <span>K</span>
-        <span>I</span>
-        <span>T</span>
-        <div className="w-4 h-0.5 bg-slate-600/40 rounded-full mt-3" />
-      </div>
-
-      <div className="max-w-[1400px] mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
+    <div className="relative pt-6 pb-12 overflow-hidden">
+      <div className="max-w-[1440px] mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
+        
         {/* ============================================================== */}
-        {/* ROW 1: 3-COLUMN HERO WORKSPACE (Left Code, Center Text, Right Out) */}
+        {/* ROW 1: HERO SECTION (Left Text & Search, Right 3D Visual Cards) */}
         {/* ============================================================== */}
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 items-stretch mb-14">
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-center mb-20 pt-4">
           
-          {/* LEFT COLUMN: Live Coding IDE Window (4 cols) */}
-          <div className="lg:col-span-4 min-w-0 hidden lg:block">
-            <div className="h-full rounded-2xl crystal-glass p-4 shadow-[0_0_35px_rgba(6,182,212,0.18)] relative overflow-hidden transition-all duration-300 hover:border-cyan-400/50 flex flex-col justify-between">
-              {/* Window Header */}
-              <div className="flex items-center justify-between pb-3 mb-2 border-b border-white/[0.08] text-xs font-mono">
-                <div className="flex items-center gap-1.5">
-                  <span className="w-2.5 h-2.5 rounded-full bg-[#f43f5e] inline-block shadow-[0_0_8px_rgba(244,63,94,0.6)]" />
-                  <span className="w-2.5 h-2.5 rounded-full bg-[#f59e0b] inline-block shadow-[0_0_8px_rgba(245,158,11,0.6)]" />
-                  <span className="w-2.5 h-2.5 rounded-full bg-[#10b981] inline-block shadow-[0_0_8px_rgba(16,185,129,0.6)]" />
-                  <span className="ml-2 text-[11px] text-slate-300 font-semibold px-2 py-0.5 rounded bg-white/[0.06] border border-white/10">
-                    TS app.ts
-                  </span>
-                </div>
-                <div className="flex items-center gap-1.5 px-2.5 py-0.5 rounded-full bg-emerald-950/50 border border-emerald-500/30 text-[10px] text-emerald-300 font-mono shadow-[0_0_12px_rgba(16,185,129,0.2)]">
-                  <span className="w-1.5 h-1.5 rounded-full bg-emerald-400 animate-pulse" />
-                  Live Coding
-                </div>
-              </div>
-
-              {/* Code with Line Numbers 1 to 19 matching exact photo */}
-              <div className="font-mono text-[11px] leading-[1.65] text-slate-300 overflow-x-auto select-none py-1 whitespace-nowrap">
-                <p><span className="text-slate-600 inline-block w-5 text-right mr-3 select-none">1</span><span className="text-cyan-400">import</span> &#123; createServer &#125; <span className="text-cyan-400">from</span> <span className="text-emerald-400">&apos;http&apos;</span>;</p>
-                <p><span className="text-slate-600 inline-block w-5 text-right mr-3 select-none">2</span><span className="text-cyan-400">import</span> &#123; readFile &#125; <span className="text-cyan-400">from</span> <span className="text-emerald-400">&apos;fs/promises&apos;</span>;</p>
-                <p><span className="text-slate-600 inline-block w-5 text-right mr-3 select-none">3</span><span className="text-cyan-400">import</span> path <span className="text-cyan-400">from</span> <span className="text-emerald-400">&apos;path&apos;</span>;</p>
-                <p><span className="text-slate-600 inline-block w-5 text-right mr-3 select-none">4</span></p>
-                <p><span className="text-slate-600 inline-block w-5 text-right mr-3 select-none">5</span><span className="text-cyan-400">const</span> server = createServer(<span className="text-cyan-400">async</span> (req, res) =&gt; &#123;</p>
-                <p><span className="text-slate-600 inline-block w-5 text-right mr-3 select-none">6</span>  <span className="text-cyan-400">const</span> file = path.join(process.cwd(), <span className="text-emerald-400">&apos;public&apos;</span>);</p>
-                <p><span className="text-slate-600 inline-block w-5 text-right mr-3 select-none">7</span>  <span className="text-cyan-400">try</span> &#123;</p>
-                <p><span className="text-slate-600 inline-block w-5 text-right mr-3 select-none">8</span>    <span className="text-cyan-400">const</span> data = <span className="text-cyan-400">await</span> readFile(file);</p>
-                <p><span className="text-slate-600 inline-block w-5 text-right mr-3 select-none">9</span>    res.writeHead(200, &#123; <span className="text-emerald-400">&apos;Content-Type&apos;</span>: <span className="text-emerald-400">&apos;text/html&apos;</span> &#125;);</p>
-                <p><span className="text-slate-600 inline-block w-5 text-right mr-3 select-none">10</span>   res.end(data);</p>
-                <p><span className="text-slate-600 inline-block w-5 text-right mr-3 select-none">11</span> &#125; <span className="text-cyan-400">catch</span> (error) &#123;</p>
-                <p><span className="text-slate-600 inline-block w-5 text-right mr-3 select-none">12</span>   res.writeHead(404);</p>
-                <p><span className="text-slate-600 inline-block w-5 text-right mr-3 select-none">13</span>   res.end(<span className="text-emerald-400">&apos;Not Found&apos;</span>);</p>
-                <p><span className="text-slate-600 inline-block w-5 text-right mr-3 select-none">14</span> &#125;</p>
-                <p><span className="text-slate-600 inline-block w-5 text-right mr-3 select-none">15</span>&#125;);</p>
-                <p><span className="text-slate-600 inline-block w-5 text-right mr-3 select-none">16</span></p>
-                <p><span className="text-slate-600 inline-block w-5 text-right mr-3 select-none">17</span>server.listen(3000, () =&gt; &#123;</p>
-                <p><span className="text-slate-600 inline-block w-5 text-right mr-3 select-none">18</span>  console.log(<span className="text-emerald-400">&apos;Server running at http://localhost:3000&apos;</span>);</p>
-                <p><span className="text-slate-600 inline-block w-5 text-right mr-3 select-none">19</span>&#125;);</p>
-              </div>
-            </div>
-          </div>
-
-          {/* CENTER COLUMN: Main Heading, Subtitle & Search (5 cols) */}
-          <div className="lg:col-span-5 min-w-0 text-center flex flex-col justify-center space-y-4 px-2">
-            {/* Top Badge matching photo */}
-            <div className="inline-flex items-center gap-2 px-3.5 py-1 rounded-full bg-white/[0.04] border border-white/10 backdrop-blur-xl shadow-lg mx-auto">
-              <span className="text-xs font-mono text-slate-300">Developer Tools for Modern Web</span>
-            </div>
-
-            {/* Main Title matching photo: Cyan glowing "Developer Tools." */}
-            <h1 className="text-3xl sm:text-4xl lg:text-5xl font-black text-white tracking-tight leading-[1.12]">
-              Powerful{' '}
-              <span className="text-transparent bg-clip-text bg-gradient-to-r from-[#00f0ff] via-[#38bdf8] to-[#818cf8] drop-shadow-[0_0_25px_rgba(0,240,255,0.45)]">
-                Developer Tools.
-              </span>
+          {/* Left Column: Heading, Subtitle, Search, Tags (6 cols) */}
+          <div className="lg:col-span-6 space-y-6 text-left">
+            {/* Title matching exact photo */}
+            <h1 className="text-4xl sm:text-5xl lg:text-[54px] font-black tracking-tight leading-[1.12] text-white">
+              Supercharge Your
               <br />
-              One Simple Workspace.
+              <span className="text-transparent bg-clip-text bg-gradient-to-r from-[#00f0ff] via-[#38bdf8] to-[#a855f7] drop-shadow-[0_0_30px_rgba(0,240,255,0.4)]">
+                Development Workflow
+              </span>
             </h1>
 
-            {/* Subtitle */}
-            <p className="text-slate-300 text-xs sm:text-sm max-w-lg mx-auto leading-relaxed">
-              Fast. Secure. No Signup Required.
-              <br />
-              Boost your productivity with our collection of free developer tools.
+            {/* Subtitle matching exact photo */}
+            <p className="text-slate-300 text-sm sm:text-base max-w-xl leading-relaxed">
+              12+ powerful developer tools in one place. Convert, validate, secure, and optimize your code, data and AI workflows — faster.
             </p>
 
-            {/* Search Bar with Purple Gradient Search button matching photo */}
-            <div className="pt-2 max-w-lg mx-auto w-full">
-              <div className="relative flex items-center rounded-2xl crystal-input shadow-2xl focus-within:border-cyan-400/80 transition-all p-1.5">
+            {/* Search Box matching exact photo with purple arrow button inside */}
+            <div className="pt-2 max-w-lg">
+              <div className="relative flex items-center rounded-2xl crystal-input p-1.5 shadow-[0_12px_35px_rgba(0,0,0,0.5)] focus-within:border-cyan-400/80 transition-all">
                 <Search className="w-4 h-4 text-slate-400 ml-3 shrink-0" />
                 <input
                   type="text"
                   value={searchQuery}
                   onChange={(e) => onSearchChange(e.target.value)}
-                  placeholder="Search tools... (e.g. JSON to TypeScript, JWT Decoder)"
-                  className="w-full bg-transparent px-3 py-2 text-xs sm:text-sm text-white placeholder-slate-400 focus:outline-none"
+                  placeholder='Try "json to typescript" or "jwt decoder"'
+                  className="w-full bg-transparent px-3 py-2 text-xs sm:text-sm text-white placeholder-slate-400 focus:outline-none font-sans"
                 />
                 <button
                   type="button"
-                  className="px-6 py-2.5 rounded-xl font-bold text-xs text-white bg-gradient-to-r from-[#6366f1] via-[#7c3aed] to-[#8b5cf6] shadow-[0_0_20px_rgba(139,92,246,0.5)] hover:shadow-[0_0_25px_rgba(139,92,246,0.7)] hover:scale-[1.02] active:scale-[0.98] transition-all shrink-0"
+                  onClick={() => onOpenTool?.('json-to-typescript-zod')}
+                  className="w-10 h-10 rounded-xl bg-gradient-to-r from-blue-600 via-indigo-600 to-purple-600 flex items-center justify-center text-white shadow-[0_0_15px_rgba(99,102,241,0.5)] hover:scale-105 active:scale-95 transition-all shrink-0 cursor-pointer"
                 >
-                  Search
+                  <ArrowRight className="w-4 h-4" />
                 </button>
               </div>
 
-              {/* Popular Searches Pills */}
-              <div className="flex flex-wrap items-center justify-center gap-2 mt-3 text-xs font-mono text-slate-400">
-                <span className="text-[11px]">Popular searches:</span>
-                {POPULAR_SEARCHES.map((tag) => (
+              {/* Popular Tags matching photo: Popular: [JSON] [JWT] [cURL] [Markdown] [UUID] */}
+              <div className="flex flex-wrap items-center gap-2 mt-4 text-xs font-mono text-slate-400">
+                <span className="text-[11px] text-slate-400 font-sans">Popular:</span>
+                {POPULAR_TAGS.map((tag) => (
                   <button
                     key={tag}
-                    onClick={() => onSearchChange(tag)}
-                    className="px-2.5 py-0.5 rounded-full bg-white/[0.05] hover:bg-white/[0.1] text-slate-300 hover:text-white border border-white/10 text-[11px] transition-colors"
+                    onClick={() => onSearchChange(tag.toLowerCase())}
+                    className="px-3 py-1 rounded-full crystal-card text-slate-300 hover:text-white hover:border-cyan-400/40 text-[11px] font-sans transition-all shadow-sm cursor-pointer"
                   >
                     {tag}
                   </button>
@@ -184,379 +95,515 @@ export function Hero({
             </div>
           </div>
 
-          {/* RIGHT COLUMN: Two Stacked Output Windows (3 cols) */}
-          <div className="lg:col-span-3 min-w-0 space-y-4 hidden lg:flex flex-col justify-between">
-            {/* Box 1: Output Window */}
-            <div className="rounded-2xl crystal-glass p-4 shadow-[0_0_25px_rgba(6,182,212,0.15)] hover:border-cyan-400/40 transition-all">
-              <div className="flex items-center justify-between pb-2 mb-2 border-b border-white/[0.08] text-xs font-mono">
-                <div className="flex items-center gap-1.5 text-slate-300 font-semibold text-[11px]">
-                  <span className="text-slate-400">Output</span>
+          {/* Right Column: 3D Holographic Floating Code Window & Glass Cards */}
+          <div className="lg:col-span-6 relative hidden md:flex items-center justify-center min-h-[440px] select-none">
+            
+            {/* Playful Hand-Drawn Annotation Text & Curving Arrow pointing to cards */}
+            <div className="absolute top-2 right-4 z-30 hidden sm:flex flex-col items-end pointer-events-none">
+              <span className="text-xs text-slate-300 italic font-mono tracking-wide leading-tight text-right">
+                Simple tools.
+                <br />
+                Big productivity.
+              </span>
+              <svg className="w-12 h-10 text-slate-400 mt-1 mr-2" viewBox="0 0 60 45" fill="none">
+                <path
+                  d="M52 4 C38 12, 14 18, 12 36"
+                  stroke="currentColor"
+                  strokeWidth="1.8"
+                  strokeLinecap="round"
+                />
+                <path
+                  d="M6 28 L11 38 L19 32"
+                  stroke="currentColor"
+                  strokeWidth="1.8"
+                  strokeLinecap="round"
+                  strokeLinejoin="round"
+                />
+              </svg>
+            </div>
+
+            {/* Glowing Neon Cyber Circuit Traces Connecting Elements (as in photo) */}
+            <svg
+              className="absolute inset-0 w-full h-full pointer-events-none z-0"
+              viewBox="0 0 500 360"
+              fill="none"
+            >
+              <defs>
+                <linearGradient id="neonCyan" x1="0%" y1="0%" x2="100%" y2="100%">
+                  <stop offset="0%" stopColor="#00f0ff" stopOpacity="0.8" />
+                  <stop offset="100%" stopColor="#38bdf8" stopOpacity="0.3" />
+                </linearGradient>
+                <filter id="cyanGlow" x="-20%" y="-20%" width="140%" height="140%">
+                  <feGaussianBlur stdDeviation="3" result="blur" />
+                  <feMerge>
+                    <feMergeNode in="blur" />
+                    <feMergeNode in="SourceGraphic" />
+                  </feMerge>
+                </filter>
+              </defs>
+
+              {/* Wire from chevron node to central window */}
+              <path
+                d="M 60 180 C 100 180, 110 110, 150 110"
+                stroke="url(#neonCyan)"
+                strokeWidth="1.8"
+                filter="url(#cyanGlow)"
+              />
+              <circle cx="60" cy="180" r="3.5" fill="#00f0ff" filter="url(#cyanGlow)" />
+
+              {/* Wire looping around editor to top-right JWT */}
+              <path
+                d="M 190 60 C 260 40, 360 45, 410 95"
+                stroke="url(#neonCyan)"
+                strokeWidth="1.5"
+                strokeDasharray="4 4"
+                opacity="0.6"
+              />
+
+              {/* Wire looping down to bottom-right JWT */}
+              <path
+                d="M 370 230 C 390 250, 380 270, 420 280"
+                stroke="url(#neonCyan)"
+                strokeWidth="1.8"
+                filter="url(#cyanGlow)"
+              />
+              <circle cx="420" cy="280" r="3" fill="#00f0ff" />
+            </svg>
+
+            {/* 3D Floating Chevron Node (Left of Editor) */}
+            <div className="absolute top-[48%] left-4 z-20 w-11 h-11 rounded-2xl crystal-glass flex items-center justify-center shadow-[0_0_20px_rgba(0,240,255,0.4)] border border-cyan-400/40">
+              <ChevronRight className="w-5 h-5 text-cyan-400" />
+            </div>
+
+            {/* Central Dark 3D Code Editor Perspective Card */}
+            <div className="w-[390px] h-[285px] rounded-3xl crystal-glass p-5 shadow-[0_25px_60px_-15px_rgba(0,0,0,0.8)] border border-cyan-500/30 relative z-10 transform -rotate-1 hover:rotate-0 transition-all duration-500 bg-[#060a14]/85">
+              <div className="flex items-center gap-1.5 pb-3 border-b border-white/10">
+                <span className="w-2.5 h-2.5 rounded-full bg-[#f43f5e]" />
+                <span className="w-2.5 h-2.5 rounded-full bg-[#f59e0b]" />
+                <span className="w-2.5 h-2.5 rounded-full bg-[#10b981]" />
+                <span className="ml-2 text-[10px] font-mono text-slate-400">nexkit.app.ts</span>
+              </div>
+              
+              <div className="pt-3 font-mono text-[11px] leading-relaxed text-slate-300 space-y-1 text-left">
+                <p>
+                  <span className="text-cyan-400">const</span>{' '}
+                  <span className="text-blue-300 font-semibold">app</span>{' '}
+                  <span className="text-slate-400">=</span>{' '}
+                  <span className="text-purple-400">new NexKit</span>();
+                </p>
+                <p>
+                  <span className="text-cyan-400">await</span> app.transform(&#123;
+                </p>
+                <p className="pl-4">
+                  <span className="text-slate-300">input:</span>{' '}
+                  <span className="text-emerald-400">&quot;raw_payload&quot;</span>,
+                </p>
+                <p className="pl-4">
+                  <span className="text-slate-300">target:</span>{' '}
+                  <span className="text-amber-400">&quot;typescript&quot;</span>,
+                </p>
+                <p className="pl-4">
+                  <span className="text-slate-300">validate:</span>{' '}
+                  <span className="text-purple-300">true</span>
+                </p>
+                <p>&#125;);</p>
+                <p className="text-emerald-400 pt-1">// Output compiled in 0.2ms</p>
+              </div>
+
+              {/* Faint code indentation guides */}
+              <div className="absolute right-5 bottom-4 text-[10px] font-mono text-cyan-400/50">
+                100% Client-Side
+              </div>
+            </div>
+
+            {/* 3D Floating JSON Card (Top Left Corner of Editor) */}
+            <div className="absolute top-4 left-16 z-20 p-3 rounded-2xl bg-gradient-to-br from-blue-600/40 to-indigo-800/50 backdrop-blur-2xl border border-blue-400/50 shadow-[0_15px_35px_rgba(59,130,246,0.5)] animate-bounce duration-[4000ms]">
+              <div className="flex flex-col items-center">
+                <div className="w-10 h-10 rounded-xl bg-blue-600 flex items-center justify-center text-white text-base font-mono font-bold shadow-md">
+                  &#123;&#125;
                 </div>
-                <span className="flex items-center gap-1 text-[10px] text-emerald-300 bg-emerald-950/40 px-2 py-0.5 rounded-full border border-emerald-500/30">
-                  <span className="w-1.5 h-1.5 rounded-full bg-emerald-400" />
-                  JSON Formatter
-                </span>
-              </div>
-              <div className="font-mono text-[11px] text-slate-300 leading-relaxed py-1 whitespace-nowrap overflow-x-auto">
-                <p className="text-slate-400">&#123;</p>
-                <p className="pl-3"><span className="text-cyan-400">&quot;success&quot;</span>: <span className="text-emerald-400">true</span>,</p>
-                <p className="pl-3"><span className="text-cyan-400">&quot;data&quot;</span>: &#123;</p>
-                <p className="pl-6"><span className="text-cyan-400">&quot;id&quot;</span>: <span className="text-amber-300">&quot;12345&quot;</span>,</p>
-                <p className="pl-6"><span className="text-cyan-400">&quot;name&quot;</span>: <span className="text-amber-300">&quot;NexKit&quot;</span>,</p>
-                <p className="pl-6"><span className="text-cyan-400">&quot;status&quot;</span>: <span className="text-amber-300">&quot;active&quot;</span></p>
-                <p className="pl-3">&#125;</p>
-                <p className="text-slate-400">&#125;</p>
-              </div>
-              <div className="pt-2 mt-1 border-t border-white/5 flex items-center justify-start">
-                <span className="flex items-center gap-1 text-[9px] text-cyan-300 bg-cyan-950/40 px-2 py-0.5 rounded-full border border-cyan-500/30 font-mono">
-                  JSON Formatter
+                <span className="text-[10px] font-mono font-bold text-white mt-1.5 uppercase tracking-wider">
+                  JSON
                 </span>
               </div>
             </div>
 
-            {/* Box 2: Converted Code Window */}
-            <div className="rounded-2xl crystal-glass p-4 shadow-[0_0_25px_rgba(168,85,247,0.18)] hover:border-purple-400/50 transition-all">
-              <div className="flex items-center justify-between pb-2 mb-2 border-b border-white/[0.08] text-xs font-mono">
-                <span className="text-[11px] font-semibold text-slate-200">TS Converted Code</span>
-                <button
-                  onClick={handleCopyCode}
-                  className="flex items-center gap-1 text-[10px] text-slate-300 hover:text-white px-2 py-0.5 rounded bg-white/[0.06] hover:bg-white/10 transition-colors"
-                >
-                  {copiedCode ? <Check className="w-3 h-3 text-emerald-400" /> : <Copy className="w-3 h-3" />}
-                  <span>{copiedCode ? 'Copied' : 'Copy'}</span>
-                </button>
-              </div>
-              <div className="font-mono text-[11px] text-slate-200 leading-relaxed py-1 whitespace-nowrap overflow-x-auto">
-                <p><span className="text-cyan-400">interface</span> <span className="text-amber-300">User</span> &#123;</p>
-                <p className="pl-4">id: <span className="text-cyan-400">string</span>;</p>
-                <p className="pl-4">name: <span className="text-cyan-400">string</span>;</p>
-                <p className="pl-4">status: <span className="text-cyan-400">string</span>;</p>
-                <p>&#125;</p>
-              </div>
-              <div className="pt-2 mt-2 border-t border-white/5 flex items-center justify-end">
-                <span className="flex items-center gap-1 text-[10px] text-cyan-300 bg-cyan-950/50 px-2.5 py-0.5 rounded-full border border-cyan-500/30 font-mono">
-                  <span className="w-1.5 h-1.5 rounded-full bg-cyan-400" />
-                  JSON ➔ TypeScript
+            {/* 3D Floating JWT Shield Card (Top Right of Editor) */}
+            <div className="absolute top-20 right-6 z-20 p-3 rounded-2xl bg-gradient-to-br from-cyan-500/30 to-blue-600/40 backdrop-blur-2xl border border-cyan-400/50 shadow-[0_15px_35px_rgba(6,182,212,0.45)]">
+              <div className="flex flex-col items-center">
+                <div className="w-10 h-10 rounded-xl bg-gradient-to-br from-cyan-500 to-blue-600 flex items-center justify-center text-white shadow-md">
+                  <ShieldCheck className="w-5 h-5 text-white" />
+                </div>
+                <span className="text-[10px] font-mono font-bold text-cyan-200 mt-1.5 uppercase tracking-wider">
+                  JWT
                 </span>
               </div>
             </div>
+
+            {/* 3D Floating JWT Shield Card (Bottom Right of Editor) */}
+            <div className="absolute bottom-6 right-16 z-20 p-3 rounded-2xl bg-gradient-to-br from-cyan-600/30 to-indigo-700/40 backdrop-blur-2xl border border-cyan-400/50 shadow-[0_15px_35px_rgba(6,182,212,0.45)]">
+              <div className="flex flex-col items-center">
+                <div className="w-10 h-10 rounded-xl bg-cyan-600 flex items-center justify-center text-white shadow-md">
+                  <ShieldCheck className="w-5 h-5 text-white" />
+                </div>
+                <span className="text-[10px] font-mono font-bold text-white mt-1.5 uppercase tracking-wider">
+                  JWT
+                </span>
+              </div>
+            </div>
+
           </div>
 
         </div>
 
         {/* ============================================================== */}
-        {/* ROW 2: THE 4 CATEGORY CARDS (Exact Match to Reference Photo) */}
+        {/* ROW 2: POPULAR CATEGORIES (Exact 4 Cards from Image)           */}
         {/* ============================================================== */}
-        <div id="categories" className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 mb-14">
-          {/* Card 1: AI & Automation (Sparkles icon) */}
-          <div
-            onClick={() => onSelectCategory('ai-schemas')}
-            className="p-5 rounded-2xl crystal-card transition-all duration-300 cursor-pointer group shadow-xl hover:border-cyan-500/50 hover:-translate-y-1"
-          >
-            <div className="w-10 h-10 rounded-xl bg-cyan-950/60 border border-cyan-500/30 flex items-center justify-center mb-3 text-cyan-400 shadow-[0_0_15px_rgba(6,182,212,0.2)]">
-              <Sparkles className="w-5 h-5" />
+        <div id="categories" className="mb-20">
+          <div className="flex items-center justify-between mb-6">
+            <div>
+              <h2 className="text-xl sm:text-2xl font-bold text-white tracking-tight">
+                Popular Categories
+              </h2>
+              <p className="text-xs sm:text-sm text-slate-400 mt-0.5">
+                Explore tools by category and find what you need.
+              </p>
             </div>
-            <h4 className="text-sm font-bold text-white group-hover:text-cyan-300 transition-colors">
-              AI & Automation
-            </h4>
-            <p className="text-[11px] text-slate-300 mt-1 line-clamp-2">
-              Smarter tools for faster workflows and automation.
-            </p>
-            <div className="mt-4 pt-2 border-t border-white/5 flex items-center justify-between text-[11px] font-mono text-slate-400">
-              <span>12 tools</span>
-              <ArrowRight className="w-3.5 h-3.5 group-hover:translate-x-1 transition-transform text-cyan-400" />
-            </div>
-          </div>
-
-          {/* Card 2: Privacy & Security (Shield icon) */}
-          <div
-            onClick={() => onSelectCategory('security-code')}
-            className="p-5 rounded-2xl crystal-card transition-all duration-300 cursor-pointer group shadow-xl hover:border-emerald-500/50 hover:-translate-y-1"
-          >
-            <div className="w-10 h-10 rounded-xl bg-emerald-950/60 border border-emerald-500/30 flex items-center justify-center mb-3 text-emerald-400 shadow-[0_0_15px_rgba(16,185,129,0.2)]">
-              <Shield className="w-5 h-5" />
-            </div>
-            <h4 className="text-sm font-bold text-white group-hover:text-emerald-300 transition-colors">
-              Privacy & Security
-            </h4>
-            <p className="text-[11px] text-slate-300 mt-1 line-clamp-2">
-              Keep your data safe and private, always.
-            </p>
-            <div className="mt-4 pt-2 border-t border-white/5 flex items-center justify-between text-[11px] font-mono text-slate-400">
-              <span>8 tools</span>
-              <ArrowRight className="w-3.5 h-3.5 group-hover:translate-x-1 transition-transform text-emerald-400" />
-            </div>
-          </div>
-
-          {/* Card 3: Developer Tools (Code2 icon) */}
-          <div
-            onClick={() => onSelectCategory('web-devops')}
-            className="p-5 rounded-2xl crystal-card transition-all duration-300 cursor-pointer group shadow-xl hover:border-indigo-500/50 hover:-translate-y-1"
-          >
-            <div className="w-10 h-10 rounded-xl bg-indigo-950/60 border border-indigo-500/30 flex items-center justify-center mb-3 text-indigo-400 shadow-[0_0_15px_rgba(99,102,241,0.2)]">
-              <Code2 className="w-5 h-5" />
-            </div>
-            <h4 className="text-sm font-bold text-white group-hover:text-indigo-300 transition-colors">
-              Developer Tools
-            </h4>
-            <p className="text-[11px] text-slate-300 mt-1 line-clamp-2">
-              Essential tools for modern developers.
-            </p>
-            <div className="mt-4 pt-2 border-t border-white/5 flex items-center justify-between text-[11px] font-mono text-slate-400">
-              <span>20 tools</span>
-              <ArrowRight className="w-3.5 h-3.5 group-hover:translate-x-1 transition-transform text-indigo-400" />
-            </div>
-          </div>
-
-          {/* Card 4: Creator Tools (Zap icon) */}
-          <div
-            onClick={() => onSelectCategory('css-design')}
-            className="p-5 rounded-2xl crystal-card transition-all duration-300 cursor-pointer group shadow-xl hover:border-pink-500/50 hover:-translate-y-1"
-          >
-            <div className="w-10 h-10 rounded-xl bg-pink-950/60 border border-pink-500/30 flex items-center justify-center mb-3 text-pink-400 shadow-[0_0_15px_rgba(244,63,94,0.2)]">
-              <Zap className="w-5 h-5" />
-            </div>
-            <h4 className="text-sm font-bold text-white group-hover:text-pink-300 transition-colors">
-              Creator Tools
-            </h4>
-            <p className="text-[11px] text-slate-300 mt-1 line-clamp-2">
-              Build, design and create amazing content.
-            </p>
-            <div className="mt-4 pt-2 border-t border-white/5 flex items-center justify-between text-[11px] font-mono text-slate-400">
-              <span>10 tools</span>
-              <ArrowRight className="w-3.5 h-3.5 group-hover:translate-x-1 transition-transform text-pink-400" />
-            </div>
-          </div>
-        </div>
-
-        {/* ============================================================== */}
-        {/* ROW 3: POPULAR TOOLS (Exact 8 Cards in 2 Rows of 4 from Photo) */}
-        {/* ============================================================== */}
-        <div id="tools" className="mb-10">
-          <div className="flex items-center justify-between mb-5">
-            <div className="flex items-center gap-2.5">
-              <span className="text-xl">🔥</span>
-              <div>
-                <h3 className="text-lg font-bold text-white tracking-tight">Popular Tools</h3>
-                <p className="text-xs text-slate-400">Most used tools by developers around the world.</p>
-              </div>
-            </div>
-            <a href="#all-tools" className="text-xs font-mono text-slate-400 hover:text-cyan-300 transition-colors">
-              View all tools ➔
+            <a href="#featured-tools" className="text-xs font-semibold text-blue-400 hover:text-cyan-300 transition-colors flex items-center gap-1">
+              View All <ArrowRight className="w-3.5 h-3.5" />
             </a>
           </div>
 
-          {/* 8 Popular Tool Cards (4 x 2) */}
-          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
-            {/* 1: JSON to TypeScript */}
+          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5">
+            {/* 1: AI & Automation */}
             <div
-              onClick={() => onOpenTool?.('json-to-typescript-zod')}
-              className="p-4 rounded-2xl crystal-card transition-all duration-300 cursor-pointer group shadow-xl hover:border-cyan-500/50 hover:-translate-y-1 flex flex-col justify-between"
+              onClick={() => onSelectCategory('ai-schemas')}
+              className="p-6 rounded-3xl crystal-card hover:border-cyan-500/50 transition-all duration-300 cursor-pointer group flex flex-col justify-between"
             >
               <div>
-                <div className="flex items-center justify-between mb-3">
-                  <div className="w-8 h-8 rounded-lg bg-cyan-950/60 border border-cyan-500/30 flex items-center justify-center text-cyan-400 text-xs font-mono font-bold">
-                    &lt;/&gt;
-                  </div>
-                  <span className="text-[10px] font-mono px-2 py-0.5 rounded-full bg-purple-950/60 text-purple-300 border border-purple-800/40">
-                    Popular
-                  </span>
+                <div className="w-12 h-12 rounded-2xl bg-cyan-950/60 border border-cyan-500/30 flex items-center justify-center mb-4 text-cyan-400 shadow-[0_0_20px_rgba(6,182,212,0.25)] group-hover:scale-105 transition-transform">
+                  <Sparkles className="w-6 h-6" />
                 </div>
-                <h4 className="text-xs font-bold text-white group-hover:text-cyan-300 transition-colors">
-                  JSON to TypeScript
-                </h4>
-                <p className="text-[11px] text-slate-400 mt-1 line-clamp-2">
-                  Convert JSON to TypeScript interfaces.
+                <h3 className="text-base font-bold text-white group-hover:text-cyan-300 transition-colors">
+                  AI & Automation
+                </h3>
+                <p className="text-xs text-slate-300 mt-1.5 leading-relaxed">
+                  AI tools, automation helpers, & cost calculators.
                 </p>
               </div>
-              <div className="mt-4 pt-2 border-t border-white/5 flex items-center justify-between text-[11px] font-semibold text-slate-300 group-hover:text-cyan-300">
-                <span>Open Tool ➔</span>
+              <div className="mt-6 pt-4 border-t border-white/5 flex items-center justify-between text-xs font-mono text-slate-400">
+                <span className="text-cyan-400 font-semibold">3+ tools</span>
+                <span className="w-7 h-7 rounded-full bg-white/5 border border-white/10 flex items-center justify-center text-slate-300 group-hover:bg-cyan-500 group-hover:text-black transition-all">
+                  <ArrowRight className="w-3.5 h-3.5" />
+                </span>
               </div>
             </div>
 
-            {/* 2: JWT Decoder */}
+            {/* 2: Privacy & Security */}
             <div
-              onClick={() => onOpenTool?.('jwt-inspector')}
-              className="p-4 rounded-2xl crystal-card transition-all duration-300 cursor-pointer group shadow-xl hover:border-purple-500/50 hover:-translate-y-1 flex flex-col justify-between"
+              onClick={() => onSelectCategory('security-code')}
+              className="p-6 rounded-3xl crystal-card hover:border-emerald-500/50 transition-all duration-300 cursor-pointer group flex flex-col justify-between"
             >
               <div>
-                <div className="flex items-center justify-between mb-3">
-                  <div className="w-8 h-8 rounded-lg bg-purple-950/60 border border-purple-500/30 flex items-center justify-center text-purple-400 text-sm font-bold">
-                    ✱
-                  </div>
-                  <span className="text-[10px] font-mono px-2 py-0.5 rounded-full bg-purple-950/60 text-purple-300 border border-purple-800/40">
-                    Popular
-                  </span>
+                <div className="w-12 h-12 rounded-2xl bg-emerald-950/60 border border-emerald-500/30 flex items-center justify-center mb-4 text-emerald-400 shadow-[0_0_20px_rgba(16,185,129,0.25)] group-hover:scale-105 transition-transform">
+                  <ShieldCheck className="w-6 h-6" />
                 </div>
-                <h4 className="text-xs font-bold text-white group-hover:text-purple-300 transition-colors">
-                  JWT Decoder
-                </h4>
-                <p className="text-[11px] text-slate-400 mt-1 line-clamp-2">
-                  Decode and inspect JWT tokens.
+                <h3 className="text-base font-bold text-white group-hover:text-emerald-300 transition-colors">
+                  Privacy & Security
+                </h3>
+                <p className="text-xs text-slate-300 mt-1.5 leading-relaxed">
+                  Protect your data, redact info, & stay secure.
                 </p>
               </div>
-              <div className="mt-4 pt-2 border-t border-white/5 flex items-center justify-between text-[11px] font-semibold text-slate-300 group-hover:text-purple-300">
-                <span>Open Tool ➔</span>
+              <div className="mt-6 pt-4 border-t border-white/5 flex items-center justify-between text-xs font-mono text-slate-400">
+                <span className="text-emerald-400 font-semibold">3+ tools</span>
+                <span className="w-7 h-7 rounded-full bg-white/5 border border-white/10 flex items-center justify-center text-slate-300 group-hover:bg-emerald-500 group-hover:text-black transition-all">
+                  <ArrowRight className="w-3.5 h-3.5" />
+                </span>
               </div>
             </div>
 
-            {/* 3: Markdown Cleaner */}
+            {/* 3: Creator Economy */}
             <div
-              onClick={() => onOpenTool?.('markdown-cleaner')}
-              className="p-4 rounded-2xl crystal-card transition-all duration-300 cursor-pointer group shadow-xl hover:border-indigo-500/50 hover:-translate-y-1 flex flex-col justify-between"
+              onClick={() => onSelectCategory('css-design')}
+              className="p-6 rounded-3xl crystal-card hover:border-purple-500/50 transition-all duration-300 cursor-pointer group flex flex-col justify-between"
             >
               <div>
-                <div className="flex items-center justify-between mb-3">
-                  <div className="w-8 h-8 rounded-lg bg-indigo-950/60 border border-indigo-500/30 flex items-center justify-center text-indigo-400 text-xs">
-                    <FileText className="w-4 h-4" />
-                  </div>
+                <div className="w-12 h-12 rounded-2xl bg-purple-950/60 border border-purple-500/30 flex items-center justify-center mb-4 text-purple-400 shadow-[0_0_20px_rgba(168,85,247,0.25)] group-hover:scale-105 transition-transform">
+                  <Video className="w-6 h-6" />
                 </div>
-                <h4 className="text-xs font-bold text-white group-hover:text-indigo-300 transition-colors">
-                  Markdown Cleaner
-                </h4>
-                <p className="text-[11px] text-slate-400 mt-1 line-clamp-2">
-                  Remove unwanted elements from MD.
+                <h3 className="text-base font-bold text-white group-hover:text-purple-300 transition-colors">
+                  Creator Economy
+                </h3>
+                <p className="text-xs text-slate-300 mt-1.5 leading-relaxed">
+                  Tools for creators, marketers & influencers.
                 </p>
               </div>
-              <div className="mt-4 pt-2 border-t border-white/5 flex items-center justify-between text-[11px] font-semibold text-slate-300 group-hover:text-indigo-300">
-                <span>Open Tool ➔</span>
+              <div className="mt-6 pt-4 border-t border-white/5 flex items-center justify-between text-xs font-mono text-slate-400">
+                <span className="text-purple-400 font-semibold">3+ tools</span>
+                <span className="w-7 h-7 rounded-full bg-white/5 border border-white/10 flex items-center justify-center text-slate-300 group-hover:bg-purple-500 group-hover:text-black transition-all">
+                  <ArrowRight className="w-3.5 h-3.5" />
+                </span>
               </div>
             </div>
 
-            {/* 4: cURL to Fetch */}
+            {/* 4: Business & Web3 */}
             <div
-              onClick={() => onOpenTool?.('curl-to-typesafe')}
-              className="p-4 rounded-2xl crystal-card transition-all duration-300 cursor-pointer group shadow-xl hover:border-teal-500/50 hover:-translate-y-1 flex flex-col justify-between"
+              onClick={() => onSelectCategory('web-devops')}
+              className="p-6 rounded-3xl crystal-card hover:border-amber-500/50 transition-all duration-300 cursor-pointer group flex flex-col justify-between"
             >
               <div>
-                <div className="flex items-center justify-between mb-3">
-                  <div className="w-8 h-8 rounded-lg bg-teal-950/60 border border-teal-500/30 flex items-center justify-center text-teal-400 text-xs font-mono">
-                    &gt;_
-                  </div>
-                  <span className="text-[10px] font-mono px-2 py-0.5 rounded-full bg-emerald-950/60 text-emerald-300 border border-emerald-800/40">
-                    New
-                  </span>
+                <div className="w-12 h-12 rounded-2xl bg-amber-950/60 border border-amber-500/30 flex items-center justify-center mb-4 text-amber-400 shadow-[0_0_20px_rgba(245,158,11,0.25)] group-hover:scale-105 transition-transform">
+                  <BarChart3 className="w-6 h-6" />
                 </div>
-                <h4 className="text-xs font-bold text-white group-hover:text-teal-300 transition-colors">
-                  cURL to Fetch
-                </h4>
-                <p className="text-[11px] text-slate-400 mt-1 line-clamp-2">
-                  Convert cURL commands to JavaScript.
+                <h3 className="text-base font-bold text-white group-hover:text-amber-300 transition-colors">
+                  Business & Web3
+                </h3>
+                <p className="text-xs text-slate-300 mt-1.5 leading-relaxed">
+                  Finance, contracts, crypto & business utilities.
                 </p>
               </div>
-              <div className="mt-4 pt-2 border-t border-white/5 flex items-center justify-between text-[11px] font-semibold text-slate-300 group-hover:text-teal-300">
-                <span>Open Tool ➔</span>
-              </div>
-            </div>
-
-            {/* 5: Base64 Encoder/Decoder */}
-            <div
-              onClick={() => onOpenTool?.('base64-studio')}
-              className="p-4 rounded-2xl crystal-card transition-all duration-300 cursor-pointer group shadow-xl hover:border-amber-500/50 hover:-translate-y-1 flex flex-col justify-between"
-            >
-              <div>
-                <div className="flex items-center justify-between mb-3">
-                  <div className="w-8 h-8 rounded-lg bg-amber-950/60 border border-amber-500/30 flex items-center justify-center text-amber-400 text-xs">
-                    <LayoutGrid className="w-4 h-4" />
-                  </div>
-                </div>
-                <h4 className="text-xs font-bold text-white group-hover:text-amber-300 transition-colors">
-                  Base64 Encoder/Decoder
-                </h4>
-                <p className="text-[11px] text-slate-400 mt-1 line-clamp-2">
-                  Encode and decode Base64 data.
-                </p>
-              </div>
-              <div className="mt-4 pt-2 border-t border-white/5 flex items-center justify-between text-[11px] font-semibold text-slate-300 group-hover:text-amber-300">
-                <span>Open Tool ➔</span>
-              </div>
-            </div>
-
-            {/* 6: Regex Tester */}
-            <div
-              onClick={() => onOpenTool?.('regex-tester')}
-              className="p-4 rounded-2xl crystal-card transition-all duration-300 cursor-pointer group shadow-xl hover:border-purple-500/50 hover:-translate-y-1 flex flex-col justify-between"
-            >
-              <div>
-                <div className="flex items-center justify-between mb-3">
-                  <div className="w-8 h-8 rounded-lg bg-purple-950/60 border border-purple-500/30 flex items-center justify-center text-purple-400 text-xs">
-                    <Code className="w-4 h-4" />
-                  </div>
-                </div>
-                <h4 className="text-xs font-bold text-white group-hover:text-purple-300 transition-colors">
-                  Regex Tester
-                </h4>
-                <p className="text-[11px] text-slate-400 mt-1 line-clamp-2">
-                  Test and debug regular expressions.
-                </p>
-              </div>
-              <div className="mt-4 pt-2 border-t border-white/5 flex items-center justify-between text-[11px] font-semibold text-slate-300 group-hover:text-purple-300">
-                <span>Open Tool ➔</span>
-              </div>
-            </div>
-
-            {/* 7: Image Compressor */}
-            <div
-              onClick={() => onOpenTool?.('image-compressor')}
-              className="p-4 rounded-2xl crystal-card transition-all duration-300 cursor-pointer group shadow-xl hover:border-emerald-500/50 hover:-translate-y-1 flex flex-col justify-between"
-            >
-              <div>
-                <div className="flex items-center justify-between mb-3">
-                  <div className="w-8 h-8 rounded-lg bg-emerald-950/60 border border-emerald-500/30 flex items-center justify-center text-emerald-400 text-xs">
-                    <ImageIcon className="w-4 h-4" />
-                  </div>
-                </div>
-                <h4 className="text-xs font-bold text-white group-hover:text-emerald-300 transition-colors">
-                  Image Compressor
-                </h4>
-                <p className="text-[11px] text-slate-400 mt-1 line-clamp-2">
-                  Compress images without losing quality.
-                </p>
-              </div>
-              <div className="mt-4 pt-2 border-t border-white/5 flex items-center justify-between text-[11px] font-semibold text-slate-300 group-hover:text-emerald-300">
-                <span>Open Tool ➔</span>
-              </div>
-            </div>
-
-            {/* 8: Code Snippet Card */}
-            <div
-              onClick={() => onOpenTool?.('code-beautifier-snap')}
-              className="p-4 rounded-2xl crystal-card transition-all duration-300 cursor-pointer group shadow-xl hover:border-pink-500/50 hover:-translate-y-1 flex flex-col justify-between"
-            >
-              <div>
-                <div className="flex items-center justify-between mb-3">
-                  <div className="w-8 h-8 rounded-lg bg-pink-950/60 border border-pink-500/30 flex items-center justify-center text-pink-400 text-xs">
-                    <Camera className="w-4 h-4" />
-                  </div>
-                  <span className="text-[10px] font-mono px-2 py-0.5 rounded-full bg-cyan-950/60 text-cyan-300 border border-cyan-800/40">
-                    New
-                  </span>
-                </div>
-                <h4 className="text-xs font-bold text-white group-hover:text-pink-300 transition-colors">
-                  Code Snippet Card
-                </h4>
-                <p className="text-[11px] text-slate-400 mt-1 line-clamp-2">
-                  Create beautiful code image cards.
-                </p>
-              </div>
-              <div className="mt-4 pt-2 border-t border-white/5 flex items-center justify-between text-[11px] font-semibold text-slate-300 group-hover:text-pink-300">
-                <span>Open Tool ➔</span>
+              <div className="mt-6 pt-4 border-t border-white/5 flex items-center justify-between text-xs font-mono text-slate-400">
+                <span className="text-amber-400 font-semibold">3+ tools</span>
+                <span className="w-7 h-7 rounded-full bg-white/5 border border-white/10 flex items-center justify-center text-slate-300 group-hover:bg-amber-500 group-hover:text-black transition-all">
+                  <ArrowRight className="w-3.5 h-3.5" />
+                </span>
               </div>
             </div>
           </div>
         </div>
 
-        {/* Operational Status Pill (Exact match to bottom right of reference) */}
-        <div className="flex justify-end pt-2">
-          <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-[#050814]/75 border border-white/10 text-[11px] font-mono text-slate-300 backdrop-blur-md shadow-md">
-            <span className="w-2 h-2 rounded-full bg-emerald-400 animate-pulse shadow-[0_0_8px_rgba(16,185,129,0.8)]" />
-            <span className="text-white font-medium">All systems operational</span>
-            <span className="text-slate-500">•</span>
-            <span className="text-slate-400">Fast • Secure • Reliable</span>
+        {/* ============================================================== */}
+        {/* ROW 3: FEATURED TOOLS (Exact 8 Cards in 4x2 Grid from Photo)   */}
+        {/* ============================================================== */}
+        <div id="featured-tools" className="mb-24">
+          <div className="flex items-center justify-between mb-6">
+            <div className="flex items-center gap-2.5">
+              <span className="text-xl">🔥</span>
+              <div>
+                <h2 className="text-xl sm:text-2xl font-bold text-white tracking-tight">
+                  Featured Tools
+                </h2>
+                <p className="text-xs text-slate-400">Most popular tools this week</p>
+              </div>
+            </div>
+            <a href="#featured-tools" className="text-xs font-semibold text-blue-400 hover:text-cyan-300 transition-colors flex items-center gap-1">
+              View All Tools <ArrowRight className="w-3.5 h-3.5" />
+            </a>
+          </div>
+
+          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5">
+            {/* 1: JSON -> TypeScript & Zod */}
+            <div
+              onClick={() => onOpenTool?.('json-to-typescript-zod')}
+              className="p-5 rounded-3xl crystal-card hover:border-cyan-500/50 transition-all duration-300 cursor-pointer group flex flex-col justify-between"
+            >
+              <div>
+                <div className="w-10 h-10 rounded-2xl bg-cyan-950/60 border border-cyan-500/30 flex items-center justify-center mb-3 text-cyan-400">
+                  <Code2 className="w-5 h-5" />
+                </div>
+                <h4 className="text-sm font-bold text-white group-hover:text-cyan-300 transition-colors">
+                  JSON ➔ TypeScript & Zod
+                </h4>
+                <p className="text-xs text-slate-300 mt-1.5 line-clamp-2">
+                  Convert JSON to TypeScript interfaces and Zod validation schemas.
+                </p>
+              </div>
+              <div className="mt-5 pt-3 border-t border-white/5 flex items-center justify-between">
+                <span className="text-[10px] font-mono px-2.5 py-0.5 rounded-full bg-cyan-950/60 text-cyan-300 border border-cyan-800/40">
+                  Developer
+                </span>
+                <span className="w-6 h-6 rounded-full bg-white/5 border border-white/10 flex items-center justify-center text-slate-300 group-hover:bg-cyan-500 group-hover:text-black transition-all">
+                  <ArrowRight className="w-3 h-3" />
+                </span>
+              </div>
+            </div>
+
+            {/* 2: cURL -> Fetch/Axios */}
+            <div
+              onClick={() => onOpenTool?.('curl-to-typesafe')}
+              className="p-5 rounded-3xl crystal-card hover:border-teal-500/50 transition-all duration-300 cursor-pointer group flex flex-col justify-between"
+            >
+              <div>
+                <div className="w-10 h-10 rounded-2xl bg-teal-950/60 border border-teal-500/30 flex items-center justify-center mb-3 text-teal-400">
+                  <Terminal className="w-5 h-5" />
+                </div>
+                <h4 className="text-sm font-bold text-white group-hover:text-teal-300 transition-colors">
+                  cURL ➔ Fetch/Axios
+                </h4>
+                <p className="text-xs text-slate-300 mt-1.5 line-clamp-2">
+                  Convert browser network cURL commands into clean, typed Fetch, Axios or Python.
+                </p>
+              </div>
+              <div className="mt-5 pt-3 border-t border-white/5 flex items-center justify-between">
+                <span className="text-[10px] font-mono px-2.5 py-0.5 rounded-full bg-teal-950/60 text-teal-300 border border-teal-800/40">
+                  Developer
+                </span>
+                <span className="w-6 h-6 rounded-full bg-white/5 border border-white/10 flex items-center justify-center text-slate-300 group-hover:bg-teal-500 group-hover:text-black transition-all">
+                  <ArrowRight className="w-3 h-3" />
+                </span>
+              </div>
+            </div>
+
+            {/* 3: AI Token & Agent Cost Simulator */}
+            <div
+              onClick={() => onOpenTool?.('ai-agent-cost-planner')}
+              className="p-5 rounded-3xl crystal-card hover:border-blue-500/50 transition-all duration-300 cursor-pointer group flex flex-col justify-between"
+            >
+              <div>
+                <div className="w-10 h-10 rounded-2xl bg-blue-950/60 border border-blue-500/30 flex items-center justify-center mb-3 text-blue-400">
+                  <Cpu className="w-5 h-5" />
+                </div>
+                <h4 className="text-sm font-bold text-white group-hover:text-blue-300 transition-colors">
+                  AI Token & Agent Cost Simulator
+                </h4>
+                <p className="text-xs text-slate-300 mt-1.5 line-clamp-2">
+                  Estimate API costs for Claude Opus 5.5, Gemini 4 Argon, GPT-6 Astra, DeepSeek V4.1 &amp; more.
+                </p>
+              </div>
+              <div className="mt-5 pt-3 border-t border-white/5 flex items-center justify-between">
+                <span className="text-[10px] font-mono px-2.5 py-0.5 rounded-full bg-blue-950/60 text-blue-300 border border-blue-800/40">
+                  AI
+                </span>
+                <span className="w-6 h-6 rounded-full bg-white/5 border border-white/10 flex items-center justify-center text-slate-300 group-hover:bg-blue-500 group-hover:text-black transition-all">
+                  <ArrowRight className="w-3 h-3" />
+                </span>
+              </div>
+            </div>
+
+            {/* 4: PII Auto-Redactor */}
+            <div
+              onClick={() => onOpenTool?.('pii-redactor')}
+              className="p-5 rounded-3xl crystal-card hover:border-emerald-500/50 transition-all duration-300 cursor-pointer group flex flex-col justify-between"
+            >
+              <div>
+                <div className="w-10 h-10 rounded-2xl bg-emerald-950/60 border border-emerald-500/30 flex items-center justify-center mb-3 text-emerald-400">
+                  <ShieldCheck className="w-5 h-5" />
+                </div>
+                <h4 className="text-sm font-bold text-white group-hover:text-emerald-300 transition-colors">
+                  PII Auto-Redactor
+                </h4>
+                <p className="text-xs text-slate-300 mt-1.5 line-clamp-2">
+                  Remove sensitive data before using AI tools.
+                </p>
+              </div>
+              <div className="mt-5 pt-3 border-t border-white/5 flex items-center justify-between">
+                <span className="text-[10px] font-mono px-2.5 py-0.5 rounded-full bg-emerald-950/60 text-emerald-300 border border-emerald-800/40">
+                  Privacy
+                </span>
+                <span className="w-6 h-6 rounded-full bg-white/5 border border-white/10 flex items-center justify-center text-slate-300 group-hover:bg-emerald-500 group-hover:text-black transition-all">
+                  <ArrowRight className="w-3 h-3" />
+                </span>
+              </div>
+            </div>
+
+            {/* 5: Short-Form Script Timer (Row 2) */}
+            <div
+              onClick={() => onOpenTool?.('teleprompter')}
+              className="p-5 rounded-3xl crystal-card hover:border-purple-500/50 transition-all duration-300 cursor-pointer group flex flex-col justify-between"
+            >
+              <div>
+                <div className="w-10 h-10 rounded-2xl bg-purple-950/60 border border-purple-500/30 flex items-center justify-center mb-3 text-purple-400">
+                  <Video className="w-5 h-5" />
+                </div>
+                <h4 className="text-sm font-bold text-white group-hover:text-purple-300 transition-colors">
+                  Short-Form Script Timer
+                </h4>
+                <p className="text-xs text-slate-300 mt-1.5 line-clamp-2">
+                  Calculate duration & use teleprompter for videos.
+                </p>
+              </div>
+              <div className="mt-5 pt-3 border-t border-white/5 flex items-center justify-between">
+                <span className="text-[10px] font-mono px-2.5 py-0.5 rounded-full bg-purple-950/60 text-purple-300 border border-purple-800/40">
+                  Creator
+                </span>
+                <span className="w-6 h-6 rounded-full bg-white/5 border border-white/10 flex items-center justify-center text-slate-300 group-hover:bg-purple-500 group-hover:text-black transition-all">
+                  <ArrowRight className="w-3 h-3" />
+                </span>
+              </div>
+            </div>
+
+            {/* 6: SaaS vs Self-Hosted Calculator */}
+            <div
+              onClick={() => onOpenTool?.('saas-cost-calculator')}
+              className="p-5 rounded-3xl crystal-card hover:border-amber-500/50 transition-all duration-300 cursor-pointer group flex flex-col justify-between"
+            >
+              <div>
+                <div className="w-10 h-10 rounded-2xl bg-amber-950/60 border border-amber-500/30 flex items-center justify-center mb-3 text-amber-400">
+                  <Calculator className="w-5 h-5" />
+                </div>
+                <h4 className="text-sm font-bold text-white group-hover:text-amber-300 transition-colors">
+                  SaaS vs Self-Hosted Calculator
+                </h4>
+                <p className="text-xs text-slate-300 mt-1.5 line-clamp-2">
+                  Compare cloud vs self-hosted costs and find savings.
+                </p>
+              </div>
+              <div className="mt-5 pt-3 border-t border-white/5 flex items-center justify-between">
+                <span className="text-[10px] font-mono px-2.5 py-0.5 rounded-full bg-amber-950/60 text-amber-300 border border-amber-800/40">
+                  Business
+                </span>
+                <span className="w-6 h-6 rounded-full bg-white/5 border border-white/10 flex items-center justify-center text-slate-300 group-hover:bg-amber-500 group-hover:text-black transition-all">
+                  <ArrowRight className="w-3 h-3" />
+                </span>
+              </div>
+            </div>
+
+            {/* 7: Freelance Contract & Invoice */}
+            <div
+              onClick={() => onOpenTool?.('contract-invoice')}
+              className="p-5 rounded-3xl crystal-card hover:border-blue-500/50 transition-all duration-300 cursor-pointer group flex flex-col justify-between"
+            >
+              <div>
+                <div className="w-10 h-10 rounded-2xl bg-blue-950/60 border border-blue-500/30 flex items-center justify-center mb-3 text-blue-400">
+                  <FileText className="w-5 h-5" />
+                </div>
+                <h4 className="text-sm font-bold text-white group-hover:text-blue-300 transition-colors">
+                  Freelance Contract & Invoice
+                </h4>
+                <p className="text-xs text-slate-300 mt-1.5 line-clamp-2">
+                  Generate professional contracts & invoices in seconds.
+                </p>
+              </div>
+              <div className="mt-5 pt-3 border-t border-white/5 flex items-center justify-between">
+                <span className="text-[10px] font-mono px-2.5 py-0.5 rounded-full bg-blue-950/60 text-blue-300 border border-blue-800/40">
+                  Business
+                </span>
+                <span className="w-6 h-6 rounded-full bg-white/5 border border-white/10 flex items-center justify-center text-slate-300 group-hover:bg-blue-500 group-hover:text-black transition-all">
+                  <ArrowRight className="w-3 h-3" />
+                </span>
+              </div>
+            </div>
+
+            {/* 8: Crypto DCA & Tax Estimator with Bitcoin ₿ Icon */}
+            <div
+              onClick={() => onOpenTool?.('crypto-dca-estimator')}
+              className="p-5 rounded-3xl crystal-card hover:border-orange-500/50 transition-all duration-300 cursor-pointer group flex flex-col justify-between"
+            >
+              <div>
+                <div className="w-10 h-10 rounded-2xl bg-orange-950/60 border border-orange-500/30 flex items-center justify-center mb-3 text-orange-400 font-bold text-lg font-mono">
+                  ₿
+                </div>
+                <h4 className="text-sm font-bold text-white group-hover:text-orange-300 transition-colors">
+                  Crypto DCA & Tax Estimator
+                </h4>
+                <p className="text-xs text-slate-300 mt-1.5 line-clamp-2">
+                  Track portfolio, calculate profit/loss & estimate taxes.
+                </p>
+              </div>
+              <div className="mt-5 pt-3 border-t border-white/5 flex items-center justify-between">
+                <span className="text-[10px] font-mono px-2.5 py-0.5 rounded-full bg-orange-950/60 text-orange-300 border border-orange-800/40">
+                  Finance
+                </span>
+                <span className="w-6 h-6 rounded-full bg-white/5 border border-white/10 flex items-center justify-center text-slate-300 group-hover:bg-orange-500 group-hover:text-black transition-all">
+                  <ArrowRight className="w-3 h-3" />
+                </span>
+              </div>
+            </div>
           </div>
         </div>
 
       </div>
-    </section>
+    </div>
   );
 }

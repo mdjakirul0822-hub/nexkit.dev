@@ -14,7 +14,7 @@ interface ToolParam {
 export function AiFunctionCalling() {
   const [funcName, setFuncName] = useState('execute_database_query');
   const [funcDesc, setFuncDesc] = useState('Executes a sanitized read-only SQL query against the analytics database.');
-  const [provider, setProvider] = useState<'openai' | 'claude' | 'gemini'>('openai');
+  const [provider, setProvider] = useState<'openai' | 'claude' | 'gemini' | 'deepseek'>('claude');
   const [params, setParams] = useState<ToolParam[]>([
     {
       id: '1',
@@ -107,8 +107,25 @@ export function AiFunctionCalling() {
         null,
         2
       );
+    } else if (provider === 'deepseek') {
+      return JSON.stringify(
+        {
+          type: 'function',
+          function: {
+            name: funcName,
+            description: funcDesc,
+            parameters: {
+              type: 'object',
+              properties: propertiesObj,
+              required: requiredArr,
+            },
+          },
+        },
+        null,
+        2
+      );
     } else {
-      // Gemini
+      // Gemini 2.0 Function Declaration
       return JSON.stringify(
         {
           name: funcName,
@@ -139,17 +156,22 @@ export function AiFunctionCalling() {
           <Bot className="w-4 h-4 text-violet-400" />
           <span className="text-xs text-slate-300 font-medium">Model Standard:</span>
           <div className="flex items-center gap-1 bg-slate-950 p-1 rounded-lg border border-white/5">
-            {(['openai', 'claude', 'gemini'] as const).map((prov) => (
+            {[
+              { id: 'claude', label: 'Claude Opus 5.5' },
+              { id: 'gemini', label: 'Gemini 4 Argon' },
+              { id: 'openai', label: 'GPT-6 Astra' },
+              { id: 'deepseek', label: 'DeepSeek V4.1' },
+            ].map((p) => (
               <button
-                key={prov}
-                onClick={() => setProvider(prov)}
-                className={`px-3 py-0.5 rounded text-xs font-mono uppercase transition-all ${
-                  provider === prov
-                    ? 'bg-violet-500/20 text-violet-300 border border-violet-500/30 font-semibold'
+                key={p.id}
+                onClick={() => setProvider(p.id as any)}
+                className={`px-2.5 py-1 rounded text-xs font-mono transition-all cursor-pointer ${
+                  provider === p.id
+                    ? 'bg-violet-500/20 text-violet-300 border border-violet-500/40 font-semibold'
                     : 'text-slate-400 hover:text-slate-200'
                 }`}
               >
-                {prov}
+                {p.label}
               </button>
             ))}
           </div>

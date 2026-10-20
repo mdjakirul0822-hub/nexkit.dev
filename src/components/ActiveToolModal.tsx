@@ -4,6 +4,7 @@ import React, { useEffect } from 'react';
 import { X, Sparkles, ArrowRight, ShieldCheck } from 'lucide-react';
 import { MicroTool } from '@/types';
 import { ToolIcon } from './ToolIcon';
+import { MultiAiPlayground } from './tools/MultiAiPlayground';
 import { AiAgentCostPlanner } from './tools/AiAgentCostPlanner';
 import { ApiBreakingChecker } from './tools/ApiBreakingChecker';
 import { PrivacyDataExposureChecker } from './tools/PrivacyDataExposureChecker';
@@ -24,6 +25,8 @@ import { CodeSnippetSnap } from './tools/CodeSnippetSnap';
 import { Base64Studio } from './tools/Base64Studio';
 import { RegexTesterStudio } from './tools/RegexTesterStudio';
 import { ImageCompressorStudio } from './tools/ImageCompressorStudio';
+import { ContractInvoiceStudio } from './tools/ContractInvoiceStudio';
+import { CryptoDcaStudio } from './tools/CryptoDcaStudio';
 
 interface ActiveToolModalProps {
   tool: MicroTool | null;
@@ -43,6 +46,8 @@ export function ActiveToolModal({ tool, onClose }: ActiveToolModalProps) {
 
   const renderToolComponent = () => {
     switch (tool.id) {
+      case 'multi-ai-playground':
+        return <MultiAiPlayground />;
       case 'ai-agent-cost-planner':
         return <AiAgentCostPlanner />;
       case 'api-breaking-checker':
@@ -83,6 +88,10 @@ export function ActiveToolModal({ tool, onClose }: ActiveToolModalProps) {
         return <RegexTesterStudio />;
       case 'image-compressor':
         return <ImageCompressorStudio />;
+      case 'contract-invoice':
+        return <ContractInvoiceStudio />;
+      case 'crypto-dca-estimator':
+        return <CryptoDcaStudio />;
       default:
         return <JsonToTypeSafe />;
     }

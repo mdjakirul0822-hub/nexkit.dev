@@ -3,15 +3,12 @@
 import React, { useState } from 'react';
 import { Navbar } from '@/components/layout/Navbar';
 import { Hero } from '@/components/Hero';
-import { MvpSuiteSection } from '@/components/MvpSuiteSection';
-import { PipelineCanvas } from '@/components/PipelineCanvas';
-import { ToolsGrid } from '@/components/ToolsGrid';
+import { HowNexKitWorks } from '@/components/HowNexKitWorks';
+import { CtaBanner } from '@/components/CtaBanner';
+import { Footer } from '@/components/layout/Footer';
 import { ActiveToolModal } from '@/components/ActiveToolModal';
 import { CommandPalette } from '@/components/CommandPalette';
 import { FeedbackModal } from '@/components/FeedbackModal';
-import { ThemeShowcaseBar } from '@/components/ThemeShowcaseBar';
-import { ProBoilerplateSection } from '@/components/ProBoilerplateSection';
-import { Footer } from '@/components/layout/Footer';
 import { TOOLS } from '@/data/tools';
 import { MicroTool, ToolCategory } from '@/types';
 
@@ -21,66 +18,67 @@ export default function HomePage() {
   const [activeTool, setActiveTool] = useState<MicroTool | null>(null);
   const [isCommandOpen, setIsCommandOpen] = useState(false);
 
+  const handleOpenTool = (toolId: string) => {
+    const found = TOOLS.find((t) => t.id === toolId);
+    if (found) {
+      setActiveTool(found);
+    } else {
+      // Fallback search
+      const fallback = TOOLS.find((t) =>
+        t.name.toLowerCase().includes(toolId.toLowerCase()) ||
+        t.id.includes(toolId.toLowerCase())
+      );
+      if (fallback) setActiveTool(fallback);
+    }
+  };
+
   return (
     <div className="min-h-screen text-slate-100 selection:bg-cyan-500/30 selection:text-cyan-200">
-      {/* Top Translucent Glass Navbar */}
+      {/* 1. Header / Navbar matching exact photo */}
       <Navbar
         onOpenCommand={() => setIsCommandOpen(true)}
         onSelectCategory={(cat) => setSelectedCategory(cat as ToolCategory)}
       />
 
       <main>
-        {/* Hero Section matching exact reference */}
+        {/* 2. Hero + Popular Categories + Featured Tools matching exact photo */}
         <Hero
           searchQuery={searchQuery}
           onSearchChange={setSearchQuery}
           selectedCategory={selectedCategory}
-          onSelectCategory={(cat) => setSelectedCategory(cat as ToolCategory)}
-          onOpenTool={(toolId) => {
-            const found = TOOLS.find((t) => t.id === toolId);
-            if (found) setActiveTool(found);
+          onSelectCategory={(cat) => {
+            setSelectedCategory(cat as ToolCategory);
+            // Optionally open command palette with category pre-filtered
+            setIsCommandOpen(true);
           }}
+          onOpenTool={handleOpenTool}
           onOpenCommand={() => setIsCommandOpen(true)}
         />
 
-        {/* Core MVP 4-Tool Showcase */}
-        <MvpSuiteSection onSelectTool={(tool) => setActiveTool(tool)} />
+        {/* 3. How NexKit Works matching exact photo */}
+        <HowNexKitWorks />
 
-        {/* The Unique NexPipeline Visual Canvas */}
-        <PipelineCanvas />
-
-        {/* Filterable Micro-Tools Grid */}
-        <ToolsGrid
-          tools={TOOLS}
-          selectedCategory={selectedCategory}
-          searchQuery={searchQuery}
-          onSelectTool={(tool) => setActiveTool(tool)}
-        />
-
-        {/* 3 Color Themes Selector Bar matching reference image */}
-        <ThemeShowcaseBar />
-
-        {/* Flagship Monetization Section: NexKit Pro Boilerplate */}
-        <ProBoilerplateSection />
+        {/* 4. Ready to Boost Your Productivity? CTA Banner matching exact photo */}
+        <CtaBanner onExploreClick={() => setIsCommandOpen(true)} />
       </main>
 
-      {/* Translucent Glass Footer */}
+      {/* 5. Translucent Glass Footer matching exact photo */}
       <Footer />
 
-      {/* Interactive Tool Modal */}
+      {/* Interactive Tool Modal (Opens 100% Client-Side Micro-Tools) */}
       <ActiveToolModal
         tool={activeTool}
         onClose={() => setActiveTool(null)}
       />
 
-      {/* Command Palette (Cmd + K) */}
+      {/* Command Palette (Cmd + K / Search) */}
       <CommandPalette
         isOpen={isCommandOpen}
         onClose={() => setIsCommandOpen(false)}
         onSelectTool={(tool) => setActiveTool(tool)}
       />
 
-      {/* Audience Feedback & Feature Request Floating Widget */}
+      {/* Floating Audience Feedback & Feature Request Widget */}
       <FeedbackModal />
     </div>
   );
