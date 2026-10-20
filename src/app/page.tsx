@@ -6,6 +6,7 @@ import { AutonixHero } from '@/components/autonix/AutonixHero';
 import { AutonixFeatures } from '@/components/autonix/AutonixFeatures';
 import { AutonixCommandCenter } from '@/components/autonix/AutonixCommandCenter';
 import { AutonixToolsGrid } from '@/components/autonix/AutonixToolsGrid';
+import { NexvoroStudioBanner } from '@/components/autonix/NexvoroStudioBanner';
 import { AutonixPricing } from '@/components/autonix/AutonixPricing';
 import { AutonixSplitCta } from '@/components/autonix/AutonixSplitCta';
 import { AutonixFooter } from '@/components/autonix/AutonixFooter';
@@ -58,11 +59,14 @@ export default function HomePage() {
         {/* 4. Command Center: "A Command Center for Your AI Workforce" */}
         <AutonixCommandCenter />
 
-        {/* 5. NexKit 27+ Interactive Micro-Tools Suite on Light Porcelain */}
+        {/* 5. NexKit 26 Interactive Micro-Tools Suite on Light Porcelain */}
         <AutonixToolsGrid
           onSelectTool={(tool) => setActiveTool(tool)}
           onOpenCommand={() => setIsCommandOpen(true)}
         />
+
+        {/* 5.5. Nexvoro Studio Agency Services Showcase Banner */}
+        <NexvoroStudioBanner />
 
         {/* 6. Pricing Section: "Simple, Transparent Pricing" (95% Satisfaction KPI) */}
         <AutonixPricing />
