@@ -36,6 +36,10 @@ export default function HomePage() {
           onSearchChange={setSearchQuery}
           selectedCategory={selectedCategory}
           onSelectCategory={(cat) => setSelectedCategory(cat as ToolCategory)}
+          onOpenTool={(toolId) => {
+            const found = TOOLS.find((t) => t.id === toolId);
+            if (found) setActiveTool(found);
+          }}
           onOpenCommand={() => setIsCommandOpen(true)}
         />
 

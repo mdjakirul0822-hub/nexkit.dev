@@ -109,6 +109,30 @@ export function AnimatedBackground() {
       orb3: 'from-orange-600/15 via-amber-700/10',
       particles: ['#f59e0b', '#fbbf24', '#ea580c', '#d97706'],
     },
+    rose: {
+      primary: '#f43f5e',
+      secondary: '#fb7185',
+      orb1: 'from-rose-600/22 via-pink-700/12',
+      orb2: 'from-pink-600/18 via-red-700/10',
+      orb3: 'from-fuchsia-600/15 via-rose-700/10',
+      particles: ['#f43f5e', '#fb7185', '#fda4af', '#e11d48'],
+    },
+    emerald: {
+      primary: '#10b981',
+      secondary: '#059669',
+      orb1: 'from-emerald-600/22 via-teal-700/12',
+      orb2: 'from-green-600/18 via-emerald-800/10',
+      orb3: 'from-teal-600/15 via-emerald-700/10',
+      particles: ['#10b981', '#34d399', '#059669', '#6ee7b7'],
+    },
+    blue: {
+      primary: '#3b82f6',
+      secondary: '#2563eb',
+      orb1: 'from-blue-600/22 via-indigo-700/12',
+      orb2: 'from-sky-600/18 via-blue-800/10',
+      orb3: 'from-indigo-600/15 via-cyan-700/10',
+      particles: ['#3b82f6', '#60a5fa', '#2563eb', '#93c5fd'],
+    },
   }[theme || 'teal'];
 
   return (
