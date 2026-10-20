@@ -90,56 +90,68 @@ body {
   background-size: 40px 40px;
 }
 
-/* Ultra-Transparent Frosted Obsidian Glass System */
-.glass-panel {
-  background: rgba(10, 14, 24, 0.42);
-  backdrop-filter: blur(24px) saturate(190%);
-  -webkit-backdrop-filter: blur(24px) saturate(190%);
-  border: 1px solid rgba(255, 255, 255, 0.09);
-  box-shadow: 0 8px 32px 0 rgba(0, 0, 0, 0.37), inset 0 1px 1px 0 rgba(255, 255, 255, 0.1);
+/* =================================================== */
+/* PRISTINE CRYSTAL GLASS THEME SYSTEM                 */
+/* =================================================== */
+.crystal-glass, .glass-panel {
+  background: rgba(8, 14, 28, 0.38);
+  backdrop-filter: blur(28px) saturate(210%) brightness(108%);
+  -webkit-backdrop-filter: blur(28px) saturate(210%) brightness(108%);
+  border: 1px solid rgba(255, 255, 255, 0.15);
+  box-shadow: 
+    0 16px 40px -8px rgba(0, 0, 0, 0.55),
+    inset 0 1px 1px 0 rgba(255, 255, 255, 0.32),
+    inset 0 -1px 1px 0 rgba(0, 0, 0, 0.25);
 }
 
-.glass-panel:hover {
-  background: rgba(14, 20, 36, 0.52);
-  border-color: var(--accent-border);
-  box-shadow: 0 12px 40px 0 var(--accent-glow), inset 0 1px 2px 0 rgba(255, 255, 255, 0.15);
+.crystal-glass:hover, .glass-panel:hover {
+  background: rgba(12, 20, 40, 0.5);
+  border-color: rgba(255, 255, 255, 0.35);
+  box-shadow: 
+    0 20px 50px -10px var(--accent-glow),
+    inset 0 1px 2px 0 rgba(255, 255, 255, 0.45);
 }
 
-.glass-card {
-  background: rgba(10, 14, 26, 0.4);
-  backdrop-filter: blur(20px) saturate(180%);
-  -webkit-backdrop-filter: blur(20px) saturate(180%);
-  border: 1px solid rgba(255, 255, 255, 0.08);
-  box-shadow: 0 8px 30px 0 rgba(0, 0, 0, 0.3), inset 0 1px 1px 0 rgba(255, 255, 255, 0.08);
+.crystal-card, .glass-card {
+  background: rgba(6, 12, 24, 0.34);
+  backdrop-filter: blur(24px) saturate(200%);
+  -webkit-backdrop-filter: blur(24px) saturate(200%);
+  border: 1px solid rgba(255, 255, 255, 0.13);
+  box-shadow: 
+    0 12px 32px 0 rgba(0, 0, 0, 0.45),
+    inset 0 1px 1px 0 rgba(255, 255, 255, 0.25);
   transition: all 0.3s cubic-bezier(0.16, 1, 0.3, 1);
 }
 
-.glass-card:hover {
-  background: rgba(14, 22, 40, 0.55);
-  border-color: var(--accent-border);
-  box-shadow: 0 16px 45px -10px var(--accent-glow), inset 0 1px 2px 0 rgba(255, 255, 255, 0.15);
+.crystal-card:hover, .glass-card:hover {
+  background: rgba(10, 18, 36, 0.48);
+  border-color: rgba(0, 240, 255, 0.45);
+  box-shadow: 
+    0 18px 48px -10px rgba(0, 240, 255, 0.3),
+    inset 0 1px 2px 0 rgba(255, 255, 255, 0.4);
   transform: translateY(-2px);
 }
 
-.glass-input {
-  background: rgba(6, 9, 16, 0.5);
-  backdrop-filter: blur(16px);
-  -webkit-backdrop-filter: blur(16px);
-  border: 1px solid rgba(255, 255, 255, 0.09);
+.crystal-input, .glass-input {
+  background: rgba(6, 10, 22, 0.45);
+  backdrop-filter: blur(20px) saturate(190%);
+  -webkit-backdrop-filter: blur(20px) saturate(190%);
+  border: 1px solid rgba(255, 255, 255, 0.15);
+  box-shadow: inset 0 1px 2px 0 rgba(0, 0, 0, 0.4), inset 0 1px 1px 0 rgba(255, 255, 255, 0.18);
 }
 
-.glass-input:focus {
-  background: rgba(8, 12, 22, 0.7);
+.crystal-input:focus, .glass-input:focus {
+  background: rgba(8, 14, 32, 0.65);
   border-color: var(--accent-primary);
-  box-shadow: 0 0 18px var(--accent-glow);
+  box-shadow: 0 0 22px var(--accent-glow), inset 0 1px 1px 0 rgba(255, 255, 255, 0.3);
 }
 
-.glass-nav {
-  background: rgba(6, 8, 14, 0.45);
-  backdrop-filter: blur(28px) saturate(200%);
-  -webkit-backdrop-filter: blur(28px) saturate(200%);
-  border-bottom: 1px solid rgba(255, 255, 255, 0.08);
-  box-shadow: 0 4px 30px rgba(0, 0, 0, 0.2);
+.crystal-nav, .glass-nav {
+  background: rgba(5, 9, 18, 0.42);
+  backdrop-filter: blur(32px) saturate(220%) brightness(106%);
+  -webkit-backdrop-filter: blur(32px) saturate(220%) brightness(106%);
+  border-bottom: 1px solid rgba(255, 255, 255, 0.12);
+  box-shadow: 0 4px 30px rgba(0, 0, 0, 0.35), inset 0 1px 1px rgba(255, 255, 255, 0.18);
 }
 
 .theme-accent-text {

@@ -83,14 +83,14 @@ export function Hero({
           
           {/* LEFT COLUMN: Live Coding IDE Window (4 cols) */}
           <div className="lg:col-span-4 min-w-0 hidden lg:block">
-            <div className="h-full rounded-2xl border border-cyan-500/30 bg-[#050814]/75 backdrop-blur-2xl p-4 shadow-[0_0_35px_rgba(6,182,212,0.18)] relative overflow-hidden transition-all duration-300 hover:border-cyan-400/50 flex flex-col justify-between">
+            <div className="h-full rounded-2xl crystal-glass p-4 shadow-[0_0_35px_rgba(6,182,212,0.18)] relative overflow-hidden transition-all duration-300 hover:border-cyan-400/50 flex flex-col justify-between">
               {/* Window Header */}
               <div className="flex items-center justify-between pb-3 mb-2 border-b border-white/[0.08] text-xs font-mono">
                 <div className="flex items-center gap-1.5">
                   <span className="w-2.5 h-2.5 rounded-full bg-[#f43f5e] inline-block shadow-[0_0_8px_rgba(244,63,94,0.6)]" />
                   <span className="w-2.5 h-2.5 rounded-full bg-[#f59e0b] inline-block shadow-[0_0_8px_rgba(245,158,11,0.6)]" />
                   <span className="w-2.5 h-2.5 rounded-full bg-[#10b981] inline-block shadow-[0_0_8px_rgba(16,185,129,0.6)]" />
-                  <span className="ml-2 text-[11px] text-slate-300 font-semibold px-2 py-0.5 rounded bg-white/[0.04] border border-white/5">
+                  <span className="ml-2 text-[11px] text-slate-300 font-semibold px-2 py-0.5 rounded bg-white/[0.06] border border-white/10">
                     TS app.ts
                   </span>
                 </div>
@@ -151,7 +151,7 @@ export function Hero({
 
             {/* Search Bar with Purple Gradient Search button matching photo */}
             <div className="pt-2 max-w-lg mx-auto w-full">
-              <div className="relative flex items-center rounded-2xl border border-white/15 bg-[#050814]/75 hover:bg-[#070b18]/85 backdrop-blur-2xl shadow-2xl focus-within:border-cyan-400/70 transition-all p-1.5">
+              <div className="relative flex items-center rounded-2xl crystal-input shadow-2xl focus-within:border-cyan-400/80 transition-all p-1.5">
                 <Search className="w-4 h-4 text-slate-400 ml-3 shrink-0" />
                 <input
                   type="text"
@@ -175,7 +175,7 @@ export function Hero({
                   <button
                     key={tag}
                     onClick={() => onSearchChange(tag)}
-                    className="px-2.5 py-0.5 rounded-full bg-white/[0.04] hover:bg-white/[0.08] text-slate-300 hover:text-white border border-white/10 text-[11px] transition-colors"
+                    className="px-2.5 py-0.5 rounded-full bg-white/[0.05] hover:bg-white/[0.1] text-slate-300 hover:text-white border border-white/10 text-[11px] transition-colors"
                   >
                     {tag}
                   </button>
@@ -187,7 +187,7 @@ export function Hero({
           {/* RIGHT COLUMN: Two Stacked Output Windows (3 cols) */}
           <div className="lg:col-span-3 min-w-0 space-y-4 hidden lg:flex flex-col justify-between">
             {/* Box 1: Output Window */}
-            <div className="rounded-2xl border border-cyan-500/25 bg-[#050814]/75 backdrop-blur-2xl p-4 shadow-[0_0_25px_rgba(6,182,212,0.15)] hover:border-cyan-400/40 transition-all">
+            <div className="rounded-2xl crystal-glass p-4 shadow-[0_0_25px_rgba(6,182,212,0.15)] hover:border-cyan-400/40 transition-all">
               <div className="flex items-center justify-between pb-2 mb-2 border-b border-white/[0.08] text-xs font-mono">
                 <div className="flex items-center gap-1.5 text-slate-300 font-semibold text-[11px]">
                   <span className="text-slate-400">Output</span>
@@ -215,7 +215,7 @@ export function Hero({
             </div>
 
             {/* Box 2: Converted Code Window */}
-            <div className="rounded-2xl border border-purple-500/30 bg-[#050814]/75 backdrop-blur-2xl p-4 shadow-[0_0_25px_rgba(168,85,247,0.18)] hover:border-purple-400/50 transition-all">
+            <div className="rounded-2xl crystal-glass p-4 shadow-[0_0_25px_rgba(168,85,247,0.18)] hover:border-purple-400/50 transition-all">
               <div className="flex items-center justify-between pb-2 mb-2 border-b border-white/[0.08] text-xs font-mono">
                 <span className="text-[11px] font-semibold text-slate-200">TS Converted Code</span>
                 <button
@@ -251,7 +251,7 @@ export function Hero({
           {/* Card 1: AI & Automation (Sparkles icon) */}
           <div
             onClick={() => onSelectCategory('ai-schemas')}
-            className="p-5 rounded-2xl border border-white/10 bg-[#060a14]/65 hover:bg-[#080d1e]/80 backdrop-blur-2xl transition-all duration-300 cursor-pointer group shadow-xl hover:border-cyan-500/40 hover:-translate-y-1"
+            className="p-5 rounded-2xl crystal-card transition-all duration-300 cursor-pointer group shadow-xl hover:border-cyan-500/50 hover:-translate-y-1"
           >
             <div className="w-10 h-10 rounded-xl bg-cyan-950/60 border border-cyan-500/30 flex items-center justify-center mb-3 text-cyan-400 shadow-[0_0_15px_rgba(6,182,212,0.2)]">
               <Sparkles className="w-5 h-5" />
@@ -271,7 +271,7 @@ export function Hero({
           {/* Card 2: Privacy & Security (Shield icon) */}
           <div
             onClick={() => onSelectCategory('security-code')}
-            className="p-5 rounded-2xl border border-white/10 bg-[#060a14]/65 hover:bg-[#080d1e]/80 backdrop-blur-2xl transition-all duration-300 cursor-pointer group shadow-xl hover:border-emerald-500/40 hover:-translate-y-1"
+            className="p-5 rounded-2xl crystal-card transition-all duration-300 cursor-pointer group shadow-xl hover:border-emerald-500/50 hover:-translate-y-1"
           >
             <div className="w-10 h-10 rounded-xl bg-emerald-950/60 border border-emerald-500/30 flex items-center justify-center mb-3 text-emerald-400 shadow-[0_0_15px_rgba(16,185,129,0.2)]">
               <Shield className="w-5 h-5" />
@@ -291,7 +291,7 @@ export function Hero({
           {/* Card 3: Developer Tools (Code2 icon) */}
           <div
             onClick={() => onSelectCategory('web-devops')}
-            className="p-5 rounded-2xl border border-white/10 bg-[#060a14]/65 hover:bg-[#080d1e]/80 backdrop-blur-2xl transition-all duration-300 cursor-pointer group shadow-xl hover:border-indigo-500/40 hover:-translate-y-1"
+            className="p-5 rounded-2xl crystal-card transition-all duration-300 cursor-pointer group shadow-xl hover:border-indigo-500/50 hover:-translate-y-1"
           >
             <div className="w-10 h-10 rounded-xl bg-indigo-950/60 border border-indigo-500/30 flex items-center justify-center mb-3 text-indigo-400 shadow-[0_0_15px_rgba(99,102,241,0.2)]">
               <Code2 className="w-5 h-5" />
@@ -311,7 +311,7 @@ export function Hero({
           {/* Card 4: Creator Tools (Zap icon) */}
           <div
             onClick={() => onSelectCategory('css-design')}
-            className="p-5 rounded-2xl border border-white/10 bg-[#060a14]/65 hover:bg-[#080d1e]/80 backdrop-blur-2xl transition-all duration-300 cursor-pointer group shadow-xl hover:border-pink-500/40 hover:-translate-y-1"
+            className="p-5 rounded-2xl crystal-card transition-all duration-300 cursor-pointer group shadow-xl hover:border-pink-500/50 hover:-translate-y-1"
           >
             <div className="w-10 h-10 rounded-xl bg-pink-950/60 border border-pink-500/30 flex items-center justify-center mb-3 text-pink-400 shadow-[0_0_15px_rgba(244,63,94,0.2)]">
               <Zap className="w-5 h-5" />
@@ -351,7 +351,7 @@ export function Hero({
             {/* 1: JSON to TypeScript */}
             <div
               onClick={() => onOpenTool?.('json-to-typescript-zod')}
-              className="p-4 rounded-2xl border border-white/10 bg-[#060a14]/60 hover:bg-[#080d1e]/80 backdrop-blur-2xl transition-all duration-300 cursor-pointer group shadow-xl hover:border-cyan-500/40 hover:-translate-y-1 flex flex-col justify-between"
+              className="p-4 rounded-2xl crystal-card transition-all duration-300 cursor-pointer group shadow-xl hover:border-cyan-500/50 hover:-translate-y-1 flex flex-col justify-between"
             >
               <div>
                 <div className="flex items-center justify-between mb-3">
@@ -377,7 +377,7 @@ export function Hero({
             {/* 2: JWT Decoder */}
             <div
               onClick={() => onOpenTool?.('jwt-inspector')}
-              className="p-4 rounded-2xl border border-white/10 bg-[#060a14]/60 hover:bg-[#080d1e]/80 backdrop-blur-2xl transition-all duration-300 cursor-pointer group shadow-xl hover:border-purple-500/40 hover:-translate-y-1 flex flex-col justify-between"
+              className="p-4 rounded-2xl crystal-card transition-all duration-300 cursor-pointer group shadow-xl hover:border-purple-500/50 hover:-translate-y-1 flex flex-col justify-between"
             >
               <div>
                 <div className="flex items-center justify-between mb-3">
@@ -403,7 +403,7 @@ export function Hero({
             {/* 3: Markdown Cleaner */}
             <div
               onClick={() => onOpenTool?.('markdown-cleaner')}
-              className="p-4 rounded-2xl border border-white/10 bg-[#060a14]/60 hover:bg-[#080d1e]/80 backdrop-blur-2xl transition-all duration-300 cursor-pointer group shadow-xl hover:border-indigo-500/40 hover:-translate-y-1 flex flex-col justify-between"
+              className="p-4 rounded-2xl crystal-card transition-all duration-300 cursor-pointer group shadow-xl hover:border-indigo-500/50 hover:-translate-y-1 flex flex-col justify-between"
             >
               <div>
                 <div className="flex items-center justify-between mb-3">
@@ -426,7 +426,7 @@ export function Hero({
             {/* 4: cURL to Fetch */}
             <div
               onClick={() => onOpenTool?.('curl-to-typesafe')}
-              className="p-4 rounded-2xl border border-white/10 bg-[#060a14]/60 hover:bg-[#080d1e]/80 backdrop-blur-2xl transition-all duration-300 cursor-pointer group shadow-xl hover:border-teal-500/40 hover:-translate-y-1 flex flex-col justify-between"
+              className="p-4 rounded-2xl crystal-card transition-all duration-300 cursor-pointer group shadow-xl hover:border-teal-500/50 hover:-translate-y-1 flex flex-col justify-between"
             >
               <div>
                 <div className="flex items-center justify-between mb-3">
@@ -449,10 +449,10 @@ export function Hero({
               </div>
             </div>
 
-            {/* 5: Base64 Encoder/Decoder (Row 2, Card 1 matching photo) */}
+            {/* 5: Base64 Encoder/Decoder */}
             <div
               onClick={() => onOpenTool?.('base64-studio')}
-              className="p-4 rounded-2xl border border-white/10 bg-[#060a14]/60 hover:bg-[#080d1e]/80 backdrop-blur-2xl transition-all duration-300 cursor-pointer group shadow-xl hover:border-amber-500/40 hover:-translate-y-1 flex flex-col justify-between"
+              className="p-4 rounded-2xl crystal-card transition-all duration-300 cursor-pointer group shadow-xl hover:border-amber-500/50 hover:-translate-y-1 flex flex-col justify-between"
             >
               <div>
                 <div className="flex items-center justify-between mb-3">
@@ -472,10 +472,10 @@ export function Hero({
               </div>
             </div>
 
-            {/* 6: Regex Tester (Row 2, Card 2 matching photo) */}
+            {/* 6: Regex Tester */}
             <div
               onClick={() => onOpenTool?.('regex-tester')}
-              className="p-4 rounded-2xl border border-white/10 bg-[#060a14]/60 hover:bg-[#080d1e]/80 backdrop-blur-2xl transition-all duration-300 cursor-pointer group shadow-xl hover:border-purple-500/40 hover:-translate-y-1 flex flex-col justify-between"
+              className="p-4 rounded-2xl crystal-card transition-all duration-300 cursor-pointer group shadow-xl hover:border-purple-500/50 hover:-translate-y-1 flex flex-col justify-between"
             >
               <div>
                 <div className="flex items-center justify-between mb-3">
@@ -495,10 +495,10 @@ export function Hero({
               </div>
             </div>
 
-            {/* 7: Image Compressor (Row 2, Card 3 matching photo) */}
+            {/* 7: Image Compressor */}
             <div
               onClick={() => onOpenTool?.('image-compressor')}
-              className="p-4 rounded-2xl border border-white/10 bg-[#060a14]/60 hover:bg-[#080d1e]/80 backdrop-blur-2xl transition-all duration-300 cursor-pointer group shadow-xl hover:border-emerald-500/40 hover:-translate-y-1 flex flex-col justify-between"
+              className="p-4 rounded-2xl crystal-card transition-all duration-300 cursor-pointer group shadow-xl hover:border-emerald-500/50 hover:-translate-y-1 flex flex-col justify-between"
             >
               <div>
                 <div className="flex items-center justify-between mb-3">
@@ -518,10 +518,10 @@ export function Hero({
               </div>
             </div>
 
-            {/* 8: Code Snippet Card (Row 2, Card 4 matching photo) */}
+            {/* 8: Code Snippet Card */}
             <div
               onClick={() => onOpenTool?.('code-beautifier-snap')}
-              className="p-4 rounded-2xl border border-white/10 bg-[#060a14]/60 hover:bg-[#080d1e]/80 backdrop-blur-2xl transition-all duration-300 cursor-pointer group shadow-xl hover:border-pink-500/40 hover:-translate-y-1 flex flex-col justify-between"
+              className="p-4 rounded-2xl crystal-card transition-all duration-300 cursor-pointer group shadow-xl hover:border-pink-500/50 hover:-translate-y-1 flex flex-col justify-between"
             >
               <div>
                 <div className="flex items-center justify-between mb-3">
