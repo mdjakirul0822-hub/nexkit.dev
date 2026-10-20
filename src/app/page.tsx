@@ -1,20 +1,21 @@
 "use client";
 
 import React, { useState, useEffect } from 'react';
-import { Navbar } from '@/components/layout/Navbar';
-import { Hero } from '@/components/Hero';
-import { HowNexKitWorks } from '@/components/HowNexKitWorks';
-import { CtaBanner } from '@/components/CtaBanner';
-import { Footer } from '@/components/layout/Footer';
+import { AutonixNavbar } from '@/components/autonix/AutonixNavbar';
+import { AutonixHero } from '@/components/autonix/AutonixHero';
+import { AutonixFeatures } from '@/components/autonix/AutonixFeatures';
+import { AutonixCommandCenter } from '@/components/autonix/AutonixCommandCenter';
+import { AutonixToolsGrid } from '@/components/autonix/AutonixToolsGrid';
+import { AutonixPricing } from '@/components/autonix/AutonixPricing';
+import { AutonixSplitCta } from '@/components/autonix/AutonixSplitCta';
+import { AutonixFooter } from '@/components/autonix/AutonixFooter';
 import { ActiveToolModal } from '@/components/ActiveToolModal';
 import { CommandPalette } from '@/components/CommandPalette';
 import { FeedbackModal } from '@/components/FeedbackModal';
 import { TOOLS } from '@/data/tools';
-import { MicroTool, ToolCategory } from '@/types';
+import { MicroTool } from '@/types';
 
 export default function HomePage() {
-  const [searchQuery, setSearchQuery] = useState('');
-  const [selectedCategory, setSelectedCategory] = useState<ToolCategory>('all');
   const [activeTool, setActiveTool] = useState<MicroTool | null>(null);
   const [isCommandOpen, setIsCommandOpen] = useState(false);
 
@@ -29,60 +30,57 @@ export default function HomePage() {
     return () => window.removeEventListener('keydown', handleGlobalKey);
   }, []);
 
-  const handleOpenTool = (toolId: string) => {
-    const found = TOOLS.find((t) => t.id === toolId);
-    if (found) {
-      setActiveTool(found);
-    } else {
-      // Fallback search
-      const fallback = TOOLS.find((t) =>
-        t.name.toLowerCase().includes(toolId.toLowerCase()) ||
-        t.id.includes(toolId.toLowerCase())
-      );
-      if (fallback) setActiveTool(fallback);
-    }
-  };
-
   return (
-    <div className="min-h-screen text-slate-100 selection:bg-cyan-500/30 selection:text-cyan-200">
-      {/* 1. Header / Navbar matching exact photo */}
-      <Navbar
+    <div className="min-h-screen bg-[#f4f3f0] text-[#111827] selection:bg-[#ff5722]/20 selection:text-[#ff5722]">
+      {/* 1. Autonix Light Porcelain Navbar matching video */}
+      <AutonixNavbar
         onOpenCommand={() => setIsCommandOpen(true)}
-        onSelectCategory={(cat) => setSelectedCategory(cat as ToolCategory)}
       />
 
       <main>
-        {/* 2. Hero + Popular Categories + Featured Tools matching exact photo */}
-        <Hero
-          searchQuery={searchQuery}
-          onSearchChange={setSearchQuery}
-          selectedCategory={selectedCategory}
-          onSelectCategory={(cat) => {
-            setSelectedCategory(cat as ToolCategory);
-            // Optionally open command palette with category pre-filtered
-            setIsCommandOpen(true);
+        {/* 2. Autonix Hero Section: Orange Badge, Dark Title, Center 3D Agent, Floating Cards, Logos */}
+        <AutonixHero
+          onOpenCommand={() => setIsCommandOpen(true)}
+          onExploreTools={() => {
+            const el = document.getElementById('tools');
+            if (el) el.scrollIntoView({ behavior: 'smooth' });
           }}
-          onOpenTool={handleOpenTool}
+        />
+
+        {/* 3. Bento Features: "More Than Chat. Real Work Gets Done." */}
+        <AutonixFeatures
+          onSelectFeature={() => {
+            const el = document.getElementById('tools');
+            if (el) el.scrollIntoView({ behavior: 'smooth' });
+          }}
+        />
+
+        {/* 4. Command Center: "A Command Center for Your AI Workforce" */}
+        <AutonixCommandCenter />
+
+        {/* 5. NexKit 27+ Interactive Micro-Tools Suite on Light Porcelain */}
+        <AutonixToolsGrid
+          onSelectTool={(tool) => setActiveTool(tool)}
           onOpenCommand={() => setIsCommandOpen(true)}
         />
 
-        {/* 3. How NexKit Works matching exact photo */}
-        <HowNexKitWorks />
+        {/* 6. Pricing Section: "Simple, Transparent Pricing" (95% Satisfaction KPI) */}
+        <AutonixPricing />
 
-        {/* 4. Ready to Boost Your Productivity? CTA Banner matching exact photo */}
-        <CtaBanner onExploreClick={() => setIsCommandOpen(true)} />
+        {/* 7. Iconic Split Screen CTA: Obsidian Dark Left + Twilight Mountain Live Chat Right */}
+        <AutonixSplitCta />
       </main>
 
-      {/* 5. Translucent Glass Footer matching exact photo */}
-      <Footer />
+      {/* 8. Autonix Light Porcelain Footer */}
+      <AutonixFooter />
 
-      {/* Interactive Tool Modal (Opens 100% Client-Side Micro-Tools) */}
+      {/* Interactive Tool Execution Modal */}
       <ActiveToolModal
         tool={activeTool}
         onClose={() => setActiveTool(null)}
       />
 
-      {/* Command Palette (Cmd + K / Search) */}
+      {/* Command Palette (⌘K) */}
       <CommandPalette
         isOpen={isCommandOpen}
         onClose={() => setIsCommandOpen(false)}

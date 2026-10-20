@@ -1,68 +1,51 @@
 @import "tailwindcss";
 
-:root, [data-theme="dark"] {
-  --background: transparent;
-  --foreground: #f1f5f9;
+:root {
+  --background: #f4f3f0;
+  --foreground: #111827;
+  --surface: #ffffff;
+  --border: #e5e4df;
+  --accent-orange: #ff5722;
+  --accent-orange-hover: #ea580c;
+  --badge-bg: #fff7ed;
+  --badge-text: #c2410c;
+  --badge-border: #fed7aa;
 
-  /* Theme 1: Classic Minimal Dark Glass */
+  /* Theme variables */
+  --accent-primary: #ff5722;
+  --accent-secondary: #0f172a;
+  --accent-glow: rgba(255, 87, 34, 0.2);
+  --accent-border: rgba(255, 87, 34, 0.35);
+  --accent-bg-subtle: rgba(255, 87, 34, 0.08);
+  --btn-gradient-from: #ff5722;
+  --btn-gradient-to: #ea580c;
+}
+
+[data-theme="dark"] {
+  --background: #04060a;
+  --foreground: #f1f5f9;
+  --surface: #0a0e17;
+  --border: #1e293b;
   --accent-primary: #38bdf8;
   --accent-secondary: #818cf8;
-  --accent-glow: rgba(56, 189, 248, 0.22);
-  --accent-border: rgba(56, 189, 248, 0.35);
-  --accent-bg-subtle: rgba(56, 189, 248, 0.1);
-  --bg-gradient-orb1: rgba(56, 189, 248, 0.16);
-  --bg-gradient-orb2: rgba(129, 140, 248, 0.12);
-  --btn-gradient-from: #0284c7;
-  --btn-gradient-to: #4f46e5;
-  --neon-text-glow: none;
 }
 
-/* Theme 2: Cyber Neon (Electric Cyan + Hot Magenta High-Glow) */
 [data-theme="neon"] {
+  --background: #030712;
+  --foreground: #f8fafc;
+  --surface: #0f172a;
+  --border: #00f0ff;
   --accent-primary: #00f0ff;
   --accent-secondary: #ff007f;
-  --accent-glow: rgba(0, 240, 255, 0.5);
-  --accent-border: rgba(0, 240, 255, 0.7);
-  --accent-bg-subtle: rgba(0, 240, 255, 0.18);
-  --bg-gradient-orb1: rgba(0, 240, 255, 0.35);
-  --bg-gradient-orb2: rgba(255, 0, 127, 0.28);
-  --btn-gradient-from: #00f0ff;
-  --btn-gradient-to: #ff007f;
-  --neon-text-glow: 0 0 16px rgba(0, 240, 255, 0.75);
-}
-
-/* Cyber Neon High-Glow Overrides */
-[data-theme="neon"] .glass-panel {
-  border-color: rgba(0, 240, 255, 0.35);
-  box-shadow: 0 8px 32px 0 rgba(0, 0, 0, 0.5), 0 0 20px rgba(0, 240, 255, 0.18), inset 0 1px 1px 0 rgba(255, 255, 255, 0.18);
-}
-
-[data-theme="neon"] .glass-panel:hover {
-  border-color: #00f0ff;
-  box-shadow: 0 12px 40px 0 rgba(0, 240, 255, 0.45), 0 0 30px rgba(255, 0, 127, 0.35), inset 0 1px 2px 0 rgba(255, 255, 255, 0.25);
-}
-
-[data-theme="neon"] .glass-card {
-  border-color: rgba(0, 240, 255, 0.25);
-  box-shadow: 0 8px 30px 0 rgba(0, 0, 0, 0.4), 0 0 15px rgba(0, 240, 255, 0.15);
-}
-
-[data-theme="neon"] .glass-card:hover {
-  border-color: #00f0ff;
-  box-shadow: 0 16px 45px -10px rgba(0, 240, 255, 0.6), 0 0 25px rgba(0, 240, 255, 0.35);
-}
-
-[data-theme="neon"] .theme-accent-text {
-  text-shadow: 0 0 14px rgba(0, 240, 255, 0.65);
 }
 
 body {
-  background-color: #04060a;
-  color: #f1f5f9;
+  background-color: #f4f3f0;
+  color: #111827;
   font-family: system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, sans-serif;
   overflow-x: hidden;
   min-height: 100vh;
-  transition: background-color 0.4s ease, color 0.4s ease;
+  transition: background-color 0.3s ease, color 0.3s ease;
 }
 
 /* Custom scrollbars */
@@ -71,106 +54,103 @@ body {
   height: 7px;
 }
 ::-webkit-scrollbar-track {
-  background: rgba(5, 7, 12, 0.8);
+  background: #f4f3f0;
 }
 ::-webkit-scrollbar-thumb {
-  background: rgba(30, 41, 59, 0.8);
+  background: #cbd5e1;
   border-radius: 9999px;
-  border: 1px solid rgba(255, 255, 255, 0.05);
+  border: 1px solid #e2e8f0;
 }
 ::-webkit-scrollbar-thumb:hover {
-  background: rgba(51, 65, 85, 1);
+  background: #94a3b8;
 }
 
-/* Cyber mesh grid */
-.cyber-grid {
-  background-image: 
-    linear-gradient(to right, rgba(255, 255, 255, 0.035) 1px, transparent 1px),
-    linear-gradient(to bottom, rgba(255, 255, 255, 0.035) 1px, transparent 1px);
-  background-size: 40px 40px;
+/* Autonix Luxury Porcelain Cards */
+.autonix-card {
+  background-color: #ffffff;
+  border: 1px solid #e5e4df;
+  box-shadow: 0 4px 20px -2px rgba(0, 0, 0, 0.04), 0 1px 3px rgba(0, 0, 0, 0.03);
 }
 
-/* =================================================== */
-/* PRISTINE CRYSTAL GLASS THEME SYSTEM                 */
-/* =================================================== */
-.crystal-glass, .glass-panel {
-  background: rgba(8, 14, 28, 0.38);
-  backdrop-filter: blur(28px) saturate(210%) brightness(108%);
-  -webkit-backdrop-filter: blur(28px) saturate(210%) brightness(108%);
-  border: 1px solid rgba(255, 255, 255, 0.15);
-  box-shadow: 
-    0 16px 40px -8px rgba(0, 0, 0, 0.55),
-    inset 0 1px 1px 0 rgba(255, 255, 255, 0.32),
-    inset 0 -1px 1px 0 rgba(0, 0, 0, 0.25);
+.autonix-card-hover {
+  transition: all 0.25s cubic-bezier(0.16, 1, 0.3, 1);
 }
-
-.crystal-glass:hover, .glass-panel:hover {
-  background: rgba(12, 20, 40, 0.5);
-  border-color: rgba(255, 255, 255, 0.35);
-  box-shadow: 
-    0 20px 50px -10px var(--accent-glow),
-    inset 0 1px 2px 0 rgba(255, 255, 255, 0.45);
-}
-
-.crystal-card, .glass-card {
-  background: rgba(6, 12, 24, 0.34);
-  backdrop-filter: blur(24px) saturate(200%);
-  -webkit-backdrop-filter: blur(24px) saturate(200%);
-  border: 1px solid rgba(255, 255, 255, 0.13);
-  box-shadow: 
-    0 12px 32px 0 rgba(0, 0, 0, 0.45),
-    inset 0 1px 1px 0 rgba(255, 255, 255, 0.25);
-  transition: all 0.3s cubic-bezier(0.16, 1, 0.3, 1);
-}
-
-.crystal-card:hover, .glass-card:hover {
-  background: rgba(10, 18, 36, 0.48);
-  border-color: rgba(0, 240, 255, 0.45);
-  box-shadow: 
-    0 18px 48px -10px rgba(0, 240, 255, 0.3),
-    inset 0 1px 2px 0 rgba(255, 255, 255, 0.4);
+.autonix-card-hover:hover {
   transform: translateY(-2px);
+  box-shadow: 0 16px 36px -6px rgba(0, 0, 0, 0.08), 0 2px 6px rgba(0, 0, 0, 0.04);
+  border-color: #d1d0c9;
 }
 
-.crystal-input, .glass-input {
-  background: rgba(6, 10, 22, 0.45);
-  backdrop-filter: blur(20px) saturate(190%);
-  -webkit-backdrop-filter: blur(20px) saturate(190%);
-  border: 1px solid rgba(255, 255, 255, 0.15);
-  box-shadow: inset 0 1px 2px 0 rgba(0, 0, 0, 0.4), inset 0 1px 1px 0 rgba(255, 255, 255, 0.18);
+/* Autonix Badge */
+.autonix-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.375rem;
+  padding: 0.25rem 0.75rem;
+  border-radius: 9999px;
+  background-color: #fff7ed;
+  color: #c2410c;
+  border: 1px solid #fed7aa;
+  font-size: 0.6875rem;
+  font-weight: 600;
+  letter-spacing: 0.025em;
+  text-transform: uppercase;
 }
 
-.crystal-input:focus, .glass-input:focus {
-  background: rgba(8, 14, 32, 0.65);
-  border-color: var(--accent-primary);
-  box-shadow: 0 0 22px var(--accent-glow), inset 0 1px 1px 0 rgba(255, 255, 255, 0.3);
+/* Autonix Primary Black Pill Button with Orange Arrow */
+.autonix-btn-primary {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.75rem;
+  background-color: #111827;
+  color: #ffffff;
+  font-weight: 600;
+  font-size: 0.875rem;
+  padding: 0.625rem 1.25rem;
+  border-radius: 9999px;
+  transition: all 0.2s ease;
+  box-shadow: 0 4px 14px rgba(0, 0, 0, 0.12);
+}
+.autonix-btn-primary:hover {
+  background-color: #000000;
+  transform: translateY(-1px);
+  box-shadow: 0 6px 20px rgba(0, 0, 0, 0.18);
 }
 
-.crystal-nav, .glass-nav {
-  background: rgba(5, 9, 18, 0.42);
-  backdrop-filter: blur(32px) saturate(220%) brightness(106%);
-  -webkit-backdrop-filter: blur(32px) saturate(220%) brightness(106%);
-  border-bottom: 1px solid rgba(255, 255, 255, 0.12);
-  box-shadow: 0 4px 30px rgba(0, 0, 0, 0.35), inset 0 1px 1px rgba(255, 255, 255, 0.18);
+/* Autonix Secondary White Button */
+.autonix-btn-secondary {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  background-color: #ffffff;
+  color: #111827;
+  font-weight: 500;
+  font-size: 0.875rem;
+  padding: 0.625rem 1.25rem;
+  border-radius: 9999px;
+  border: 1px solid #e5e7eb;
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.05);
+  transition: all 0.2s ease;
+}
+.autonix-btn-secondary:hover {
+  background-color: #f9fafb;
+  border-color: #d1d5db;
 }
 
-.theme-accent-text {
-  color: var(--accent-primary);
+/* Orange circular accent dot/arrow */
+.autonix-orange-circle {
+  width: 1.625rem;
+  height: 1.625rem;
+  border-radius: 9999px;
+  background-color: #ff5722;
+  color: #ffffff;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 0.75rem;
+  flex-shrink: 0;
+  transition: transform 0.2s ease;
 }
-
-.theme-accent-bg {
-  background-color: var(--accent-primary);
-}
-
-.theme-accent-border {
-  border-color: var(--accent-border);
-}
-
-.theme-btn-gradient {
-  background: linear-gradient(135deg, var(--btn-gradient-from), var(--btn-gradient-to));
-}
-
-/* Code typography */
-pre, code, kbd {
-  font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", "Courier New", monospace;
+.autonix-btn-primary:hover .autonix-orange-circle {
+  transform: translateX(2px);
 }

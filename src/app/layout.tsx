@@ -44,7 +44,7 @@ export const metadata: Metadata = {
 };
 
 export const viewport: Viewport = {
-  themeColor: "#04060a",
+  themeColor: "#f4f3f0",
 };
 
 export default function RootLayout({
@@ -55,15 +55,14 @@ export default function RootLayout({
   return (
     <html
       lang="en"
-      data-theme="teal"
-      className={`${geistSans.variable} ${geistMono.variable} dark`}
+      className={`${geistSans.variable} ${geistMono.variable}`}
     >
-      <body className="min-h-screen text-[#f1f5f9] antialiased bg-transparent relative">
+      <body className="min-h-screen text-[#111827] antialiased bg-[#f4f3f0] relative">
         <ThemeProvider>
-          {/* Full-Website Smooth Animated Ambient Background */}
+          {/* Subtle Ambient Background */}
           <AnimatedBackground />
 
-          {/* The Translucent App Content */}
+          {/* App Content */}
           <div className="relative z-10">
             {children}
           </div>
