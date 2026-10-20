@@ -35,7 +35,7 @@ export function AutonixFooter() {
               </span>
             </Link>
             <p className="text-xs text-slate-500 max-w-sm leading-relaxed">
-              AI agents that work for you. Autonomous enterprise workflows, client-side developer utilities, and 24/7 intelligent triage.
+              AI agents that work for you. Autonomous enterprise workflows, client-side developer utilities, and 24/7 intelligent triage. An in-house ecosystem platform engineered by <a href="https://nexvoro.tech" target="_blank" rel="noopener noreferrer" className="font-semibold text-slate-900 underline hover:text-[#ff5722]">Nexvoro Studio</a>.
             </p>
           </div>
 
@@ -59,6 +59,7 @@ export function AutonixFooter() {
               Company
             </h4>
             <ul className="space-y-2 text-xs">
+              <li><a href="https://nexvoro.tech" target="_blank" rel="noopener noreferrer" className="text-[#ff5722] hover:text-[#ea580c] font-bold transition-colors flex items-center gap-1"><span>Nexvoro Studio</span><span>↗</span></a></li>
               <li><Link href="/about" className="hover:text-black transition-colors">About Us</Link></li>
               <li><Link href="/blog" className="hover:text-black transition-colors">Blog & Updates</Link></li>
               <li><a href="mailto:hello@nexkit.dev" className="hover:text-black transition-colors">Contact</a></li>
@@ -108,7 +109,7 @@ export function AutonixFooter() {
 
         {/* Bottom Bar matching video */}
         <div className="pt-8 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-slate-500">
-          <p>© 2026 Autonix by NexKit. All rights reserved.</p>
+          <p>© 2026 Autonix by NexKit. Part of the <a href="https://nexvoro.tech" target="_blank" rel="noopener noreferrer" className="underline hover:text-black">Nexvoro Technologies</a> ecosystem.</p>
           <div className="flex items-center gap-5 text-slate-400">
             <a href="https://twitter.com" target="_blank" rel="noreferrer" className="hover:text-black transition-colors">
               𝕏

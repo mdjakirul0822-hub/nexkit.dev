@@ -42,10 +42,19 @@ export function AutonixNavbar({ onOpenCommand }: AutonixNavbarProps) {
             </a>
             <a href="#tools" className="hover:text-[#111827] transition-colors flex items-center gap-1 text-[#ff5722]">
               <Sparkles className="w-3.5 h-3.5" />
-              <span>27+ Tools</span>
+              <span>26 Tools</span>
             </a>
             <a href="#pricing" className="hover:text-[#111827] transition-colors">
               Pricing
+            </a>
+            <a
+              href="https://nexvoro.tech"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="inline-flex items-center gap-1 text-[11px] font-bold text-slate-500 hover:text-black transition-colors px-2 py-0.5 rounded-full bg-black/[0.04] hover:bg-black/[0.08]"
+            >
+              <span>Nexvoro Studio</span>
+              <span>↗</span>
             </a>
           </nav>
         </div>

@@ -31,12 +31,20 @@ export function AutonixSplitCta() {
                 Join thousands of teams already building the future with Autonix. Zero learning curve, enterprise security, and 24/7 reliability.
               </p>
 
-              {/* Partners Proof */}
-              <div className="pt-2 flex items-center gap-3 text-xs text-slate-500">
-                <span>Enterprise partner:</span>
-                <span className="text-slate-300 font-bold flex items-center gap-1.5">
-                  <span className="text-orange-400">❖</span> Meet Giga
-                </span>
+              {/* Partners Proof & Studio Cross-Link */}
+              <div className="pt-2 flex flex-wrap items-center gap-3 text-xs text-slate-500">
+                <span>Engineered by:</span>
+                <a
+                  href="https://nexvoro.tech"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="text-slate-200 hover:text-white font-bold flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-white/5 border border-white/10 transition-colors"
+                >
+                  <span className="text-[#ff5722]">❖</span> Nexvoro Studio
+                  <span className="text-[10px] text-slate-400">↗</span>
+                </a>
+                <span className="text-slate-600">•</span>
+                <span className="text-slate-400">Custom enterprise builds available</span>
               </div>
             </div>
 
