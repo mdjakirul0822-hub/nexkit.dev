@@ -1,0 +1,46 @@
+import React from 'react';
+import {
+  CodeXml,
+  Terminal,
+  Bot,
+  Sparkles,
+  ShieldCheck,
+  LockKeyhole,
+  Clock,
+  Hash,
+  Component,
+  Camera,
+  Layers,
+} from 'lucide-react';
+
+interface ToolIconProps {
+  name: string;
+  className?: string;
+}
+
+export function ToolIcon({ name, className = 'w-5 h-5' }: ToolIconProps) {
+  switch (name) {
+    case 'CodeXml':
+      return <CodeXml className={className} />;
+    case 'Terminal':
+      return <Terminal className={className} />;
+    case 'Bot':
+      return <Bot className={className} />;
+    case 'Sparkles':
+      return <Sparkles className={className} />;
+    case 'ShieldCheck':
+      return <ShieldCheck className={className} />;
+    case 'LockKeyhole':
+      return <LockKeyhole className={className} />;
+    case 'Clock':
+      return <Clock className={className} />;
+    case 'Hash':
+      return <Hash className={className} />;
+    case 'Component':
+      return <Component className={className} />;
+    case 'Camera':
+      return <Camera className={className} />;
+    default:
+      return <Layers className={className} />;
+  }
+}

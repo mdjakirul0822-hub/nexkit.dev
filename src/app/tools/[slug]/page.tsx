@@ -1,0 +1,148 @@
+import React from 'react';
+import { notFound } from 'next/navigation';
+import type { Metadata } from 'next';
+import { TOOLS } from '@/data/tools';
+import { Navbar } from '@/components/layout/Navbar';
+import { Footer } from '@/components/layout/Footer';
+import { ToolIcon } from '@/components/ToolIcon';
+import { ProBoilerplateSection } from '@/components/ProBoilerplateSection';
+import { JsonToTypeSafe } from '@/components/tools/JsonToTypeSafe';
+import { CurlToFetch } from '@/components/tools/CurlToFetch';
+import { AiFunctionCalling } from '@/components/tools/AiFunctionCalling';
+import { CssBorderBeam } from '@/components/tools/CssBorderBeam';
+import { JwtInspector } from '@/components/tools/JwtInspector';
+import { EnvAuditor } from '@/components/tools/EnvAuditor';
+import { CronHumanizer } from '@/components/tools/CronHumanizer';
+import { UuidNanoId } from '@/components/tools/UuidNanoId';
+import { SvgToReact } from '@/components/tools/SvgToReact';
+import { CodeSnippetSnap } from '@/components/tools/CodeSnippetSnap';
+import { ArrowLeft, ShieldCheck, Zap } from 'lucide-react';
+import Link from 'next/link';
+
+export async function generateStaticParams() {
+  return TOOLS.map((t) => ({ slug: t.id }));
+}
+
+export async function generateMetadata({
+  params,
+}: {
+  params: Promise<{ slug: string }>;
+}): Promise<Metadata> {
+  const { slug } = await params;
+  const tool = TOOLS.find((t) => t.id === slug);
+
+  if (!tool) {
+    return { title: 'Tool Not Found — NexKit' };
+  }
+
+  return {
+    title: `${tool.name} — 100% Private Client-Side | NexKit`,
+    description: `${tool.description} Free, browser-side developer utility with zero tracking.`,
+    keywords: [...tool.keywords, 'developer tool', 'nexkit', 'client side'],
+    openGraph: {
+      title: `${tool.name} — NexKit`,
+      description: tool.tagline,
+      url: `https://nexkit.dev/tools/${slug}`,
+    },
+  };
+}
+
+export default async function ToolPage({
+  params,
+}: {
+  params: Promise<{ slug: string }>;
+}) {
+  const { slug } = await params;
+  const tool = TOOLS.find((t) => t.id === slug);
+
+  if (!tool) {
+    notFound();
+  }
+
+  const renderTool = () => {
+    switch (tool.id) {
+      case 'json-to-typescript-zod':
+        return <JsonToTypeSafe />;
+      case 'curl-to-typesafe':
+        return <CurlToFetch />;
+      case 'ai-function-caller':
+        return <AiFunctionCalling />;
+      case 'css-border-beam-glow':
+        return <CssBorderBeam />;
+      case 'jwt-inspector':
+        return <JwtInspector />;
+      case 'env-security-auditor':
+        return <EnvAuditor />;
+      case 'cron-humanizer':
+        return <CronHumanizer />;
+      case 'uuid-nanoid-bulk':
+        return <UuidNanoId />;
+      case 'svg-to-react':
+        return <SvgToReact />;
+      case 'code-beautifier-snap':
+        return <CodeSnippetSnap />;
+      default:
+        return <JsonToTypeSafe />;
+    }
+  };
+
+  return (
+    <div className="min-h-screen bg-[#07090e] text-slate-100 selection:bg-cyan-500/30 selection:text-cyan-200">
+      <Navbar />
+
+      <main className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-10">
+        {/* Back navigation */}
+        <div className="mb-6">
+          <Link
+            href="/"
+            className="inline-flex items-center gap-2 text-xs font-mono text-slate-400 hover:text-cyan-400 transition-colors"
+          >
+            <ArrowLeft className="w-4 h-4" />
+            <span>Back to All Micro-Tools</span>
+          </Link>
+        </div>
+
+        {/* Tool Header Banner */}
+        <div className="p-6 sm:p-8 rounded-2xl border border-white/10 bg-[#090b12] mb-8 relative overflow-hidden shadow-2xl">
+          <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+            <div className="flex items-center gap-4">
+              <div className="w-14 h-14 rounded-2xl bg-cyan-500/10 border border-cyan-500/30 text-cyan-400 flex items-center justify-center shrink-0">
+                <ToolIcon name={tool.iconName} className="w-7 h-7" />
+              </div>
+              <div>
+                <div className="flex items-center gap-2">
+                  <h1 className="text-2xl sm:text-3xl font-extrabold text-white tracking-tight">
+                    {tool.name}
+                  </h1>
+                  {tool.badge && (
+                    <span className="text-[11px] font-mono px-2.5 py-0.5 rounded-full bg-cyan-950 text-cyan-300 border border-cyan-800">
+                      {tool.badge}
+                    </span>
+                  )}
+                </div>
+                <p className="mt-1 text-xs sm:text-sm text-slate-400 max-w-2xl">
+                  {tool.description}
+                </p>
+              </div>
+            </div>
+
+            <div className="flex items-center gap-2 font-mono text-xs text-emerald-400 bg-emerald-950/40 px-3 py-1.5 rounded-xl border border-emerald-800/40 shrink-0 self-start sm:self-auto">
+              <ShieldCheck className="w-4 h-4" />
+              <span>100% Client-Side</span>
+            </div>
+          </div>
+        </div>
+
+        {/* The Live Interactive Tool */}
+        <div className="rounded-2xl border border-white/10 bg-[#090b12] p-6 shadow-2xl mb-16">
+          {renderTool()}
+        </div>
+
+        {/* Trojan Horse Conversion Section */}
+        <ProBoilerplateSection />
+      </main>
+
+      <Footer />
+    </div>
+  );
+}
