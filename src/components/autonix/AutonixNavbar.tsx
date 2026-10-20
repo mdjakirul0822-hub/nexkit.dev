@@ -77,18 +77,18 @@ export function AutonixNavbar({ onOpenCommand }: AutonixNavbarProps) {
           )}
 
           <a
-            href="#pricing"
+            href="#tools"
             className="text-xs font-semibold text-slate-600 hover:text-[#111827] transition-colors px-2 py-1"
           >
-            Sign in
+            100% Free
           </a>
 
           {/* Black Pill Button matching video */}
           <a
-            href="#pricing"
+            href="#tools"
             className="inline-flex items-center justify-center px-4 py-2 rounded-full bg-[#111827] text-white text-xs font-semibold hover:bg-black transition-all shadow-sm hover:shadow"
           >
-            Let&apos;s Start
+            Start Free
           </a>
         </div>
       </div>

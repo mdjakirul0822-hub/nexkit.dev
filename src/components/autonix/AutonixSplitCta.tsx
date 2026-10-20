@@ -17,7 +17,7 @@ export function AutonixSplitCta() {
               {/* Orange Tag matching video */}
               <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-[#f97316]/15 border border-[#f97316]/30 text-[#fb923c] text-[10px] font-mono font-bold tracking-wider uppercase">
                 <span className="w-1.5 h-1.5 rounded-full bg-[#ff5722] animate-pulse" />
-                <span>PRO · GET STARTED</span>
+                <span>100% FREE &amp; OPEN ACCESS</span>
               </div>
 
               {/* White Headline */}
@@ -28,7 +28,7 @@ export function AutonixSplitCta() {
 
               {/* Subtitle */}
               <p className="text-slate-400 text-sm sm:text-base leading-relaxed max-w-md">
-                Join thousands of teams already building the future with Autonix. Zero learning curve, enterprise security, and 24/7 reliability.
+                All 26 micro-tools, AI cost calculators, and cascade routers are free forever. Zero sign-up, zero tracking, and 100% in-browser security.
               </p>
 
               {/* Partners Proof & Studio Cross-Link */}
@@ -51,20 +51,22 @@ export function AutonixSplitCta() {
             {/* Action Buttons matching video */}
             <div className="flex flex-wrap items-center gap-3 pt-4">
               <a
-                href="#pricing"
+                href="#tools"
                 className="inline-flex items-center gap-3 bg-white text-[#111827] hover:bg-slate-100 rounded-full px-6 py-3 font-bold text-xs uppercase tracking-wider transition-all shadow-md group"
               >
-                <span>Book a Demo</span>
+                <span>Explore 26 Free Tools</span>
                 <span className="w-6 h-6 rounded-full bg-[#ff5722] flex items-center justify-center text-white group-hover:translate-x-0.5 transition-transform">
                   <ArrowRight className="w-3.5 h-3.5" />
                 </span>
               </a>
 
               <a
-                href="#pricing"
+                href="https://nexvoro.tech"
+                target="_blank"
+                rel="noopener noreferrer"
                 className="inline-flex items-center justify-center px-6 py-3 rounded-full border border-white/20 text-white text-xs font-semibold hover:bg-white/10 transition-all"
               >
-                Start Free Trial
+                Hire Nexvoro Studio ↗
               </a>
             </div>
           </div>

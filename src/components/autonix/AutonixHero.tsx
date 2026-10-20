@@ -48,22 +48,22 @@ export function AutonixHero({ onOpenCommand, onExploreTools }: AutonixHeroProps)
 
             {/* CTA Buttons matching video */}
             <div className="flex flex-wrap items-center gap-3 pt-2">
-              <a
-                href="#pricing"
-                className="inline-flex items-center gap-3 px-6 py-3.5 rounded-full bg-[#111827] text-white hover:bg-black font-semibold text-xs tracking-wider uppercase transition-all shadow-md group"
+              <button
+                onClick={onExploreTools || onOpenCommand}
+                className="inline-flex items-center gap-3 px-6 py-3.5 rounded-full bg-[#111827] text-white hover:bg-black font-semibold text-xs tracking-wider uppercase transition-all shadow-md group cursor-pointer"
               >
-                <span>Book a Demo</span>
+                <span>Start Using Free</span>
                 <span className="w-6 h-6 rounded-full bg-[#ff5722] flex items-center justify-center text-white shrink-0 group-hover:translate-x-0.5 transition-transform">
                   <ArrowRight className="w-3.5 h-3.5" />
                 </span>
-              </a>
+              </button>
 
               <button
                 onClick={onExploreTools || onOpenCommand}
-                className="inline-flex items-center gap-2 px-5 py-3.5 rounded-full bg-white text-[#111827] hover:bg-slate-50 border border-[#e5e4df] font-semibold text-xs tracking-wider uppercase transition-all shadow-xs"
+                className="inline-flex items-center gap-2 px-5 py-3.5 rounded-full bg-white text-[#111827] hover:bg-slate-50 border border-[#e5e4df] font-semibold text-xs tracking-wider uppercase transition-all shadow-xs cursor-pointer"
               >
                 <Sparkles className="w-3.5 h-3.5 text-[#ff5722]" />
-                <span>Explore 27+ Tools</span>
+                <span>Explore 26 Free Tools</span>
               </button>
             </div>
 
