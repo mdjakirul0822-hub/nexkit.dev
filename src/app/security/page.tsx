@@ -107,21 +107,31 @@ export default function SecurityPage() {
           </span>
         </div>
 
-        {/* Hero Banner */}
-        <div className="p-8 sm:p-12 rounded-3xl bg-white border border-[#e5e4df] shadow-xs relative overflow-hidden space-y-4">
-          <div className="inline-flex items-center gap-2 px-3.5 py-1 rounded-full bg-[#ffedd5] text-[#c2410c] border border-[#fed7aa] text-xs font-mono font-semibold shadow-xs">
-            <ShieldCheck className="w-4 h-4 text-[#ea580c]" />
-            <span>ENTERPRISE SECURITY &amp; COMPLIANCE POSTURE</span>
+        {/* Hero Banner with 3D Security Shield */}
+        <div className="p-8 sm:p-12 rounded-3xl bg-white border border-[#e5e4df] shadow-xs relative overflow-hidden flex flex-col md:flex-row items-start md:items-center justify-between gap-8">
+          <div className="space-y-4 max-w-3xl">
+            <div className="inline-flex items-center gap-2 px-3.5 py-1 rounded-full bg-[#ffedd5] text-[#c2410c] border border-[#fed7aa] text-xs font-mono font-semibold shadow-xs">
+              <ShieldCheck className="w-4 h-4 text-[#ea580c]" />
+              <span>ENTERPRISE SECURITY &amp; COMPLIANCE POSTURE</span>
+            </div>
+
+            <h1 className="text-3xl sm:text-4xl lg:text-5xl font-black text-[#111827] tracking-tight">
+              Zero-Trust Architecture. <br />
+              Zero Server Footprint.
+            </h1>
+
+            <p className="text-slate-600 text-sm sm:text-base leading-relaxed">
+              The safest way to protect proprietary tokens, database credentials, confidential schemas, and customer PII is to <strong>never transmit them over a network</strong>. NexKit executes 100% inside your local browser tab.
+            </p>
           </div>
 
-          <h1 className="text-3xl sm:text-4xl lg:text-5xl font-black text-[#111827] tracking-tight">
-            Zero-Trust Architecture. <br />
-            Zero Server Footprint.
-          </h1>
-
-          <p className="text-slate-600 text-sm sm:text-base max-w-3xl leading-relaxed">
-            The safest way to protect proprietary tokens, database credentials, confidential schemas, and customer PII is to <strong>never transmit them over a network</strong>. NexKit executes 100% inside your local browser tab.
-          </p>
+          <div className="w-32 h-32 md:w-40 md:h-40 shrink-0 mx-auto md:mx-0 p-3 rounded-3xl bg-[#faf9f6] border border-[#e5e4df] flex items-center justify-center shadow-xs">
+            <img
+              src="/assets/3d/security-shield.png"
+              alt="Security Shield"
+              className="w-full h-full object-contain drop-shadow-md"
+            />
+          </div>
         </div>
 
         {/* 4 Architectural Pillars */}

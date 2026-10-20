@@ -139,10 +139,14 @@ export function AutonixHero({ onOpenCommand, onExploreTools }: AutonixHeroProps)
                     <span className="font-semibold">NEX-01 AUTONOMOUS</span>
                   </div>
 
-                  {/* Center Humanoid Profile Sculpture Graphic */}
+                  {/* Center Humanoid Profile Sculpture Graphic with 3D Icon */}
                   <div className="relative z-10 my-auto text-center space-y-2.5">
-                    <div className="relative w-24 h-24 mx-auto rounded-full bg-gradient-to-tr from-slate-900 via-slate-800 to-slate-700 text-white flex items-center justify-center shadow-xl shadow-black/15 border-2 border-white/80">
-                      <Bot className="w-12 h-12 text-orange-400" />
+                    <div className="relative w-28 h-28 mx-auto flex items-center justify-center">
+                      <img
+                        src="/assets/3d/ai-robot.png"
+                        alt="Autonomous AI Agent"
+                        className="w-24 h-24 object-contain drop-shadow-xl hover:scale-105 transition-transform"
+                      />
                       {/* Luminous ocular pulse */}
                       <span className="absolute -top-1 -right-1 w-4 h-4 rounded-full bg-[#ff5722] border-2 border-white flex items-center justify-center">
                         <span className="w-1.5 h-1.5 rounded-full bg-white animate-ping" />
