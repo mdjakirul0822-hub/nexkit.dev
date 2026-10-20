@@ -1,5 +1,6 @@
 import type { Metadata, Viewport } from "next";
 import { Geist, Geist_Mono } from "next/font/google";
+import { AnimatedBackground } from "@/components/AnimatedBackground";
 import "./globals.css";
 
 const geistSans = Geist({
@@ -24,7 +25,7 @@ export const metadata: Metadata = {
     "ai function calling",
     "jwt inspector",
     "saas boilerplate",
-    "nextjs 15 starter"
+    "nextjs 15 starter",
   ],
   authors: [{ name: "NexKit Labs" }],
   metadataBase: new URL("https://nexkit.dev"),
@@ -43,7 +44,7 @@ export const metadata: Metadata = {
 };
 
 export const viewport: Viewport = {
-  themeColor: "#07090e",
+  themeColor: "#05070c",
 };
 
 export default function RootLayout({
@@ -56,8 +57,14 @@ export default function RootLayout({
       lang="en"
       className={`${geistSans.variable} ${geistMono.variable} dark`}
     >
-      <body className="min-h-screen bg-[#07090e] text-[#f1f5f9] selection:bg-cyan-500/30 selection:text-cyan-200 antialiased">
-        {children}
+      <body className="min-h-screen text-[#f1f5f9] selection:bg-cyan-500/30 selection:text-cyan-200 antialiased bg-transparent relative">
+        {/* Full-Website Smooth Animated Ambient Background */}
+        <AnimatedBackground />
+
+        {/* The Translucent App Content */}
+        <div className="relative z-10">
+          {children}
+        </div>
       </body>
     </html>
   );

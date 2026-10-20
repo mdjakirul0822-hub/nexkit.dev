@@ -21,15 +21,12 @@ export default function HomePage() {
   const [isCommandOpen, setIsCommandOpen] = useState(false);
 
   return (
-    <div className="min-h-screen bg-[#07090e] text-slate-100 selection:bg-cyan-500/30 selection:text-cyan-200">
-      {/* Top sticky navbar */}
+    <div className="min-h-screen text-slate-100 selection:bg-cyan-500/30 selection:text-cyan-200">
+      {/* Top Translucent Glass Navbar */}
       <Navbar
         onOpenCommand={() => setIsCommandOpen(true)}
         onSelectCategory={(cat) => setSelectedCategory(cat as ToolCategory)}
       />
-
-      {/* Cyber Background Glow Elements */}
-      <div className="fixed inset-0 cyber-grid opacity-30 pointer-events-none -z-10" />
 
       <main>
         {/* Hero Section */}
@@ -59,7 +56,7 @@ export default function HomePage() {
         <ProBoilerplateSection />
       </main>
 
-      {/* Footer */}
+      {/* Translucent Glass Footer */}
       <Footer />
 
       {/* Interactive Tool Modal */}

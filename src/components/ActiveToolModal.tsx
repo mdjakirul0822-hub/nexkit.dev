@@ -1,7 +1,7 @@
 "use client";
 
 import React, { useEffect } from 'react';
-import { X, Sparkles, Terminal, ArrowRight, ShieldCheck } from 'lucide-react';
+import { X, Sparkles, ArrowRight, ShieldCheck } from 'lucide-react';
 import { MicroTool } from '@/types';
 import { ToolIcon } from './ToolIcon';
 import { AiAgentCostPlanner } from './tools/AiAgentCostPlanner';
@@ -80,31 +80,31 @@ export function ActiveToolModal({ tool, onClose }: ActiveToolModalProps) {
   };
 
   return (
-    <div className="fixed inset-0 z-50 flex items-center justify-center p-3 sm:p-6 bg-black/85 backdrop-blur-xl animate-in fade-in duration-200 overflow-y-auto">
-      <div className="relative w-full max-w-5xl rounded-2xl border border-white/10 bg-[#07090e] shadow-2xl overflow-hidden my-auto">
+    <div className="fixed inset-0 z-50 flex items-center justify-center p-3 sm:p-6 bg-black/60 backdrop-blur-2xl animate-in fade-in duration-200 overflow-y-auto">
+      <div className="relative w-full max-w-5xl rounded-3xl border border-white/15 bg-[#090d18]/65 backdrop-blur-3xl shadow-[0_25px_60px_-15px_rgba(0,0,0,0.7)] overflow-hidden my-auto">
         {/* Modal Top Header */}
-        <div className="px-5 py-4 border-b border-white/10 bg-slate-900/60 flex items-center justify-between">
+        <div className="px-6 py-4 border-b border-white/10 bg-white/[0.03] flex items-center justify-between">
           <div className="flex items-center gap-3">
-            <div className="w-10 h-10 rounded-xl bg-cyan-500/10 border border-cyan-500/20 text-cyan-400 flex items-center justify-center">
+            <div className="w-10 h-10 rounded-2xl bg-cyan-500/15 border border-cyan-500/30 text-cyan-400 flex items-center justify-center backdrop-blur-md">
               <ToolIcon name={tool.iconName} className="w-5 h-5" />
             </div>
             <div>
               <div className="flex items-center gap-2">
                 <h3 className="text-base font-bold text-white">{tool.name}</h3>
                 {tool.badge && (
-                  <span className="text-[10px] font-mono px-2 py-0.5 rounded-full bg-cyan-950 text-cyan-300 border border-cyan-800">
+                  <span className="text-[10px] font-mono px-2 py-0.5 rounded-full bg-cyan-950/40 text-cyan-300 border border-cyan-800/50 backdrop-blur-md">
                     {tool.badge}
                   </span>
                 )}
               </div>
-              <p className="text-xs text-slate-400 line-clamp-1">{tool.tagline}</p>
+              <p className="text-xs text-slate-300 line-clamp-1">{tool.tagline}</p>
             </div>
           </div>
 
           <div className="flex items-center gap-3">
             <button
               onClick={onClose}
-              className="p-2 rounded-lg bg-slate-800/80 hover:bg-slate-700 text-slate-400 hover:text-white transition-colors"
+              className="p-2 rounded-xl bg-white/[0.05] hover:bg-white/[0.1] text-slate-400 hover:text-white transition-colors border border-white/10"
             >
               <X className="w-4 h-4" />
             </button>
@@ -112,13 +112,13 @@ export function ActiveToolModal({ tool, onClose }: ActiveToolModalProps) {
         </div>
 
         {/* Modal Body - Tool UI */}
-        <div className="p-5 max-h-[75vh] overflow-y-auto space-y-4">
+        <div className="p-6 max-h-[75vh] overflow-y-auto space-y-4">
           {renderToolComponent()}
         </div>
 
         {/* Modal Footer - Trojan Horse Conversion Banner */}
-        <div className="px-5 py-3 border-t border-white/5 bg-[#05070a] flex flex-col sm:flex-row items-center justify-between gap-3 text-xs">
-          <div className="flex items-center gap-2 text-slate-400">
+        <div className="px-6 py-3.5 border-t border-white/10 bg-black/40 backdrop-blur-md flex flex-col sm:flex-row items-center justify-between gap-3 text-xs">
+          <div className="flex items-center gap-2 text-slate-300">
             <ShieldCheck className="w-4 h-4 text-emerald-400 shrink-0" />
             <span>Runs locally in browser • No API keys stored or transmitted</span>
           </div>

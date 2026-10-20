@@ -3,22 +3,22 @@ import { ShieldCheck, Zap, Heart, Terminal, Cpu } from 'lucide-react';
 
 export function Footer() {
   return (
-    <footer id="privacy" className="border-t border-white/[0.08] bg-[#05070a] text-slate-400 text-xs mt-24">
+    <footer id="privacy" className="border-t border-white/10 bg-[#06080e]/45 backdrop-blur-3xl text-slate-400 text-xs mt-24">
       {/* Privacy Manifesto Banner */}
-      <div className="border-b border-white/[0.06] bg-cyan-950/20 py-8 px-4 sm:px-6">
+      <div className="border-b border-white/10 bg-cyan-950/20 backdrop-blur-md py-8 px-4 sm:px-6">
         <div className="max-w-7xl mx-auto flex flex-col md:flex-row items-center justify-between gap-4">
           <div className="flex items-center gap-3">
-            <div className="p-2 rounded-lg bg-emerald-500/10 border border-emerald-500/30 text-emerald-400">
+            <div className="p-2.5 rounded-xl bg-emerald-500/10 border border-emerald-500/30 text-emerald-400 backdrop-blur-md">
               <ShieldCheck className="w-5 h-5" />
             </div>
             <div>
-              <h4 className="text-slate-200 font-semibold text-sm">100% Client-Side Privacy Guarantee</h4>
-              <p className="text-slate-400 text-xs">
+              <h4 className="text-slate-100 font-semibold text-sm">100% Client-Side Privacy Guarantee</h4>
+              <p className="text-slate-300 text-xs">
                 Zero telemetry, zero server storage. Your JSON, JWT tokens, environment variables, and code remain strictly inside your browser.
               </p>
             </div>
           </div>
-          <div className="flex items-center gap-3 text-slate-300 font-mono text-[11px] bg-slate-900/80 px-3 py-1.5 rounded-md border border-white/5">
+          <div className="flex items-center gap-3 text-slate-300 font-mono text-[11px] bg-black/40 px-3.5 py-2 rounded-xl border border-white/10 backdrop-blur-md">
             <Cpu className="w-3.5 h-3.5 text-cyan-400" />
             <span>Wasm & Web Workers Engine</span>
           </div>
@@ -29,7 +29,7 @@ export function Footer() {
         {/* Col 1 */}
         <div className="space-y-3">
           <div className="flex items-center gap-2">
-            <div className="w-7 h-7 rounded-lg bg-gradient-to-br from-cyan-500 to-indigo-600 flex items-center justify-center text-white font-bold text-xs">
+            <div className="w-7 h-7 rounded-lg bg-gradient-to-br from-cyan-500 to-indigo-600 flex items-center justify-center text-white font-bold text-xs shadow-md shadow-cyan-500/20">
               <Zap className="w-3.5 h-3.5" />
             </div>
             <span className="font-bold text-white text-base">NexKit.dev</span>
@@ -46,11 +46,11 @@ export function Footer() {
         <div>
           <h5 className="font-semibold text-slate-200 mb-3 text-xs tracking-wider uppercase">Micro-Tools</h5>
           <ul className="space-y-2 text-xs">
-            <li><a href="#tools" className="hover:text-cyan-400 transition-colors">JSON ➔ TypeScript & Zod</a></li>
-            <li><a href="#tools" className="hover:text-cyan-400 transition-colors">cURL ➔ TypeSafe Fetch</a></li>
-            <li><a href="#tools" className="hover:text-cyan-400 transition-colors">AI Function Calling Studio</a></li>
-            <li><a href="#tools" className="hover:text-cyan-400 transition-colors">Animated CSS Border Beam</a></li>
-            <li><a href="#tools" className="hover:text-cyan-400 transition-colors">Client-Side JWT Inspector</a></li>
+            <li><a href="/tools/json-to-typescript-zod" className="hover:text-cyan-400 transition-colors">JSON ➔ TypeScript & Zod</a></li>
+            <li><a href="/tools/curl-to-typesafe" className="hover:text-cyan-400 transition-colors">cURL ➔ TypeSafe Fetch</a></li>
+            <li><a href="/tools/ai-agent-cost-planner" className="hover:text-cyan-400 transition-colors">AI Agent Cost Planner</a></li>
+            <li><a href="/tools/api-breaking-checker" className="hover:text-cyan-400 transition-colors">API Breaking Checker</a></li>
+            <li><a href="/tools/pii-redactor" className="hover:text-cyan-400 transition-colors">Client-Side PII Redactor</a></li>
           </ul>
         </div>
 
@@ -71,21 +71,21 @@ export function Footer() {
           <div className="space-y-2 font-mono text-[11px] text-slate-400">
             <div className="flex items-center justify-between py-1 border-b border-white/5">
               <span>Quick Search</span>
-              <kbd className="px-1.5 py-0.5 rounded bg-slate-800 text-slate-300 border border-slate-700">⌘K / Ctrl+K</kbd>
+              <kbd className="px-1.5 py-0.5 rounded bg-black/40 text-slate-300 border border-white/10">⌘K / Ctrl+K</kbd>
             </div>
             <div className="flex items-center justify-between py-1 border-b border-white/5">
               <span>Switch Tools</span>
-              <kbd className="px-1.5 py-0.5 rounded bg-slate-800 text-slate-300 border border-slate-700">Tab</kbd>
+              <kbd className="px-1.5 py-0.5 rounded bg-black/40 text-slate-300 border border-white/10">Tab</kbd>
             </div>
             <div className="flex items-center justify-between py-1 border-b border-white/5">
               <span>Copy Output</span>
-              <kbd className="px-1.5 py-0.5 rounded bg-slate-800 text-slate-300 border border-slate-700">Click to Copy</kbd>
+              <kbd className="px-1.5 py-0.5 rounded bg-black/40 text-slate-300 border border-white/10">Click to Copy</kbd>
             </div>
           </div>
         </div>
       </div>
 
-      <div className="border-t border-white/[0.06] py-6 px-4 text-center text-slate-400 flex flex-col sm:flex-row items-center justify-between max-w-7xl mx-auto gap-3 text-[11px]">
+      <div className="border-t border-white/10 py-6 px-4 text-center text-slate-400 flex flex-col sm:flex-row items-center justify-between max-w-7xl mx-auto gap-3 text-[11px]">
         <div>
           © 2026 NexKit.dev — All rights reserved.
         </div>
