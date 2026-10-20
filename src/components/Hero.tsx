@@ -66,11 +66,11 @@ export function Hero({
         {/* ============================================================== */}
         {/* ROW 1: 3-COLUMN HERO WORKSPACE (Left Code, Center Text, Right Out) */}
         {/* ============================================================== */}
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-5 items-center mb-12">
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 items-stretch mb-14">
           
-          {/* LEFT COLUMN: Live Coding IDE Window (~3.5 cols) */}
-          <div className="lg:col-span-3.5 hidden lg:block">
-            <div className="rounded-2xl border border-white/10 bg-[#060a12]/55 backdrop-blur-2xl p-4 shadow-2xl relative overflow-hidden transition-all duration-300 hover:border-white/20">
+          {/* LEFT COLUMN: Live Coding IDE Window (4 cols = 33%) */}
+          <div className="lg:col-span-4 min-w-0 hidden lg:block">
+            <div className="h-full rounded-2xl border border-white/10 bg-[#060a12]/70 backdrop-blur-2xl p-4 shadow-2xl relative overflow-hidden transition-all duration-300 hover:border-white/20 flex flex-col justify-between">
               {/* Window Header */}
               <div className="flex items-center justify-between pb-3 mb-2 border-b border-white/[0.08] text-xs font-mono">
                 <div className="flex items-center gap-1.5">
@@ -86,7 +86,7 @@ export function Hero({
               </div>
 
               {/* Code with Line Numbers 1 to 19 */}
-              <div className="font-mono text-[11px] leading-[1.65] text-slate-300 overflow-x-auto select-none py-1">
+              <div className="font-mono text-[11px] leading-[1.65] text-slate-300 overflow-x-auto select-none py-1 whitespace-nowrap">
                 <p><span className="text-slate-600 inline-block w-5 text-right mr-3 select-none">1</span><span className="theme-accent-text">import</span> &#123; createServer &#125; <span className="theme-accent-text">from</span> <span className="text-emerald-300">&apos;http&apos;</span>;</p>
                 <p><span className="text-slate-600 inline-block w-5 text-right mr-3 select-none">2</span><span className="theme-accent-text">import</span> &#123; readFile &#125; <span className="theme-accent-text">from</span> <span className="text-emerald-300">&apos;fs/promises&apos;</span>;</p>
                 <p><span className="text-slate-600 inline-block w-5 text-right mr-3 select-none">3</span><span className="theme-accent-text">import</span> path <span className="theme-accent-text">from</span> <span className="text-emerald-300">&apos;path&apos;</span>;</p>
@@ -110,10 +110,10 @@ export function Hero({
             </div>
           </div>
 
-          {/* CENTER COLUMN: Main Heading, Subtitle & Search (~5 cols) */}
-          <div className="lg:col-span-5 text-center space-y-4 px-2">
+          {/* CENTER COLUMN: Main Heading, Subtitle & Search (5 cols = 42%) */}
+          <div className="lg:col-span-5 min-w-0 text-center flex flex-col justify-center space-y-4 px-2">
             {/* Top Badge */}
-            <div className="inline-flex items-center gap-2 px-3.5 py-1 rounded-full bg-white/[0.04] border border-white/10 backdrop-blur-xl shadow-lg">
+            <div className="inline-flex items-center gap-2 px-3.5 py-1 rounded-full bg-white/[0.04] border border-white/10 backdrop-blur-xl shadow-lg mx-auto">
               <span className="text-xs font-mono text-slate-300">Developer Tools for Modern Web</span>
             </div>
 
@@ -132,8 +132,8 @@ export function Hero({
             </p>
 
             {/* Search Bar with green/teal button inside */}
-            <div className="pt-2 max-w-lg mx-auto">
-              <div className="relative flex items-center rounded-2xl border border-white/15 bg-[#060a12]/60 hover:bg-[#080d18]/70 backdrop-blur-2xl shadow-2xl focus-within:theme-accent-border transition-all p-1.5">
+            <div className="pt-2 max-w-lg mx-auto w-full">
+              <div className="relative flex items-center rounded-2xl border border-white/15 bg-[#060a12]/70 hover:bg-[#080d18]/80 backdrop-blur-2xl shadow-2xl focus-within:theme-accent-border transition-all p-1.5">
                 <Search className="w-4 h-4 text-slate-400 ml-3 shrink-0" />
                 <input
                   type="text"
@@ -166,10 +166,10 @@ export function Hero({
             </div>
           </div>
 
-          {/* RIGHT COLUMN: Two Stacked Output Windows (~3.5 cols) */}
-          <div className="lg:col-span-3.5 space-y-4 hidden lg:block">
+          {/* RIGHT COLUMN: Two Stacked Output Windows (3 cols = 25%) */}
+          <div className="lg:col-span-3 min-w-0 space-y-4 hidden lg:flex flex-col justify-between">
             {/* Box 1: Output Window */}
-            <div className="rounded-2xl border border-white/10 bg-[#060a12]/55 backdrop-blur-2xl p-4 shadow-xl hover:border-white/20 transition-all">
+            <div className="rounded-2xl border border-white/10 bg-[#060a12]/70 backdrop-blur-2xl p-4 shadow-xl hover:border-white/20 transition-all">
               <div className="flex items-center justify-between pb-2 mb-2 border-b border-white/[0.08] text-xs font-mono">
                 <div className="flex items-center gap-1.5 text-slate-300 font-semibold text-[11px]">
                   <span className="text-slate-400">Output</span>
@@ -179,7 +179,7 @@ export function Hero({
                   JSON Formatter
                 </span>
               </div>
-              <div className="font-mono text-[11px] text-slate-300 leading-relaxed py-1">
+              <div className="font-mono text-[11px] text-slate-300 leading-relaxed py-1 whitespace-nowrap overflow-x-auto">
                 <p className="text-slate-400">&#123;</p>
                 <p className="pl-3"><span className="theme-accent-text">&quot;success&quot;</span>: <span className="text-emerald-400">true</span>,</p>
                 <p className="pl-3"><span className="theme-accent-text">&quot;data&quot;</span>: &#123;</p>
@@ -192,7 +192,7 @@ export function Hero({
             </div>
 
             {/* Box 2: Converted Code Window */}
-            <div className="rounded-2xl border border-white/10 bg-[#060a12]/55 backdrop-blur-2xl p-4 shadow-xl hover:border-white/20 transition-all">
+            <div className="rounded-2xl border border-white/10 bg-[#060a12]/70 backdrop-blur-2xl p-4 shadow-xl hover:border-white/20 transition-all">
               <div className="flex items-center justify-between pb-2 mb-2 border-b border-white/[0.08] text-xs font-mono">
                 <span className="text-[11px] font-semibold text-slate-200">TS Converted Code</span>
                 <button
@@ -203,7 +203,7 @@ export function Hero({
                   <span>{copiedCode ? 'Copied' : 'Copy'}</span>
                 </button>
               </div>
-              <div className="font-mono text-[11px] text-slate-200 leading-relaxed py-1">
+              <div className="font-mono text-[11px] text-slate-200 leading-relaxed py-1 whitespace-nowrap overflow-x-auto">
                 <p><span className="theme-accent-text">interface</span> <span className="text-amber-300">User</span> &#123;</p>
                 <p className="pl-4">id: <span className="theme-accent-text">string</span>;</p>
                 <p className="pl-4">name: <span className="theme-accent-text">string</span>;</p>
