@@ -4,6 +4,10 @@ import React, { useEffect } from 'react';
 import { X, Sparkles, Terminal, ArrowRight, ShieldCheck } from 'lucide-react';
 import { MicroTool } from '@/types';
 import { ToolIcon } from './ToolIcon';
+import { MarkdownCleaner } from './tools/MarkdownCleaner';
+import { PiiRedactor } from './tools/PiiRedactor';
+import { Teleprompter } from './tools/Teleprompter';
+import { SaasCostCalculator } from './tools/SaasCostCalculator';
 import { JsonToTypeSafe } from './tools/JsonToTypeSafe';
 import { CurlToFetch } from './tools/CurlToFetch';
 import { AiFunctionCalling } from './tools/AiFunctionCalling';
@@ -33,6 +37,14 @@ export function ActiveToolModal({ tool, onClose }: ActiveToolModalProps) {
 
   const renderToolComponent = () => {
     switch (tool.id) {
+      case 'markdown-cleaner':
+        return <MarkdownCleaner />;
+      case 'pii-redactor':
+        return <PiiRedactor />;
+      case 'teleprompter':
+        return <Teleprompter />;
+      case 'saas-cost-calculator':
+        return <SaasCostCalculator />;
       case 'json-to-typescript-zod':
         return <JsonToTypeSafe />;
       case 'curl-to-typesafe':

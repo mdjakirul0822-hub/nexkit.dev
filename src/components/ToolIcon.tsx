@@ -11,6 +11,11 @@ import {
   Component,
   Camera,
   Layers,
+  FileText,
+  EyeOff,
+  Video,
+  Calculator,
+  TrendingUp,
 } from 'lucide-react';
 
 interface ToolIconProps {
@@ -20,6 +25,15 @@ interface ToolIconProps {
 
 export function ToolIcon({ name, className = 'w-5 h-5' }: ToolIconProps) {
   switch (name) {
+    case 'FileText':
+      return <FileText className={className} />;
+    case 'EyeOff':
+      return <EyeOff className={className} />;
+    case 'Video':
+      return <Video className={className} />;
+    case 'Calculator':
+    case 'TrendingUp':
+      return <Calculator className={className} />;
     case 'CodeXml':
       return <CodeXml className={className} />;
     case 'Terminal':

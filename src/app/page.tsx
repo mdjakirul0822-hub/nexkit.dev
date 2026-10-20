@@ -3,6 +3,7 @@
 import React, { useState } from 'react';
 import { Navbar } from '@/components/layout/Navbar';
 import { Hero } from '@/components/Hero';
+import { MvpSuiteSection } from '@/components/MvpSuiteSection';
 import { PipelineCanvas } from '@/components/PipelineCanvas';
 import { ToolsGrid } from '@/components/ToolsGrid';
 import { ActiveToolModal } from '@/components/ActiveToolModal';
@@ -38,6 +39,9 @@ export default function HomePage() {
           onSelectCategory={setSelectedCategory}
           onOpenCommand={() => setIsCommandOpen(true)}
         />
+
+        {/* Core MVP 4-Tool Showcase */}
+        <MvpSuiteSection onSelectTool={(tool) => setActiveTool(tool)} />
 
         {/* The Unique NexPipeline Visual Canvas */}
         <PipelineCanvas />

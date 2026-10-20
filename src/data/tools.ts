@@ -1,6 +1,57 @@
 import { MicroTool } from '@/types';
 
 export const TOOLS: MicroTool[] = [
+  // --- The 4 Core MVP Flagships ---
+  {
+    id: 'markdown-cleaner',
+    name: 'LLM Markdown Cleaner',
+    tagline: 'Strip unwanted HTML tags, normalize heading spaces, and clean up messy ChatGPT/Claude output.',
+    category: 'security-code',
+    badge: 'MVP Core',
+    iconName: 'FileText',
+    keywords: ['markdown', 'cleaner', 'llm', 'chatgpt', 'claude', 'format', 'html', 'strip', 'md'],
+    description: 'Clean polluted AI markdown in seconds. Removes outer code blocks, strips messy HTML, standardizes bullet points, and formats table spacing.',
+    isPopular: true,
+    isNew: true,
+  },
+  {
+    id: 'pii-redactor',
+    name: 'Client-Side PII Redactor',
+    tagline: 'Mask emails, phone numbers, credit cards, IP addresses, and tokens before sending text to AI models.',
+    category: 'security-code',
+    badge: '100% Private',
+    iconName: 'EyeOff',
+    keywords: ['pii', 'redact', 'privacy', 'mask', 'email', 'phone', 'card', 'security', 'anonymize'],
+    description: 'Protect sensitive user and company data. Automatically detect and redact emails, credit cards, SSNs, and secrets strictly inside your browser.',
+    isPopular: true,
+    isNew: true,
+  },
+  {
+    id: 'teleprompter',
+    name: 'Creator Web Teleprompter',
+    tagline: 'Smooth auto-scrolling teleprompter with mirror mode, eye-line target, and hotkeys for video creators.',
+    category: 'css-design',
+    badge: 'Creator Choice',
+    iconName: 'Video',
+    keywords: ['teleprompter', 'script', 'creator', 'video', 'youtube', 'mirror', 'scroll', 'presenter'],
+    description: 'Professional browser-based teleprompter for founders pitching demos, YouTube creators, and webinar presenters with spacebar controls and glass prompter mirror mode.',
+    isPopular: true,
+    isNew: true,
+  },
+  {
+    id: 'saas-cost-calculator',
+    name: 'SaaS Cost & Burn Calculator',
+    tagline: 'Model your MRR, profit margins, AI token consumption costs, Stripe fees, and break-even customer count.',
+    category: 'web-devops',
+    badge: 'Founder Tool',
+    iconName: 'Calculator',
+    keywords: ['saas', 'calculator', 'mrr', 'arr', 'pricing', 'burn', 'break even', 'cogs', 'stripe', 'profit'],
+    description: 'Calculate real-time SaaS profitability by factoring in paying customers, plan pricing, AI API consumption rates, hosting overhead, and payment gateway fees.',
+    isPopular: true,
+    isNew: true,
+  },
+
+  // --- Additional High-Velocity Developer Utilities ---
   {
     id: 'json-to-typescript-zod',
     name: 'JSON ➔ TypeScript & Zod',
@@ -33,7 +84,6 @@ export const TOOLS: MicroTool[] = [
     keywords: ['ai', 'agent', 'openai', 'claude', 'gemini', 'function calling', 'tools', 'schema'],
     description: 'Design and validate structured tool definitions for LLMs with parameters, required fields, and types in standard JSON Schema.',
     isPopular: true,
-    isNew: true,
   },
   {
     id: 'css-border-beam-glow',
@@ -66,7 +116,6 @@ export const TOOLS: MicroTool[] = [
     iconName: 'LockKeyhole',
     keywords: ['env', 'environment', 'security', 'leak', 'validator', 'diff', 'secrets'],
     description: 'Scan your .env files for unescaped characters, missing production keys, or accidentally hardcoded credentials before deployment.',
-    isNew: true,
   },
   {
     id: 'cron-humanizer',
@@ -110,8 +159,8 @@ export const TOOLS: MicroTool[] = [
 
 export const CATEGORIES = [
   { id: 'all', label: 'All Micro-Tools', count: TOOLS.length },
+  { id: 'security-code', label: 'Privacy & Security', count: TOOLS.filter(t => t.category === 'security-code').length },
   { id: 'ai-schemas', label: 'AI & Schemas', count: TOOLS.filter(t => t.category === 'ai-schemas').length },
-  { id: 'web-devops', label: 'Web & DevOps', count: TOOLS.filter(t => t.category === 'web-devops').length },
-  { id: 'css-design', label: 'CSS & Modern UI', count: TOOLS.filter(t => t.category === 'css-design').length },
-  { id: 'security-code', label: 'Security & Audit', count: TOOLS.filter(t => t.category === 'security-code').length },
+  { id: 'web-devops', label: 'SaaS & DevOps', count: TOOLS.filter(t => t.category === 'web-devops').length },
+  { id: 'css-design', label: 'Creator & UI Design', count: TOOLS.filter(t => t.category === 'css-design').length },
 ];

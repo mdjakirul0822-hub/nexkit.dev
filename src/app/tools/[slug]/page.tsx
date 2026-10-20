@@ -6,6 +6,10 @@ import { Navbar } from '@/components/layout/Navbar';
 import { Footer } from '@/components/layout/Footer';
 import { ToolIcon } from '@/components/ToolIcon';
 import { ProBoilerplateSection } from '@/components/ProBoilerplateSection';
+import { MarkdownCleaner } from '@/components/tools/MarkdownCleaner';
+import { PiiRedactor } from '@/components/tools/PiiRedactor';
+import { Teleprompter } from '@/components/tools/Teleprompter';
+import { SaasCostCalculator } from '@/components/tools/SaasCostCalculator';
 import { JsonToTypeSafe } from '@/components/tools/JsonToTypeSafe';
 import { CurlToFetch } from '@/components/tools/CurlToFetch';
 import { AiFunctionCalling } from '@/components/tools/AiFunctionCalling';
@@ -61,6 +65,14 @@ export default async function ToolPage({
 
   const renderTool = () => {
     switch (tool.id) {
+      case 'markdown-cleaner':
+        return <MarkdownCleaner />;
+      case 'pii-redactor':
+        return <PiiRedactor />;
+      case 'teleprompter':
+        return <Teleprompter />;
+      case 'saas-cost-calculator':
+        return <SaasCostCalculator />;
       case 'json-to-typescript-zod':
         return <JsonToTypeSafe />;
       case 'curl-to-typesafe':
