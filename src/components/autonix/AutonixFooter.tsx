@@ -61,8 +61,8 @@ export function AutonixFooter() {
               <li><a href="https://nexvoro.tech" target="_blank" rel="noopener noreferrer" className="text-[#ff5722] hover:text-[#ea580c] font-bold transition-colors flex items-center gap-1"><span>Nexvoro Studio</span><span>↗</span></a></li>
               <li><Link href="/about" className="hover:text-black transition-colors">About Us</Link></li>
               <li><Link href="/blog" className="hover:text-black transition-colors">Blog & Updates</Link></li>
-              <li><a href="mailto:hello@nexkit.dev" className="hover:text-black transition-colors">Contact</a></li>
-              <li><span className="text-slate-400">Careers (Hiring)</span></li>
+              <li><Link href="/contact" className="hover:text-black transition-colors">Contact</Link></li>
+              <li><Link href="/contact?category=careers" className="hover:text-black transition-colors flex items-center gap-1.5"><span>Careers</span><span className="text-[10px] font-mono font-semibold px-1.5 py-0.2 rounded-full bg-[#ffedd5] text-[#c2410c] border border-[#fed7aa]">Hiring</span></Link></li>
             </ul>
           </div>
 
@@ -74,7 +74,7 @@ export function AutonixFooter() {
             <ul className="space-y-2 text-xs">
               <li><Link href="/privacy" className="hover:text-black transition-colors">Privacy Policy</Link></li>
               <li><Link href="/terms" className="hover:text-black transition-colors">Terms of Service</Link></li>
-              <li><span className="text-slate-400">Security & Compliance</span></li>
+              <li><Link href="/security" className="hover:text-black transition-colors">Security & Compliance</Link></li>
             </ul>
           </div>
 

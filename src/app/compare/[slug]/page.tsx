@@ -2,8 +2,9 @@ import React from 'react';
 import { notFound } from 'next/navigation';
 import type { Metadata } from 'next';
 import Link from 'next/link';
-import { Navbar } from '@/components/layout/Navbar';
-import { Footer } from '@/components/layout/Footer';
+import { AutonixNavbar } from '@/components/autonix/AutonixNavbar';
+import { AutonixFooter } from '@/components/autonix/AutonixFooter';
+import { NexvoroStudioBanner } from '@/components/autonix/NexvoroStudioBanner';
 import { FEATURED_MATCHUPS, getMatchupBySlug, getModelById } from '@/data/aiModels';
 import { CompareDetailClient } from './CompareDetailClient';
 import { ChevronRight, ArrowLeft } from 'lucide-react';
@@ -73,39 +74,42 @@ export default async function CompareSlugPage({
   }
 
   return (
-    <div className="min-h-screen bg-[#030712] text-slate-100 flex flex-col font-sans selection:bg-cyan-500/30 selection:text-cyan-200">
-      <Navbar />
+    <div className="min-h-screen bg-[#f4f3f0] text-[#111827] flex flex-col font-sans selection:bg-[#ff5722]/20 selection:text-[#ff5722]">
+      <AutonixNavbar />
 
-      <main className="flex-1 max-w-6xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-8 space-y-8">
+      <main className="flex-1 max-w-[1360px] w-full mx-auto px-4 sm:px-6 lg:px-8 py-10 sm:py-14 space-y-8">
         {/* Breadcrumbs */}
-        <div className="flex items-center gap-2 text-xs font-mono text-slate-400">
-          <Link href="/" className="hover:text-white transition-colors">
+        <div className="flex items-center gap-2 text-xs font-mono text-slate-500">
+          <Link href="/" className="hover:text-black transition-colors">
             Home
           </Link>
-          <ChevronRight className="w-3.5 h-3.5 text-slate-600" />
-          <Link href="/compare" className="hover:text-white transition-colors">
+          <ChevronRight className="w-3.5 h-3.5 text-slate-400" />
+          <Link href="/compare" className="hover:text-black transition-colors">
             Compare Hub
           </Link>
-          <ChevronRight className="w-3.5 h-3.5 text-slate-600" />
-          <span className="text-cyan-300 font-medium truncate">{matchup.title}</span>
+          <ChevronRight className="w-3.5 h-3.5 text-slate-400" />
+          <span className="text-[#111827] font-semibold truncate">{matchup.title}</span>
         </div>
 
         {/* Back Link */}
         <div>
           <Link
             href="/compare"
-            className="inline-flex items-center gap-1.5 text-xs font-mono text-slate-400 hover:text-white transition-colors"
+            className="inline-flex items-center gap-2 text-xs font-mono font-semibold text-slate-600 hover:text-[#111827] px-3.5 py-2 rounded-full bg-white border border-[#e5e4df] shadow-xs hover:border-slate-300 transition-all"
           >
             <ArrowLeft className="w-3.5 h-3.5" />
-            <span>Back to All Comparisons</span>
+            <span>← Back to All Comparisons</span>
           </Link>
         </div>
 
         {/* Interactive Comparison Client Component */}
         <CompareDetailClient matchup={matchup} modelA={modelA} modelB={modelB} />
+
+        {/* Nexvoro Studio Banner */}
+        <NexvoroStudioBanner />
       </main>
 
-      <Footer />
+      <AutonixFooter />
     </div>
   );
 }

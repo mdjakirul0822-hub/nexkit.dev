@@ -1,14 +1,16 @@
 import React from 'react';
 import type { Metadata } from 'next';
 import Link from 'next/link';
-import { Navbar } from '@/components/layout/Navbar';
-import { Footer } from '@/components/layout/Footer';
+import { AutonixNavbar } from '@/components/autonix/AutonixNavbar';
+import { AutonixFooter } from '@/components/autonix/AutonixFooter';
+import { NexvoroStudioBanner } from '@/components/autonix/NexvoroStudioBanner';
 import { TOP_10_MODELS_DATA, FEATURED_MATCHUPS } from '@/data/aiModels';
-import { Award, Zap, ArrowRight, CheckCircle2, TrendingUp, Cpu, DollarSign, ExternalLink, ShieldCheck, BarChart3, Layers } from 'lucide-react';
+import { Award, Zap, ArrowRight, DollarSign, ExternalLink, BarChart3, ArrowLeft } from 'lucide-react';
 
 export const metadata: Metadata = {
   title: 'Top 10 AI Models Head-to-Head Comparison Hub | NexKit.dev',
-  description: 'Compare the World Top 10 Ranked AI Models side-by-side: Claude Opus 5.5, Gemini 4 Argon, GPT-6 Astra, DeepSeek V4.1 Flash, and more. Benchmark scores, token pricing, and architectural verdicts.',
+  description:
+    'Compare the World Top 10 Ranked AI Models side-by-side: Claude Opus 5.5, Gemini 4 Argon, GPT-6 Astra, DeepSeek V4.1 Flash, and more. Benchmark scores, token pricing, and architectural verdicts.',
   keywords: [
     'ai comparison',
     'claude opus 5.5 vs gpt-6 astra',
@@ -22,42 +24,55 @@ export const metadata: Metadata = {
 
 export default function CompareHubPage() {
   return (
-    <div className="min-h-screen bg-[#030712] text-slate-100 flex flex-col font-sans selection:bg-cyan-500/30 selection:text-cyan-200">
-      <Navbar />
+    <div className="min-h-screen bg-[#f4f3f0] text-[#111827] flex flex-col font-sans selection:bg-[#ff5722]/20 selection:text-[#ff5722]">
+      <AutonixNavbar />
 
-      <main className="flex-1 max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-12 space-y-16">
+      <main className="flex-1 max-w-[1360px] w-full mx-auto px-4 sm:px-6 lg:px-8 py-10 sm:py-14 space-y-12">
+        {/* Breadcrumb */}
+        <div className="flex items-center justify-between">
+          <Link
+            href="/"
+            className="inline-flex items-center gap-2 text-xs font-mono font-semibold text-slate-600 hover:text-[#111827] px-3.5 py-2 rounded-full bg-white border border-[#e5e4df] shadow-xs hover:border-slate-300 transition-all"
+          >
+            <ArrowLeft className="w-3.5 h-3.5" />
+            <span>← Return to Home</span>
+          </Link>
+
+          <span className="text-[11px] font-mono text-slate-500 uppercase tracking-wider hidden sm:inline">
+            Arena &amp; Artificial Analysis Index
+          </span>
+        </div>
+
         {/* Hero Section */}
-        <div className="text-center space-y-4 max-w-3xl mx-auto pt-6">
-          <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-cyan-950/70 border border-cyan-500/30 text-cyan-300 text-xs font-mono">
-            <Award className="w-4 h-4 text-cyan-400" />
-            <span>Consolidated Arena &amp; Artificial Analysis Index</span>
+        <div className="p-8 sm:p-12 rounded-3xl bg-white border border-[#e5e4df] shadow-xs space-y-4 text-center max-w-4xl mx-auto">
+          <div className="inline-flex items-center gap-2 px-3.5 py-1 rounded-full bg-[#ffedd5] text-[#c2410c] border border-[#fed7aa] text-xs font-mono font-semibold shadow-xs">
+            <Award className="w-4 h-4 text-[#ea580c]" />
+            <span>CONSOLIDATED ARENA &amp; ARTIFICIAL ANALYSIS INDEX</span>
           </div>
 
-          <h1 className="text-4xl sm:text-5xl lg:text-6xl font-black text-white tracking-tight leading-tight">
+          <h1 className="text-3xl sm:text-4xl lg:text-5xl font-black text-[#111827] tracking-tight leading-tight">
             World Top 10 AI Models <br />
-            <span className="bg-gradient-to-r from-cyan-400 via-blue-500 to-indigo-400 bg-clip-text text-transparent">
-              Head-to-Head Comparisons
-            </span>
+            Head-to-Head Comparisons
           </h1>
 
-          <p className="text-slate-400 text-sm sm:text-base leading-relaxed">
+          <p className="text-slate-600 text-sm sm:text-base leading-relaxed max-w-2xl mx-auto">
             Rigorous benchmarks, token economics, context window capabilities, and architectural routing strategies across the world&apos;s leading frontier models.
           </p>
 
           <div className="flex flex-wrap items-center justify-center gap-3 pt-2">
             <Link
               href="/tools/multi-ai-playground"
-              className="px-5 py-2.5 rounded-xl bg-cyan-500 hover:bg-cyan-400 text-black font-extrabold text-xs shadow-lg shadow-cyan-500/25 transition-all flex items-center gap-2"
+              className="px-5 py-2.5 rounded-full bg-[#111827] hover:bg-black text-white font-semibold text-xs shadow-sm transition-all flex items-center gap-2"
             >
-              <Zap className="w-4 h-4 fill-black" />
+              <Zap className="w-4 h-4 text-[#ff5722]" />
               <span>Launch Live Multi-AI Arena</span>
             </Link>
 
             <Link
               href="/tools/ai-agent-cost-planner"
-              className="px-5 py-2.5 rounded-xl bg-slate-800/80 hover:bg-slate-700/80 text-slate-200 border border-white/10 text-xs font-semibold transition-all flex items-center gap-2"
+              className="px-5 py-2.5 rounded-full bg-white hover:bg-slate-50 text-slate-700 border border-[#e5e4df] text-xs font-semibold transition-all flex items-center gap-2 shadow-xs"
             >
-              <DollarSign className="w-4 h-4 text-emerald-400" />
+              <DollarSign className="w-4 h-4 text-emerald-600" />
               <span>Calculate Fleet Costs</span>
             </Link>
           </div>
@@ -65,16 +80,14 @@ export default function CompareHubPage() {
 
         {/* Featured Head-to-Head Matchups Grid */}
         <section className="space-y-6">
-          <div className="flex items-center justify-between">
-            <div>
-              <h2 className="text-xl sm:text-2xl font-extrabold text-white flex items-center gap-2">
-                <BarChart3 className="w-5 h-5 text-cyan-400" />
-                <span>Featured Frontier Matchups</span>
-              </h2>
-              <p className="text-xs text-slate-400 mt-0.5">
-                Detailed breakdowns evaluating reasoning depth, cost efficiency, and optimal use cases.
-              </p>
-            </div>
+          <div>
+            <h2 className="text-xl sm:text-2xl font-black text-[#111827] flex items-center gap-2">
+              <BarChart3 className="w-5 h-5 text-[#ff5722]" />
+              <span>Featured Frontier Matchups</span>
+            </h2>
+            <p className="text-xs text-slate-600 mt-0.5">
+              Detailed breakdowns evaluating reasoning depth, cost efficiency, and optimal architectural use cases.
+            </p>
           </div>
 
           <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
@@ -85,55 +98,57 @@ export default function CompareHubPage() {
               return (
                 <div
                   key={matchup.slug}
-                  className="rounded-3xl bg-slate-900/50 border border-white/10 hover:border-cyan-500/40 p-6 flex flex-col justify-between transition-all duration-300 hover:shadow-[0_20px_40px_-15px_rgba(6,182,212,0.15)] group"
+                  className="rounded-3xl bg-white border border-[#e5e4df] hover:border-[#ff5722]/50 p-6 flex flex-col justify-between transition-all duration-300 hover:shadow-lg shadow-xs group text-left"
                 >
                   <div className="space-y-4">
                     {/* Top pill */}
-                    <div className="flex items-center justify-between text-[11px] font-mono text-slate-400">
-                      <span className="px-2 py-0.5 rounded bg-black/60 border border-white/5 text-cyan-300">
+                    <div className="flex items-center justify-between text-[11px] font-mono text-slate-500">
+                      <span className="px-2.5 py-0.5 rounded-full bg-[#ffedd5] text-[#c2410c] border border-[#fed7aa] font-semibold">
                         Rank #{modelA.rank} vs #{modelB.rank}
                       </span>
-                      <span className="text-slate-500">Benchmark Audit</span>
+                      <span className="text-slate-400">Benchmark Audit</span>
                     </div>
 
-                    <h3 className="text-lg font-bold text-white group-hover:text-cyan-300 transition-colors">
+                    <h3 className="text-base font-bold text-[#111827] group-hover:text-[#ff5722] transition-colors">
                       {matchup.title}
                     </h3>
 
-                    <p className="text-xs text-slate-400 line-clamp-2 leading-relaxed">
+                    <p className="text-xs text-slate-600 line-clamp-2 leading-relaxed">
                       {matchup.tagline}
                     </p>
 
                     {/* Quick Specs Comparison Bar */}
-                    <div className="p-3.5 rounded-2xl bg-black/40 border border-white/5 space-y-2 text-xs font-mono">
+                    <div className="p-3.5 rounded-2xl bg-[#faf9f6] border border-[#e5e4df] space-y-2 text-xs font-mono">
                       <div className="flex items-center justify-between">
-                        <span className="text-slate-300 font-semibold">{modelA.name}</span>
-                        <span className="text-slate-400">${modelA.inputPerM}/1M • {modelA.speedTokPerSec} t/s</span>
+                        <span className="text-slate-900 font-semibold">{modelA.name}</span>
+                        <span className="text-slate-500">${modelA.inputPerM}/1M • {modelA.speedTokPerSec} t/s</span>
                       </div>
-                      <div className="w-full h-1 bg-white/10 rounded-full overflow-hidden flex">
+                      <div className="w-full h-1.5 bg-slate-200 rounded-full overflow-hidden flex">
                         <div
-                          className="bg-cyan-400 h-full"
+                          className="bg-[#ea580c] h-full"
                           style={{ width: `${(modelA.arenaElo / (modelA.arenaElo + modelB.arenaElo)) * 100}%` }}
                         />
                         <div
-                          className="bg-indigo-500 h-full"
+                          className="bg-[#111827] h-full"
                           style={{ width: `${(modelB.arenaElo / (modelA.arenaElo + modelB.arenaElo)) * 100}%` }}
                         />
                       </div>
                       <div className="flex items-center justify-between">
-                        <span className="text-slate-300 font-semibold">{modelB.name}</span>
-                        <span className="text-slate-400">${modelB.inputPerM}/1M • {modelB.speedTokPerSec} t/s</span>
+                        <span className="text-slate-900 font-semibold">{modelB.name}</span>
+                        <span className="text-slate-500">${modelB.inputPerM}/1M • {modelB.speedTokPerSec} t/s</span>
                       </div>
                     </div>
                   </div>
 
-                  <div className="pt-5 mt-4 border-t border-white/5 flex items-center justify-between">
-                    <span className="text-[11px] text-slate-400 font-mono">
-                      {matchup.verdictWinner === 'tie' ? 'Architectural Trade-off' : `Winner: ${TOP_10_MODELS_DATA.find((m) => m.id === matchup.verdictWinner)?.name}`}
+                  <div className="pt-4 mt-4 border-t border-slate-100 flex items-center justify-between">
+                    <span className="text-[11px] text-slate-500 font-mono">
+                      {matchup.verdictWinner === 'tie'
+                        ? 'Architectural Trade-off'
+                        : `Winner: ${TOP_10_MODELS_DATA.find((m) => m.id === matchup.verdictWinner)?.name}`}
                     </span>
                     <Link
                       href={`/compare/${matchup.slug}`}
-                      className="inline-flex items-center gap-1.5 text-xs font-bold text-cyan-400 hover:text-cyan-300 transition-colors"
+                      className="inline-flex items-center gap-1.5 text-xs font-bold text-[#ff5722] hover:text-[#ea580c] transition-colors"
                     >
                       <span>Read Deep Audit</span>
                       <ArrowRight className="w-3.5 h-3.5 group-hover:translate-x-1 transition-transform" />
@@ -148,18 +163,18 @@ export default function CompareHubPage() {
         {/* Global Top 10 Models Master Table */}
         <section className="space-y-6">
           <div>
-            <h2 className="text-xl sm:text-2xl font-extrabold text-white flex items-center gap-2">
-              <Award className="w-5 h-5 text-amber-400" />
+            <h2 className="text-xl sm:text-2xl font-black text-[#111827] flex items-center gap-2">
+              <Award className="w-5 h-5 text-amber-500" />
               <span>World Top 10 AI Leaderboard Matrix</span>
             </h2>
-            <p className="text-xs text-slate-400 mt-0.5">
+            <p className="text-xs text-slate-600 mt-0.5">
               Consolidated evaluation of human preference, multi-modal capabilities, and complex reasoning benchmarks.
             </p>
           </div>
 
-          <div className="overflow-x-auto rounded-3xl border border-white/10 bg-slate-900/40 backdrop-blur-xl shadow-xl">
+          <div className="overflow-x-auto rounded-3xl border border-[#e5e4df] bg-white shadow-xs">
             <table className="w-full text-left text-xs font-mono">
-              <thead className="bg-black/60 border-b border-white/10 text-slate-400 uppercase text-[10px] tracking-wider">
+              <thead className="bg-[#faf9f6] border-b border-[#e5e4df] text-slate-500 uppercase text-[10px] tracking-wider">
                 <tr>
                   <th className="py-3.5 px-4 font-bold">Rank</th>
                   <th className="py-3.5 px-4 font-bold">Model</th>
@@ -171,34 +186,39 @@ export default function CompareHubPage() {
                   <th className="py-3.5 px-4 font-bold text-right">Arena Elo</th>
                 </tr>
               </thead>
-              <tbody className="divide-y divide-white/5 text-slate-300">
+              <tbody className="divide-y divide-[#e5e4df] text-slate-700">
                 {TOP_10_MODELS_DATA.map((model) => (
-                  <tr key={model.id} className="hover:bg-white/[0.03] transition-colors">
+                  <tr key={model.id} className="hover:bg-slate-50/80 transition-colors">
                     <td className="py-3.5 px-4 font-black">
-                      <span className={`w-6 h-6 rounded-lg inline-flex items-center justify-center text-[11px] ${
-                        model.rank === 1 ? 'bg-amber-500/20 text-amber-300 border border-amber-500/40' :
-                        model.rank === 2 ? 'bg-cyan-500/20 text-cyan-300 border border-cyan-500/40' :
-                        model.rank === 3 ? 'bg-indigo-500/20 text-indigo-300 border border-indigo-500/40' :
-                        'bg-slate-800 text-slate-400'
-                      }`}>
+                      <span
+                        className={`w-6 h-6 rounded-lg inline-flex items-center justify-center text-[11px] font-bold ${
+                          model.rank === 1
+                            ? 'bg-amber-100 text-amber-800 border border-amber-300'
+                            : model.rank === 2
+                            ? 'bg-[#ffedd5] text-[#c2410c] border border-[#fed7aa]'
+                            : model.rank === 3
+                            ? 'bg-slate-200 text-slate-800'
+                            : 'bg-slate-100 text-slate-500'
+                        }`}
+                      >
                         #{model.rank}
                       </span>
                     </td>
-                    <td className="py-3.5 px-4 font-bold text-white">
-                      <div className="font-sans text-sm font-bold text-white">{model.name}</div>
-                      <div className="text-[11px] text-slate-400 font-sans font-normal truncate max-w-xs">{model.tagline}</div>
+                    <td className="py-3.5 px-4 font-bold text-[#111827]">
+                      <div className="font-sans text-sm font-bold text-[#111827]">{model.name}</div>
+                      <div className="text-[11px] text-slate-500 font-sans font-normal truncate max-w-xs">{model.tagline}</div>
                     </td>
-                    <td className="py-3.5 px-4 text-slate-400">
-                      <a href={model.providerUrl} target="_blank" rel="noopener noreferrer" className="hover:text-cyan-300 inline-flex items-center gap-1">
+                    <td className="py-3.5 px-4 text-slate-600">
+                      <a href={model.providerUrl} target="_blank" rel="noopener noreferrer" className="hover:text-black inline-flex items-center gap-1">
                         <span>{model.provider}</span>
-                        <ExternalLink className="w-2.5 h-2.5 text-slate-500" />
+                        <ExternalLink className="w-2.5 h-2.5 text-slate-400" />
                       </a>
                     </td>
-                    <td className="py-3.5 px-4 text-cyan-300 font-semibold">{model.contextWindow}</td>
-                    <td className="py-3.5 px-4 text-emerald-400 font-semibold">${model.inputPerM.toFixed(2)}</td>
-                    <td className="py-3.5 px-4 text-slate-300">${model.outputPerM.toFixed(2)}</td>
-                    <td className="py-3.5 px-4 text-indigo-300">{model.speedTokPerSec} tok/s</td>
-                    <td className="py-3.5 px-4 text-right font-black text-amber-400">{model.arenaElo}</td>
+                    <td className="py-3.5 px-4 text-slate-800 font-semibold">{model.contextWindow}</td>
+                    <td className="py-3.5 px-4 text-emerald-700 font-semibold">${model.inputPerM.toFixed(2)}</td>
+                    <td className="py-3.5 px-4 text-slate-600">${model.outputPerM.toFixed(2)}</td>
+                    <td className="py-3.5 px-4 text-slate-800">{model.speedTokPerSec} tok/s</td>
+                    <td className="py-3.5 px-4 text-right font-black text-amber-600">{model.arenaElo}</td>
                   </tr>
                 ))}
               </tbody>
@@ -206,32 +226,11 @@ export default function CompareHubPage() {
           </div>
         </section>
 
-        {/* Bottom CTA Banner */}
-        <div className="p-8 sm:p-10 rounded-3xl bg-gradient-to-r from-blue-950/60 via-cyan-950/40 to-indigo-950/60 border border-cyan-500/30 text-center space-y-4 shadow-2xl">
-          <h3 className="text-2xl sm:text-3xl font-extrabold text-white">
-            Build with the World&apos;s Best AI Models on NexKit
-          </h3>
-          <p className="text-slate-300 text-xs sm:text-sm max-w-xl mx-auto leading-relaxed">
-            Test prompts side-by-side in our 100% private Multi-AI Arena, or simulate complex sub-agent token overhead with the AI Agent Workload &amp; Cost Planner.
-          </p>
-          <div className="flex flex-wrap items-center justify-center gap-4 pt-2">
-            <Link
-              href="/tools/multi-ai-playground"
-              className="px-6 py-3 rounded-xl bg-cyan-500 hover:bg-cyan-400 text-black font-extrabold text-xs shadow-lg shadow-cyan-500/25 transition-all"
-            >
-              Open Multi-AI Playground
-            </Link>
-            <Link
-              href="/tools/ai-agent-cost-planner"
-              className="px-6 py-3 rounded-xl bg-slate-800 hover:bg-slate-700 text-white font-bold text-xs transition-all border border-white/10"
-            >
-              Open Cost &amp; Workload Planner
-            </Link>
-          </div>
-        </div>
+        {/* Nexvoro Studio Banner */}
+        <NexvoroStudioBanner />
       </main>
 
-      <Footer />
+      <AutonixFooter />
     </div>
   );
 }

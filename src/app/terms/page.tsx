@@ -1,13 +1,15 @@
 import React from 'react';
 import type { Metadata } from 'next';
 import Link from 'next/link';
-import { Navbar } from '@/components/layout/Navbar';
-import { Footer } from '@/components/layout/Footer';
-import { FileText, Check, ArrowLeft, Scale } from 'lucide-react';
+import { AutonixNavbar } from '@/components/autonix/AutonixNavbar';
+import { AutonixFooter } from '@/components/autonix/AutonixFooter';
+import { NexvoroStudioBanner } from '@/components/autonix/NexvoroStudioBanner';
+import { Scale, ArrowLeft, ShieldCheck, CheckCircle2 } from 'lucide-react';
 
 export const metadata: Metadata = {
   title: 'Terms of Service — NexKit',
-  description: 'Terms of Service for using NexKit.dev free developer micro-tools and workstation utilities.',
+  description:
+    'Terms of Service for using NexKit.dev free developer micro-tools and workstation utilities.',
   openGraph: {
     title: 'NexKit Terms of Service',
     description: 'Free, permissive terms for commercial and private developer usage.',
@@ -16,75 +18,91 @@ export const metadata: Metadata = {
 };
 
 export default function TermsPage() {
-  return (
-    <div className="min-h-screen text-slate-100 selection:bg-cyan-500/30 selection:text-cyan-200">
-      <Navbar />
+  const termsList = [
+    {
+      title: '1. Permitted Commercial & Personal Use',
+      desc: 'NexKit tools are 100% free to use for hobbyists, independent developers, agencies, and enterprise organizations. You may use all outputs (such as generated TypeScript interfaces, Zod schemas, converted fetch code, formatted markdown, and optimized prompts) in private, open-source, or commercial production products without royalties or attribution requirements.',
+    },
+    {
+      title: '2. Ownership of Generated Output',
+      desc: 'You retain 100% intellectual property rights, ownership, and copyright over all code, schemas, and media files generated or transformed using NexKit. NexKit claims zero ownership over your intellectual property or data payloads.',
+    },
+    {
+      title: '3. Client-Side Execution & Privacy',
+      desc: 'All tools operate directly within your web browser. NexKit does not store, intercept, or log your input payloads, secret keys, or database credentials on remote servers.',
+    },
+    {
+      title: '4. Acceptable Use Policy',
+      desc: 'You agree not to use NexKit to intentionally generate malicious software, orchestrate denial-of-service attacks, conduct unauthorized penetration tests, or compromise network infrastructure.',
+    },
+    {
+      title: '5. Disclaimer of Warranty',
+      desc: 'NexKit is provided "as is" without express or implied warranties. While we strive for rigorous accuracy in our AST parsers, schema validators, and cost estimators, developers are advised to verify critical production code prior to deployment.',
+    },
+  ];
 
-      <main className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 py-12 sm:py-16">
-        {/* Back Link */}
-        <div className="mb-6">
+  return (
+    <div className="min-h-screen bg-[#f4f3f0] text-[#111827] selection:bg-[#ff5722]/20 selection:text-[#ff5722]">
+      <AutonixNavbar />
+
+      <main className="max-w-[1360px] mx-auto px-4 sm:px-6 lg:px-8 py-10 sm:py-14 space-y-10">
+        {/* Breadcrumb */}
+        <div className="flex items-center justify-between">
           <Link
             href="/"
-            className="inline-flex items-center gap-2 text-xs font-mono text-slate-400 hover:text-cyan-400 transition-colors"
+            className="inline-flex items-center gap-2 text-xs font-mono font-semibold text-slate-600 hover:text-[#111827] px-3.5 py-2 rounded-full bg-white border border-[#e5e4df] shadow-xs hover:border-slate-300 transition-all"
           >
-            <ArrowLeft className="w-4 h-4" />
-            <span>Return to Home</span>
+            <ArrowLeft className="w-3.5 h-3.5" />
+            <span>← Return to Home</span>
           </Link>
+
+          <span className="text-[11px] font-mono text-slate-500 uppercase tracking-wider hidden sm:inline">
+            Legal &amp; Permissive License
+          </span>
         </div>
 
-        {/* Header */}
-        <div className="rounded-3xl crystal-card p-6 sm:p-10 mb-10 border border-blue-500/30 bg-[#060a14]/80">
-          <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-blue-950/70 border border-blue-500/40 text-blue-300 text-xs font-mono mb-4">
-            <Scale className="w-4 h-4" />
-            <span>Permissive &amp; Developer-Friendly</span>
+        {/* Hero Card */}
+        <div className="p-8 sm:p-12 rounded-3xl bg-white border border-[#e5e4df] shadow-xs space-y-3">
+          <div className="inline-flex items-center gap-2 px-3.5 py-1 rounded-full bg-[#ffedd5] text-[#c2410c] border border-[#fed7aa] text-xs font-mono font-semibold shadow-xs">
+            <Scale className="w-3.5 h-3.5 text-[#ea580c]" />
+            <span>PERMISSIVE &amp; DEVELOPER-FRIENDLY</span>
           </div>
 
-          <h1 className="text-3xl sm:text-4xl font-black text-white tracking-tight mb-3">
+          <h1 className="text-3xl sm:text-4xl lg:text-5xl font-black text-[#111827] tracking-tight">
             Terms of Service
           </h1>
 
-          <p className="text-slate-300 text-sm sm:text-base leading-relaxed max-w-2xl">
+          <p className="text-slate-600 text-sm sm:text-base max-w-2xl leading-relaxed">
             By accessing or using NexKit (&quot;nexkit.dev&quot;), you agree to these clear and permissive terms designed to protect both you and the platform.
           </p>
         </div>
 
         {/* Terms Sections */}
-        <div className="space-y-6 text-sm text-slate-300 leading-relaxed">
-          <div className="p-6 rounded-2xl crystal-card border border-white/10 space-y-3">
-            <h3 className="text-base font-bold text-white">1. Permitted Commercial &amp; Personal Use</h3>
-            <p>
-              NexKit tools are free to use for hobbyists, independent hackers, agencies, and Fortune 500 enterprises. You may use outputs (such as generated TypeScript interfaces, Zod schemas, converted fetch calls, and formatted markdown) without attribution or royalty obligations.
-            </p>
-          </div>
-
-          <div className="p-6 rounded-2xl crystal-card border border-white/10 space-y-3">
-            <h3 className="text-base font-bold text-white">2. Ownership of Generated Output</h3>
-            <p>
-              You retain 100% full ownership, intellectual property rights, and copyright over all code, schemas, and media files generated or transformed through NexKit. NexKit claims zero ownership over your intellectual property.
-            </p>
-          </div>
-
-          <div className="p-6 rounded-2xl crystal-card border border-white/10 space-y-3">
-            <h3 className="text-base font-bold text-white">3. Acceptable Use Policy</h3>
-            <p>
-              You agree not to use NexKit to intentionally generate malicious software, orchestrate DDoS attacks, probe remote endpoints without authorization, or compromise network infrastructure.
-            </p>
-          </div>
-
-          <div className="p-6 rounded-2xl crystal-card border border-white/10 space-y-3">
-            <h3 className="text-base font-bold text-white">4. Disclaimer of Warranty</h3>
-            <p>
-              NexKit is provided &quot;as is&quot; without warranties of any kind, whether express or implied. While we strive for absolute accuracy in our AST parsers and calculations, we advise testing critical production code prior to deployment.
-            </p>
-          </div>
+        <div className="space-y-5">
+          {termsList.map((term) => (
+            <div
+              key={term.title}
+              className="p-6 sm:p-8 rounded-3xl bg-white border border-[#e5e4df] shadow-xs space-y-2 text-left"
+            >
+              <h3 className="text-base sm:text-lg font-bold text-[#111827]">
+                {term.title}
+              </h3>
+              <p className="text-xs sm:text-sm text-slate-600 leading-relaxed">
+                {term.desc}
+              </p>
+            </div>
+          ))}
         </div>
 
-        <div className="mt-12 text-center text-xs text-slate-400 font-mono">
-          Last revised: October 2026 • NexKit Labs
+        <div className="text-center text-xs text-slate-500 font-mono pt-4">
+          Last revised: October 2026 • NexKit &amp; Nexvoro Studio
         </div>
+
+        {/* Nexvoro Studio Banner */}
+        <NexvoroStudioBanner />
       </main>
 
-      <Footer />
+      <AutonixFooter />
     </div>
   );
 }

@@ -2,10 +2,11 @@ import React from 'react';
 import { notFound } from 'next/navigation';
 import type { Metadata } from 'next';
 import Link from 'next/link';
-import { Navbar } from '@/components/layout/Navbar';
-import { Footer } from '@/components/layout/Footer';
+import { AutonixNavbar } from '@/components/autonix/AutonixNavbar';
+import { AutonixFooter } from '@/components/autonix/AutonixFooter';
+import { NexvoroStudioBanner } from '@/components/autonix/NexvoroStudioBanner';
 import { BLOG_POSTS } from '@/data/blog';
-import { ArrowLeft, Clock, Calendar, Tag, Share2, Sparkles, ArrowRight } from 'lucide-react';
+import { ArrowLeft, Clock, Calendar, ArrowRight } from 'lucide-react';
 
 export async function generateStaticParams() {
   return BLOG_POSTS.map((post) => ({ slug: post.slug }));
@@ -50,54 +51,54 @@ export default async function BlogPostPage({
   const otherPosts = BLOG_POSTS.filter((p) => p.slug !== slug).slice(0, 2);
 
   return (
-    <div className="min-h-screen text-slate-100 selection:bg-cyan-500/30 selection:text-cyan-200">
-      <Navbar />
+    <div className="min-h-screen bg-[#f4f3f0] text-[#111827] selection:bg-[#ff5722]/20 selection:text-[#ff5722]">
+      <AutonixNavbar />
 
-      <main className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 py-10 sm:py-14">
+      <main className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 py-10 sm:py-14 space-y-10">
         {/* Back Link */}
-        <div className="mb-8">
+        <div>
           <Link
             href="/blog"
-            className="inline-flex items-center gap-2 text-xs font-mono text-slate-400 hover:text-cyan-400 transition-colors"
+            className="inline-flex items-center gap-2 text-xs font-mono font-semibold text-slate-600 hover:text-[#111827] px-3.5 py-2 rounded-full bg-white border border-[#e5e4df] shadow-xs hover:border-slate-300 transition-all"
           >
-            <ArrowLeft className="w-4 h-4" />
-            <span>Back to All Publications</span>
+            <ArrowLeft className="w-3.5 h-3.5" />
+            <span>← Back to All Publications</span>
           </Link>
         </div>
 
         {/* Article Header Card */}
-        <header className="rounded-3xl crystal-card p-6 sm:p-10 mb-10 border border-cyan-500/30 bg-[#060a14]/80">
-          <div className="flex flex-wrap items-center gap-3 text-xs font-mono text-cyan-300 mb-4">
-            <span className="px-3 py-1 rounded-full bg-cyan-950/70 border border-cyan-500/40">
+        <header className="rounded-3xl bg-white p-6 sm:p-10 border border-[#e5e4df] shadow-xs space-y-4">
+          <div className="flex flex-wrap items-center gap-3 text-xs font-mono text-slate-500">
+            <span className="px-3 py-1 rounded-full bg-[#ffedd5] text-[#c2410c] border border-[#fed7aa] font-semibold">
               {post.category}
             </span>
-            <span className="flex items-center gap-1 text-slate-400">
+            <span className="flex items-center gap-1">
               <Clock className="w-3.5 h-3.5" />
               {post.readTime}
             </span>
-            <span className="text-slate-600">•</span>
-            <span className="flex items-center gap-1 text-slate-400">
+            <span>•</span>
+            <span className="flex items-center gap-1">
               <Calendar className="w-3.5 h-3.5" />
               {post.publishedAt}
             </span>
           </div>
 
-          <h1 className="text-2xl sm:text-3xl lg:text-4xl font-extrabold text-white leading-tight mb-4">
+          <h1 className="text-2xl sm:text-3xl lg:text-4xl font-black text-[#111827] leading-tight">
             {post.title}
           </h1>
 
-          <p className="text-sm sm:text-base text-slate-300 leading-relaxed max-w-2xl">
+          <p className="text-sm sm:text-base text-slate-600 leading-relaxed max-w-2xl">
             {post.summary}
           </p>
 
-          <div className="pt-6 mt-6 border-t border-white/10 flex items-center justify-between">
+          <div className="pt-6 border-t border-slate-100 flex items-center justify-between">
             <div className="flex items-center gap-3">
-              <span className="w-9 h-9 rounded-xl bg-cyan-500/20 border border-cyan-500/40 flex items-center justify-center text-cyan-300 text-sm font-bold">
+              <span className="w-9 h-9 rounded-xl bg-slate-100 text-[#111827] flex items-center justify-center text-sm font-bold">
                 {post.author.avatar}
               </span>
               <div>
-                <p className="text-xs font-bold text-white">{post.author.name}</p>
-                <p className="text-[11px] text-slate-400 font-mono">{post.author.role}</p>
+                <p className="text-xs font-bold text-[#111827]">{post.author.name}</p>
+                <p className="text-[11px] text-slate-500 font-mono">{post.author.role}</p>
               </div>
             </div>
 
@@ -105,7 +106,7 @@ export default async function BlogPostPage({
               {post.tags.map((tag) => (
                 <span
                   key={tag}
-                  className="hidden sm:inline-block text-[11px] font-mono px-2.5 py-0.5 rounded-full bg-black/40 text-slate-400 border border-white/5"
+                  className="hidden sm:inline-block text-[11px] font-mono px-2.5 py-0.5 rounded-full bg-slate-100 text-slate-600"
                 >
                   #{tag}
                 </span>
@@ -115,7 +116,7 @@ export default async function BlogPostPage({
         </header>
 
         {/* Article Body */}
-        <article className="rounded-3xl crystal-card p-6 sm:p-10 mb-12 border border-white/10 bg-[#060a14]/60 space-y-6 text-sm sm:text-base text-slate-300 leading-relaxed">
+        <article className="rounded-3xl bg-white p-6 sm:p-10 border border-[#e5e4df] shadow-xs space-y-6 text-sm sm:text-base text-slate-700 leading-relaxed">
           {post.content.map((paragraph, idx) => (
             <p key={idx} className="leading-relaxed">
               {paragraph}
@@ -124,26 +125,26 @@ export default async function BlogPostPage({
         </article>
 
         {/* Related Articles */}
-        <section className="mb-12">
-          <h3 className="text-lg font-bold text-white mb-4">Read Next</h3>
+        <section className="space-y-4">
+          <h3 className="text-lg font-bold text-[#111827]">Read Next</h3>
           <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
             {otherPosts.map((other) => (
               <Link
                 key={other.slug}
                 href={`/blog/${other.slug}`}
-                className="p-5 rounded-2xl crystal-card hover:border-cyan-500/40 transition-all group flex flex-col justify-between"
+                className="p-5 rounded-2xl bg-white border border-[#e5e4df] hover:border-[#ff5722]/50 hover:shadow-md transition-all group flex flex-col justify-between shadow-xs"
               >
                 <div>
-                  <span className="text-[10px] font-mono text-cyan-400">
+                  <span className="text-[10px] font-mono font-semibold text-[#c2410c] px-2 py-0.5 rounded-full bg-[#ffedd5]">
                     {other.category}
                   </span>
-                  <h4 className="text-sm font-bold text-white group-hover:text-cyan-300 transition-colors mt-1">
+                  <h4 className="text-sm font-bold text-[#111827] group-hover:text-[#ff5722] transition-colors mt-2">
                     {other.title}
                   </h4>
                 </div>
-                <div className="pt-3 mt-3 border-t border-white/5 flex items-center justify-between text-xs text-slate-400">
+                <div className="pt-3 mt-3 border-t border-slate-100 flex items-center justify-between text-xs text-slate-500">
                   <span>{other.readTime}</span>
-                  <span className="text-cyan-400 inline-flex items-center gap-1 font-medium">
+                  <span className="text-[#ff5722] inline-flex items-center gap-1 font-bold">
                     Read <ArrowRight className="w-3 h-3" />
                   </span>
                 </div>
@@ -151,9 +152,12 @@ export default async function BlogPostPage({
             ))}
           </div>
         </section>
+
+        {/* Nexvoro Studio Banner */}
+        <NexvoroStudioBanner />
       </main>
 
-      <Footer />
+      <AutonixFooter />
     </div>
   );
 }
