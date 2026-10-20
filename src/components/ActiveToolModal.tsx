@@ -21,6 +21,9 @@ import { CronHumanizer } from './tools/CronHumanizer';
 import { UuidNanoId } from './tools/UuidNanoId';
 import { SvgToReact } from './tools/SvgToReact';
 import { CodeSnippetSnap } from './tools/CodeSnippetSnap';
+import { Base64Studio } from './tools/Base64Studio';
+import { RegexTesterStudio } from './tools/RegexTesterStudio';
+import { ImageCompressorStudio } from './tools/ImageCompressorStudio';
 
 interface ActiveToolModalProps {
   tool: MicroTool | null;
@@ -74,6 +77,12 @@ export function ActiveToolModal({ tool, onClose }: ActiveToolModalProps) {
         return <SvgToReact />;
       case 'code-beautifier-snap':
         return <CodeSnippetSnap />;
+      case 'base64-studio':
+        return <Base64Studio />;
+      case 'regex-tester':
+        return <RegexTesterStudio />;
+      case 'image-compressor':
+        return <ImageCompressorStudio />;
       default:
         return <JsonToTypeSafe />;
     }
