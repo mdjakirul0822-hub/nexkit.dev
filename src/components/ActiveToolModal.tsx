@@ -5,6 +5,9 @@ import { X, Sparkles, ArrowRight, ShieldCheck } from 'lucide-react';
 import { MicroTool } from '@/types';
 import { ToolIcon } from './ToolIcon';
 import { MultiAiPlayground } from './tools/MultiAiPlayground';
+import { AgentRouterStudio } from './tools/AgentRouterStudio';
+import { PromptTokenOptimizer } from './tools/PromptTokenOptimizer';
+import { PromptSecurityGuard } from './tools/PromptSecurityGuard';
 import { AiAgentCostPlanner } from './tools/AiAgentCostPlanner';
 import { ApiBreakingChecker } from './tools/ApiBreakingChecker';
 import { PrivacyDataExposureChecker } from './tools/PrivacyDataExposureChecker';
@@ -48,6 +51,12 @@ export function ActiveToolModal({ tool, onClose }: ActiveToolModalProps) {
     switch (tool.id) {
       case 'multi-ai-playground':
         return <MultiAiPlayground />;
+      case 'agent-router-studio':
+        return <AgentRouterStudio />;
+      case 'prompt-token-optimizer':
+        return <PromptTokenOptimizer />;
+      case 'prompt-security-guard':
+        return <PromptSecurityGuard />;
       case 'ai-agent-cost-planner':
         return <AiAgentCostPlanner />;
       case 'api-breaking-checker':

@@ -9,6 +9,9 @@ import { RelatedTools } from '@/components/RelatedTools';
 import { ToolFaqSection } from '@/components/ToolFaqSection';
 import { ProBoilerplateSection } from '@/components/ProBoilerplateSection';
 import { MultiAiPlayground } from '@/components/tools/MultiAiPlayground';
+import { AgentRouterStudio } from '@/components/tools/AgentRouterStudio';
+import { PromptTokenOptimizer } from '@/components/tools/PromptTokenOptimizer';
+import { PromptSecurityGuard } from '@/components/tools/PromptSecurityGuard';
 import { AiAgentCostPlanner } from '@/components/tools/AiAgentCostPlanner';
 import { ApiBreakingChecker } from '@/components/tools/ApiBreakingChecker';
 import { PrivacyDataExposureChecker } from '@/components/tools/PrivacyDataExposureChecker';
@@ -84,6 +87,12 @@ export default async function ToolPage({
     switch (tool.id) {
       case 'multi-ai-playground':
         return <MultiAiPlayground />;
+      case 'agent-router-studio':
+        return <AgentRouterStudio />;
+      case 'prompt-token-optimizer':
+        return <PromptTokenOptimizer />;
+      case 'prompt-security-guard':
+        return <PromptSecurityGuard />;
       case 'ai-agent-cost-planner':
         return <AiAgentCostPlanner />;
       case 'api-breaking-checker':

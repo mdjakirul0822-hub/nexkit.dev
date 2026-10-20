@@ -18,6 +18,9 @@ import {
   TrendingUp,
   GitCompare,
   ShieldAlert,
+  Flame,
+  Lock,
+  Zap,
 } from 'lucide-react';
 
 interface ToolIconProps {
@@ -60,6 +63,12 @@ export function ToolIcon({ name, className = 'w-5 h-5' }: ToolIconProps) {
       return <Component className={className} />;
     case 'Camera':
       return <Camera className={className} />;
+    case 'Flame':
+      return <Flame className={className} />;
+    case 'Lock':
+      return <Lock className={className} />;
+    case 'Zap':
+      return <Zap className={className} />;
     default:
       return <Layers className={className} />;
   }
