@@ -61,20 +61,30 @@ export default function ContactPage() {
           </span>
         </div>
 
-        {/* Hero Banner */}
-        <div className="p-8 sm:p-12 rounded-3xl bg-white border border-[#e5e4df] shadow-xs relative overflow-hidden space-y-3">
-          <div className="inline-flex items-center gap-2 px-3.5 py-1 rounded-full bg-[#ffedd5] text-[#c2410c] border border-[#fed7aa] text-xs font-mono font-semibold shadow-xs">
-            <MessageSquare className="w-3.5 h-3.5 text-[#ea580c]" />
-            <span>GET IN TOUCH WITH THE TEAM</span>
+        {/* Hero Banner with 3D Support Icon */}
+        <div className="p-8 sm:p-12 rounded-3xl bg-white border border-[#e5e4df] shadow-xs relative overflow-hidden flex flex-col md:flex-row items-start md:items-center justify-between gap-6">
+          <div className="space-y-3 max-w-2xl">
+            <div className="inline-flex items-center gap-2 px-3.5 py-1 rounded-full bg-[#ffedd5] text-[#c2410c] border border-[#fed7aa] text-xs font-mono font-semibold shadow-xs">
+              <MessageSquare className="w-3.5 h-3.5 text-[#ea580c]" />
+              <span>GET IN TOUCH WITH THE TEAM</span>
+            </div>
+
+            <h1 className="text-3xl sm:text-4xl lg:text-5xl font-black text-[#111827] tracking-tight">
+              How Can We Help You Build?
+            </h1>
+
+            <p className="text-slate-600 text-sm sm:text-base leading-relaxed">
+              Have a question about our client-side tools, custom AI agent cascade integrations, enterprise security compliance, or career opportunities? Send us a message below.
+            </p>
           </div>
 
-          <h1 className="text-3xl sm:text-4xl lg:text-5xl font-black text-[#111827] tracking-tight">
-            How Can We Help You Build?
-          </h1>
-
-          <p className="text-slate-600 text-sm sm:text-base max-w-2xl leading-relaxed">
-            Have a question about our client-side tools, custom AI agent cascade integrations, enterprise security compliance, or career opportunities? Send us a message below.
-          </p>
+          <div className="w-28 h-28 md:w-36 md:h-36 shrink-0 mx-auto md:mx-0 p-2 rounded-3xl bg-[#faf9f6] border border-[#e5e4df] flex items-center justify-center shadow-xs">
+            <img
+              src="/assets/3d/customer-support.png"
+              alt="Customer Support"
+              className="w-full h-full object-contain drop-shadow-md"
+            />
+          </div>
         </div>
 
         {/* Contact Split View */}

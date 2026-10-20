@@ -30,29 +30,25 @@ export const metadata: Metadata = {
 export default function AboutPage() {
   const principles = [
     {
-      icon: ShieldCheck,
-      color: 'text-emerald-600 bg-emerald-50 border-emerald-200',
+      image3d: '/assets/3d/security-shield.png',
       title: '100% Browser-Local Privacy',
       description:
         'Zero data is sent to external cloud servers. Your JSON, auth tokens, database credentials, and business schemas execute exclusively within your local browser sandbox.',
     },
     {
-      icon: Zap,
-      color: 'text-[#ea580c] bg-[#ffedd5] border-[#fed7aa]',
+      image3d: '/assets/3d/speed-rocket.png',
       title: 'Sub-Millisecond Execution',
       description:
         'By removing round-trip API network delays, transformations compile in under 0.2ms. Your typing triggers immediate AST parsing and schema validation.',
     },
     {
-      icon: Lock,
-      color: 'text-blue-600 bg-blue-50 border-blue-200',
+      image3d: '/assets/3d/ai-brain.png',
       title: 'Zero Barrier & 100% Free',
       description:
         'No email walls, no subscriptions, no gated functionality. Open your browser and immediately begin converting, debugging, and testing AI prompts.',
     },
     {
-      icon: Cpu,
-      color: 'text-purple-600 bg-purple-50 border-purple-200',
+      image3d: '/assets/3d/code-programming.png',
       title: 'Wasm & Web Worker Engine',
       description:
         'Heavy cryptographic checksums, image compression, and recursive schema inference run on isolated background threads, ensuring a silky smooth 60fps UI.',
@@ -96,24 +92,28 @@ export default function AboutPage() {
           </p>
         </div>
 
-        {/* 4 Core Pillars */}
+        {/* 4 Core Pillars with 3D Icons */}
         <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
           {principles.map((item) => (
             <div
               key={item.title}
-              className="p-6 sm:p-8 rounded-3xl bg-white border border-[#e5e4df] shadow-xs hover:shadow-md hover:-translate-y-1 transition-all group space-y-3"
+              className="p-6 sm:p-8 rounded-3xl bg-white border border-[#e5e4df] shadow-xs hover:shadow-md hover:-translate-y-1 transition-all group space-y-4"
             >
-              <div
-                className={`w-12 h-12 rounded-2xl border flex items-center justify-center ${item.color} group-hover:scale-105 transition-transform`}
-              >
-                <item.icon className="w-6 h-6" />
+              <div className="w-14 h-14 rounded-2xl bg-[#faf9f6] border border-[#e5e4df] p-2 flex items-center justify-center shadow-xs group-hover:scale-110 transition-transform">
+                <img
+                  src={item.image3d}
+                  alt={item.title}
+                  className="w-full h-full object-contain drop-shadow-sm"
+                />
               </div>
-              <h3 className="text-lg font-bold text-[#111827] group-hover:text-[#ff5722] transition-colors">
-                {item.title}
-              </h3>
-              <p className="text-xs sm:text-sm text-slate-600 leading-relaxed">
-                {item.description}
-              </p>
+              <div>
+                <h3 className="text-lg font-bold text-[#111827] group-hover:text-[#ff5722] transition-colors">
+                  {item.title}
+                </h3>
+                <p className="text-xs sm:text-sm text-slate-600 leading-relaxed mt-2">
+                  {item.description}
+                </p>
+              </div>
             </div>
           ))}
         </div>
