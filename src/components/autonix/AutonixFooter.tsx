@@ -47,9 +47,8 @@ export function AutonixFooter() {
             <ul className="space-y-2 text-xs">
               <li><a href="#features" className="hover:text-black transition-colors">Features</a></li>
               <li><a href="#command-center" className="hover:text-black transition-colors">Integrations</a></li>
-              <li><a href="#pricing" className="hover:text-black transition-colors">Pricing</a></li>
               <li><Link href="/compare" className="hover:text-black transition-colors">Comparison Hub</Link></li>
-              <li><a href="#tools" className="hover:text-black transition-colors">27+ Micro-Tools</a></li>
+              <li><a href="#tools" className="hover:text-black transition-colors">26 Free Tools</a></li>
             </ul>
           </div>
 

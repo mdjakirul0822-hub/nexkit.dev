@@ -7,7 +7,6 @@ import { AutonixFeatures } from '@/components/autonix/AutonixFeatures';
 import { AutonixCommandCenter } from '@/components/autonix/AutonixCommandCenter';
 import { AutonixToolsGrid } from '@/components/autonix/AutonixToolsGrid';
 import { NexvoroStudioBanner } from '@/components/autonix/NexvoroStudioBanner';
-import { AutonixPricing } from '@/components/autonix/AutonixPricing';
 import { AutonixSplitCta } from '@/components/autonix/AutonixSplitCta';
 import { AutonixFooter } from '@/components/autonix/AutonixFooter';
 import { ActiveToolModal } from '@/components/ActiveToolModal';
@@ -68,10 +67,7 @@ export default function HomePage() {
         {/* 5.5. Nexvoro Studio Agency Services Showcase Banner */}
         <NexvoroStudioBanner />
 
-        {/* 6. Pricing Section: "Simple, Transparent Pricing" (95% Satisfaction KPI) */}
-        <AutonixPricing />
-
-        {/* 7. Iconic Split Screen CTA: Obsidian Dark Left + Twilight Mountain Live Chat Right */}
+        {/* 6. Iconic Split Screen CTA: Obsidian Dark Left + Twilight Mountain Live Chat Right */}
         <AutonixSplitCta />
       </main>
 

@@ -44,9 +44,6 @@ export function AutonixNavbar({ onOpenCommand }: AutonixNavbarProps) {
               <Sparkles className="w-3.5 h-3.5" />
               <span>26 Tools</span>
             </a>
-            <a href="#pricing" className="hover:text-[#111827] transition-colors">
-              Pricing
-            </a>
             <a
               href="https://nexvoro.tech"
               target="_blank"

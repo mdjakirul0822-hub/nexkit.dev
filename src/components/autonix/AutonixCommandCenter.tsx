@@ -39,10 +39,10 @@ export function AutonixCommandCenter() {
 
             <div className="pt-1">
               <a
-                href="#pricing"
+                href="#tools"
                 className="inline-flex items-center gap-3 px-6 py-3.5 rounded-full bg-[#111827] text-white hover:bg-black font-semibold text-xs tracking-wider uppercase transition-all shadow-md group"
               >
-                <span>See It in Action</span>
+                <span>Explore Free Tools</span>
                 <span className="w-6 h-6 rounded-full bg-[#ff5722] flex items-center justify-center text-white shrink-0 group-hover:translate-x-0.5 transition-transform">
                   <ArrowRight className="w-3.5 h-3.5" />
                 </span>
