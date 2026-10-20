@@ -2,7 +2,7 @@
 
 import React, { createContext, useContext, useState, useEffect } from 'react';
 
-export type ColorTheme = 'teal' | 'purple' | 'amber' | 'rose' | 'emerald' | 'blue';
+export type ColorTheme = 'dark' | 'neon';
 
 export interface ThemeConfig {
   id: ColorTheme;
@@ -12,62 +12,29 @@ export interface ThemeConfig {
   secondary: string;
   dotColor: string;
   badge: string;
+  description: string;
 }
 
 export const AVAILABLE_THEMES: ThemeConfig[] = [
   {
-    id: 'teal',
-    name: 'Cyber Teal',
-    tagline: 'Fresh • Clean • Professional',
-    primary: '#06b6d4',
-    secondary: '#10b981',
-    dotColor: 'bg-cyan-400',
-    badge: 'Popular',
+    id: 'dark',
+    name: 'Classic Dark',
+    tagline: 'Minimal • Deep Obsidian • Subtle Glass',
+    primary: '#38bdf8',
+    secondary: '#818cf8',
+    dotColor: 'bg-sky-400',
+    badge: 'Default',
+    description: 'Subtle and focused. Deep obsidian frosted glass with calm sky-blue accents designed for zero eye fatigue.',
   },
   {
-    id: 'purple',
-    name: 'Electric Purple',
-    tagline: 'Creative • Stylish • Modern',
-    primary: '#a855f7',
-    secondary: '#6366f1',
-    dotColor: 'bg-purple-500',
-    badge: 'Modern',
-  },
-  {
-    id: 'amber',
-    name: 'Solar Amber',
-    tagline: 'Warm • Modern • Premium',
-    primary: '#f59e0b',
-    secondary: '#ea580c',
-    dotColor: 'bg-amber-400',
-    badge: 'Warm',
-  },
-  {
-    id: 'rose',
-    name: 'Neon Rose',
-    tagline: 'Vibrant • Bold • Futuristic',
-    primary: '#f43f5e',
-    secondary: '#fb7185',
-    dotColor: 'bg-rose-500',
-    badge: 'Bold',
-  },
-  {
-    id: 'emerald',
-    name: 'Matrix Emerald',
-    tagline: 'Hacker • Terminal • Crisp',
-    primary: '#10b981',
-    secondary: '#059669',
-    dotColor: 'bg-emerald-400',
-    badge: 'Hacker',
-  },
-  {
-    id: 'blue',
-    name: 'Linear Blue',
-    tagline: 'Precision • Deep • Sleek',
-    primary: '#3b82f6',
-    secondary: '#2563eb',
-    dotColor: 'bg-blue-500',
-    badge: 'Sleek',
+    id: 'neon',
+    name: 'Cyber Neon',
+    tagline: 'Electric Cyan • Hot Magenta • High-Glow',
+    primary: '#00f0ff',
+    secondary: '#ff007f',
+    dotColor: 'bg-[#00f0ff]',
+    badge: 'Neon Glow',
+    description: 'Vibrant cyberpunk aesthetic with glowing neon rim lighting, high-voltage cyan accents, and neon particles.',
   },
 ];
 
@@ -78,22 +45,22 @@ interface ThemeContextType {
 }
 
 const ThemeContext = createContext<ThemeContextType>({
-  theme: 'teal',
+  theme: 'dark',
   setTheme: () => {},
   availableThemes: AVAILABLE_THEMES,
 });
 
 export function ThemeProvider({ children }: { children: React.ReactNode }) {
-  const [theme, setThemeState] = useState<ColorTheme>('teal');
+  const [theme, setThemeState] = useState<ColorTheme>('dark');
 
   useEffect(() => {
     const saved = localStorage.getItem('nexkit_theme') as ColorTheme | null;
-    const validThemes = AVAILABLE_THEMES.map((t) => t.id);
-    if (saved && validThemes.includes(saved)) {
-      setThemeState(saved);
-      document.documentElement.setAttribute('data-theme', saved);
+    if (saved === 'neon') {
+      setThemeState('neon');
+      document.documentElement.setAttribute('data-theme', 'neon');
     } else {
-      document.documentElement.setAttribute('data-theme', 'teal');
+      setThemeState('dark');
+      document.documentElement.setAttribute('data-theme', 'dark');
     }
   }, []);
 

@@ -83,57 +83,25 @@ export function AnimatedBackground() {
     return () => clearTimeout(timer);
   }, [typedText, isDeleting, activeSnippetIdx]);
 
-  // Color theme palettes for glowing orbs and particles
+  // Color theme palettes for glowing orbs and particles (Classic Dark vs Cyber Neon)
   const themeColors = {
-    teal: {
-      primary: '#06b6d4',
-      secondary: '#10b981',
-      orb1: 'from-cyan-600/22 via-teal-700/12',
-      orb2: 'from-teal-600/18 via-blue-700/10',
-      orb3: 'from-emerald-600/15 via-cyan-700/10',
-      particles: ['#06b6d4', '#14b8a6', '#10b981', '#38bdf8'],
+    dark: {
+      primary: '#38bdf8',
+      secondary: '#818cf8',
+      orb1: 'from-sky-600/18 via-indigo-700/10',
+      orb2: 'from-blue-600/14 via-slate-800/8',
+      orb3: 'from-indigo-600/12 via-sky-700/8',
+      particles: ['#38bdf8', '#818cf8', '#60a5fa', '#3b82f6'],
     },
-    purple: {
-      primary: '#a855f7',
-      secondary: '#6366f1',
-      orb1: 'from-purple-600/22 via-violet-700/12',
-      orb2: 'from-indigo-600/18 via-fuchsia-700/10',
-      orb3: 'from-violet-600/15 via-purple-700/10',
-      particles: ['#a855f7', '#8b5cf6', '#6366f1', '#c084fc'],
+    neon: {
+      primary: '#00f0ff',
+      secondary: '#ff007f',
+      orb1: 'from-cyan-500/30 via-pink-600/18',
+      orb2: 'from-fuchsia-600/25 via-cyan-600/18',
+      orb3: 'from-emerald-500/20 via-cyan-500/15',
+      particles: ['#00f0ff', '#ff007f', '#39ff14', '#ffe600', '#00e5ff'],
     },
-    amber: {
-      primary: '#f59e0b',
-      secondary: '#ea580c',
-      orb1: 'from-amber-600/22 via-orange-700/12',
-      orb2: 'from-yellow-600/18 via-red-700/10',
-      orb3: 'from-orange-600/15 via-amber-700/10',
-      particles: ['#f59e0b', '#fbbf24', '#ea580c', '#d97706'],
-    },
-    rose: {
-      primary: '#f43f5e',
-      secondary: '#fb7185',
-      orb1: 'from-rose-600/22 via-pink-700/12',
-      orb2: 'from-pink-600/18 via-red-700/10',
-      orb3: 'from-fuchsia-600/15 via-rose-700/10',
-      particles: ['#f43f5e', '#fb7185', '#fda4af', '#e11d48'],
-    },
-    emerald: {
-      primary: '#10b981',
-      secondary: '#059669',
-      orb1: 'from-emerald-600/22 via-teal-700/12',
-      orb2: 'from-green-600/18 via-emerald-800/10',
-      orb3: 'from-teal-600/15 via-emerald-700/10',
-      particles: ['#10b981', '#34d399', '#059669', '#6ee7b7'],
-    },
-    blue: {
-      primary: '#3b82f6',
-      secondary: '#2563eb',
-      orb1: 'from-blue-600/22 via-indigo-700/12',
-      orb2: 'from-sky-600/18 via-blue-800/10',
-      orb3: 'from-indigo-600/15 via-cyan-700/10',
-      particles: ['#3b82f6', '#60a5fa', '#2563eb', '#93c5fd'],
-    },
-  }[theme || 'teal'];
+  }[theme === 'neon' ? 'neon' : 'dark'];
 
   return (
     <div className="fixed inset-0 pointer-events-none -z-10 overflow-hidden bg-[#04060a]">

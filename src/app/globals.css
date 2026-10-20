@@ -1,79 +1,59 @@
 @import "tailwindcss";
 
-:root {
+:root, [data-theme="dark"] {
   --background: transparent;
   --foreground: #f1f5f9;
 
-  /* Default Teal Theme */
-  --accent-primary: #06b6d4;
-  --accent-secondary: #10b981;
-  --accent-glow: rgba(6, 182, 212, 0.25);
-  --accent-border: rgba(6, 182, 212, 0.4);
-  --accent-bg-subtle: rgba(6, 182, 212, 0.12);
-  --bg-gradient-orb1: rgba(6, 182, 212, 0.2);
-  --bg-gradient-orb2: rgba(16, 185, 129, 0.15);
-  --btn-gradient-from: #06b6d4;
-  --btn-gradient-to: #0d9488;
+  /* Theme 1: Classic Minimal Dark Glass */
+  --accent-primary: #38bdf8;
+  --accent-secondary: #818cf8;
+  --accent-glow: rgba(56, 189, 248, 0.22);
+  --accent-border: rgba(56, 189, 248, 0.35);
+  --accent-bg-subtle: rgba(56, 189, 248, 0.1);
+  --bg-gradient-orb1: rgba(56, 189, 248, 0.16);
+  --bg-gradient-orb2: rgba(129, 140, 248, 0.12);
+  --btn-gradient-from: #0284c7;
+  --btn-gradient-to: #4f46e5;
+  --neon-text-glow: none;
 }
 
-[data-theme="purple"] {
-  --accent-primary: #a855f7;
-  --accent-secondary: #6366f1;
-  --accent-glow: rgba(168, 85, 247, 0.25);
-  --accent-border: rgba(168, 85, 247, 0.4);
-  --accent-bg-subtle: rgba(168, 85, 247, 0.12);
-  --bg-gradient-orb1: rgba(168, 85, 247, 0.22);
-  --bg-gradient-orb2: rgba(99, 102, 241, 0.16);
-  --btn-gradient-from: #a855f7;
-  --btn-gradient-to: #6366f1;
+/* Theme 2: Cyber Neon (Electric Cyan + Hot Magenta High-Glow) */
+[data-theme="neon"] {
+  --accent-primary: #00f0ff;
+  --accent-secondary: #ff007f;
+  --accent-glow: rgba(0, 240, 255, 0.5);
+  --accent-border: rgba(0, 240, 255, 0.7);
+  --accent-bg-subtle: rgba(0, 240, 255, 0.18);
+  --bg-gradient-orb1: rgba(0, 240, 255, 0.35);
+  --bg-gradient-orb2: rgba(255, 0, 127, 0.28);
+  --btn-gradient-from: #00f0ff;
+  --btn-gradient-to: #ff007f;
+  --neon-text-glow: 0 0 16px rgba(0, 240, 255, 0.75);
 }
 
-[data-theme="amber"] {
-  --accent-primary: #f59e0b;
-  --accent-secondary: #ea580c;
-  --accent-glow: rgba(245, 158, 11, 0.25);
-  --accent-border: rgba(245, 158, 11, 0.4);
-  --accent-bg-subtle: rgba(245, 158, 11, 0.12);
-  --bg-gradient-orb1: rgba(245, 158, 11, 0.22);
-  --bg-gradient-orb2: rgba(234, 88, 12, 0.16);
-  --btn-gradient-from: #f59e0b;
-  --btn-gradient-to: #d97706;
+/* Cyber Neon High-Glow Overrides */
+[data-theme="neon"] .glass-panel {
+  border-color: rgba(0, 240, 255, 0.35);
+  box-shadow: 0 8px 32px 0 rgba(0, 0, 0, 0.5), 0 0 20px rgba(0, 240, 255, 0.18), inset 0 1px 1px 0 rgba(255, 255, 255, 0.18);
 }
 
-[data-theme="rose"] {
-  --accent-primary: #f43f5e;
-  --accent-secondary: #fb7185;
-  --accent-glow: rgba(244, 63, 94, 0.25);
-  --accent-border: rgba(244, 63, 94, 0.4);
-  --accent-bg-subtle: rgba(244, 63, 94, 0.12);
-  --bg-gradient-orb1: rgba(244, 63, 94, 0.22);
-  --bg-gradient-orb2: rgba(251, 113, 133, 0.16);
-  --btn-gradient-from: #f43f5e;
-  --btn-gradient-to: #e11d48;
+[data-theme="neon"] .glass-panel:hover {
+  border-color: #00f0ff;
+  box-shadow: 0 12px 40px 0 rgba(0, 240, 255, 0.45), 0 0 30px rgba(255, 0, 127, 0.35), inset 0 1px 2px 0 rgba(255, 255, 255, 0.25);
 }
 
-[data-theme="emerald"] {
-  --accent-primary: #10b981;
-  --accent-secondary: #059669;
-  --accent-glow: rgba(16, 185, 129, 0.25);
-  --accent-border: rgba(16, 185, 129, 0.4);
-  --accent-bg-subtle: rgba(16, 185, 129, 0.12);
-  --bg-gradient-orb1: rgba(16, 185, 129, 0.22);
-  --bg-gradient-orb2: rgba(5, 150, 105, 0.16);
-  --btn-gradient-from: #10b981;
-  --btn-gradient-to: #047857;
+[data-theme="neon"] .glass-card {
+  border-color: rgba(0, 240, 255, 0.25);
+  box-shadow: 0 8px 30px 0 rgba(0, 0, 0, 0.4), 0 0 15px rgba(0, 240, 255, 0.15);
 }
 
-[data-theme="blue"] {
-  --accent-primary: #3b82f6;
-  --accent-secondary: #2563eb;
-  --accent-glow: rgba(59, 130, 246, 0.25);
-  --accent-border: rgba(59, 130, 246, 0.4);
-  --accent-bg-subtle: rgba(59, 130, 246, 0.12);
-  --bg-gradient-orb1: rgba(59, 130, 246, 0.22);
-  --bg-gradient-orb2: rgba(37, 99, 235, 0.16);
-  --btn-gradient-from: #3b82f6;
-  --btn-gradient-to: #1d4ed8;
+[data-theme="neon"] .glass-card:hover {
+  border-color: #00f0ff;
+  box-shadow: 0 16px 45px -10px rgba(0, 240, 255, 0.6), 0 0 25px rgba(0, 240, 255, 0.35);
+}
+
+[data-theme="neon"] .theme-accent-text {
+  text-shadow: 0 0 14px rgba(0, 240, 255, 0.65);
 }
 
 body {

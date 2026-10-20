@@ -1,166 +1,140 @@
 "use client";
 
 import React from 'react';
-import { useTheme, ColorTheme } from '@/context/ThemeContext';
-import { Flame, Sparkles, Gem, Zap, Terminal, Layers, Check } from 'lucide-react';
-
-const THEME_OPTIONS: {
-  id: ColorTheme;
-  title: string;
-  tagline: string;
-  badge: string;
-  icon: any;
-  swatches: string[];
-  activeBorder: string;
-  accentHex: string;
-}[] = [
-  {
-    id: 'teal',
-    title: 'Cyber Teal',
-    tagline: 'Fresh • Clean • Professional',
-    badge: 'Popular',
-    icon: Gem,
-    swatches: ['#04080e', '#06b6d4', '#2dd4bf', '#ccfbf1'],
-    activeBorder: 'border-cyan-400/80 shadow-[0_0_35px_rgba(6,182,212,0.28)]',
-    accentHex: '#06b6d4',
-  },
-  {
-    id: 'purple',
-    title: 'Electric Purple',
-    tagline: 'Creative • Stylish • Modern',
-    badge: 'Modern',
-    icon: Sparkles,
-    swatches: ['#080410', '#a855f7', '#c084fc', '#f3e8ff'],
-    activeBorder: 'border-purple-400/80 shadow-[0_0_35px_rgba(168,85,247,0.28)]',
-    accentHex: '#a855f7',
-  },
-  {
-    id: 'amber',
-    title: 'Solar Amber',
-    tagline: 'Warm • Modern • Premium',
-    badge: 'Warm',
-    icon: Flame,
-    swatches: ['#0e0804', '#f59e0b', '#fbbf24', '#fef3c7'],
-    activeBorder: 'border-amber-400/80 shadow-[0_0_35px_rgba(245,158,11,0.28)]',
-    accentHex: '#f59e0b',
-  },
-  {
-    id: 'rose',
-    title: 'Neon Rose',
-    tagline: 'Vibrant • Bold • Futuristic',
-    badge: 'Bold',
-    icon: Zap,
-    swatches: ['#120509', '#f43f5e', '#fb7185', '#ffe4e6'],
-    activeBorder: 'border-rose-400/80 shadow-[0_0_35px_rgba(244,63,94,0.28)]',
-    accentHex: '#f43f5e',
-  },
-  {
-    id: 'emerald',
-    title: 'Matrix Emerald',
-    tagline: 'Hacker • Terminal • Crisp',
-    badge: 'Hacker',
-    icon: Terminal,
-    swatches: ['#030e07', '#10b981', '#34d399', '#d1fae5'],
-    activeBorder: 'border-emerald-400/80 shadow-[0_0_35px_rgba(16,185,129,0.28)]',
-    accentHex: '#10b981',
-  },
-  {
-    id: 'blue',
-    title: 'Linear Blue',
-    tagline: 'Precision • Deep • Sleek',
-    badge: 'Sleek',
-    icon: Layers,
-    swatches: ['#030814', '#3b82f6', '#60a5fa', '#dbeafe'],
-    activeBorder: 'border-blue-400/80 shadow-[0_0_35px_rgba(59,130,246,0.28)]',
-    accentHex: '#3b82f6',
-  },
-];
+import { useTheme } from '@/context/ThemeContext';
+import { Moon, Zap, Check, Sparkles } from 'lucide-react';
 
 export function ThemeShowcaseBar() {
   const { theme, setTheme } = useTheme();
 
   return (
     <section id="theme-palettes" className="py-20 border-t border-white/10 relative scroll-mt-24">
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div className="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8">
         <div className="text-center mb-10 space-y-2">
           <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-white/[0.06] border border-white/10 text-xs font-mono text-slate-300 mb-2">
             <span className="w-2 h-2 rounded-full theme-accent-bg animate-pulse" />
-            <span>Multiple Themes Available</span>
+            <span>2 Curated Workstation Themes</span>
           </div>
           <h3 className="text-2xl sm:text-3xl font-extrabold text-white tracking-tight">
-            Choose Your Color Palette
+            Choose Your Workstation Style
           </h3>
-          <p className="text-xs sm:text-sm text-slate-400 max-w-2xl mx-auto">
-            Switch effortlessly between 6 curated developer workspaces. The entire transparent liquid glass UI, background orbs, and interactive tools adapt instantly and persist on your device.
+          <p className="text-xs sm:text-sm text-slate-400 max-w-xl mx-auto">
+            Switch effortlessly between <span className="text-sky-300 font-semibold">Classic Dark</span> and high-voltage <span className="text-[#00f0ff] font-semibold">Cyber Neon</span>. Saved automatically to your browser.
           </p>
         </div>
 
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5">
-          {THEME_OPTIONS.map((t) => {
-            const isActive = theme === t.id;
-            const Icon = t.icon;
-
-            return (
-              <div
-                key={t.id}
-                onClick={() => setTheme(t.id)}
-                className={`p-6 rounded-3xl border transition-all duration-300 cursor-pointer backdrop-blur-2xl relative overflow-hidden flex flex-col justify-between group ${
-                  isActive
-                    ? `bg-white/[0.08] ${t.activeBorder}`
-                    : 'bg-white/[0.03] hover:bg-white/[0.06] border-white/10 hover:border-white/25'
-                }`}
-              >
-                <div>
-                  <div className="flex items-center justify-between mb-4">
-                    <div className="flex items-center gap-2.5">
-                      <div
-                        className="p-2 rounded-xl border border-white/10 flex items-center justify-center transition-transform group-hover:scale-110"
-                        style={{ backgroundColor: `${t.accentHex}1a` }}
-                      >
-                        <Icon className="w-5 h-5" style={{ color: t.accentHex }} />
-                      </div>
-                      <div>
-                        <h4 className="font-bold text-white text-base leading-tight">{t.title}</h4>
-                        <span className="text-[10px] font-mono text-slate-400">{t.badge}</span>
-                      </div>
-                    </div>
-
-                    {isActive ? (
-                      <span className="flex items-center gap-1 text-[11px] font-mono px-2.5 py-0.5 rounded-full bg-white/15 text-white border border-white/25 font-semibold shadow-sm">
-                        <Check className="w-3.5 h-3.5 text-emerald-400" /> Active
-                      </span>
-                    ) : (
-                      <span className="text-[11px] font-mono text-slate-500 group-hover:text-slate-300 transition-colors">
-                        Click to apply
-                      </span>
-                    )}
+        {/* Exactly 2 Showcase Cards */}
+        <div className="grid grid-cols-1 md:grid-cols-2 gap-8">
+          {/* Card 1: Classic Dark */}
+          <div
+            onClick={() => setTheme('dark')}
+            className={`p-7 rounded-3xl border transition-all duration-300 cursor-pointer backdrop-blur-2xl relative overflow-hidden flex flex-col justify-between group ${
+              theme === 'dark'
+                ? 'bg-white/[0.09] border-sky-400/80 shadow-[0_0_35px_rgba(56,189,248,0.25)]'
+                : 'bg-white/[0.03] hover:bg-white/[0.06] border-white/10 hover:border-white/25'
+            }`}
+          >
+            <div>
+              <div className="flex items-center justify-between mb-4">
+                <div className="flex items-center gap-3">
+                  <div className="p-2.5 rounded-xl bg-sky-950/60 border border-sky-500/30 flex items-center justify-center transition-transform group-hover:scale-110">
+                    <Moon className="w-5 h-5 text-sky-400" />
                   </div>
-
-                  <p className="text-xs text-slate-300 font-sans mb-5 leading-relaxed">
-                    {t.tagline}
-                  </p>
+                  <div>
+                    <h4 className="font-bold text-white text-lg">Classic Dark</h4>
+                    <span className="text-[11px] font-mono text-slate-400">Minimal • Calm • Deep Obsidian</span>
+                  </div>
                 </div>
 
-                {/* Swatches matching bottom of reference design */}
-                <div className="flex items-center justify-between pt-3 border-t border-white/5">
-                  <div className="flex items-center gap-2">
-                    {t.swatches.map((color, idx) => (
-                      <span
-                        key={idx}
-                        className="w-6 h-6 rounded-full border border-white/20 shadow-md inline-block transition-transform hover:scale-125"
-                        style={{ backgroundColor: color }}
-                        title={color}
-                      />
-                    ))}
-                  </div>
-
-                  <span className="text-[11px] font-mono text-slate-400">
-                    {isActive ? 'Current' : 'Select'}
+                {theme === 'dark' ? (
+                  <span className="flex items-center gap-1 text-[11px] font-mono px-3 py-1 rounded-full bg-sky-500/20 text-sky-300 border border-sky-400/30 font-semibold shadow-sm">
+                    <Check className="w-3.5 h-3.5 text-sky-400" /> Active
                   </span>
-                </div>
+                ) : (
+                  <span className="text-[11px] font-mono text-slate-500 group-hover:text-slate-300">
+                    Click to apply
+                  </span>
+                )}
               </div>
-            );
-          })}
+
+              <p className="text-xs text-slate-300 leading-relaxed mb-6">
+                Deep obsidian frosted glass with gentle sky-blue and indigo accents. Designed for zero eye fatigue and maximum code focus during long development marathons.
+              </p>
+            </div>
+
+            {/* Swatches */}
+            <div className="flex items-center justify-between pt-4 border-t border-white/5">
+              <div className="flex items-center gap-2">
+                {['#04060a', '#0f172a', '#38bdf8', '#818cf8'].map((color, idx) => (
+                  <span
+                    key={idx}
+                    className="w-7 h-7 rounded-full border border-white/20 shadow-md inline-block transition-transform hover:scale-125"
+                    style={{ backgroundColor: color }}
+                    title={color}
+                  />
+                ))}
+              </div>
+              <span className="text-xs font-mono text-slate-400">Obsidian Glass</span>
+            </div>
+          </div>
+
+          {/* Card 2: Cyber Neon */}
+          <div
+            onClick={() => setTheme('neon')}
+            className={`p-7 rounded-3xl border transition-all duration-300 cursor-pointer backdrop-blur-2xl relative overflow-hidden flex flex-col justify-between group ${
+              theme === 'neon'
+                ? 'bg-[#00f0ff]/[0.08] border-[#00f0ff] shadow-[0_0_40px_rgba(0,240,255,0.4)]'
+                : 'bg-white/[0.03] hover:bg-white/[0.06] border-white/10 hover:border-[#00f0ff]/40'
+            }`}
+          >
+            <div>
+              <div className="flex items-center justify-between mb-4">
+                <div className="flex items-center gap-3">
+                  <div className="p-2.5 rounded-xl bg-cyan-950/80 border border-[#00f0ff]/40 flex items-center justify-center transition-transform group-hover:scale-110 shadow-[0_0_20px_rgba(0,240,255,0.3)]">
+                    <Zap className="w-5 h-5 text-[#00f0ff] animate-pulse" />
+                  </div>
+                  <div>
+                    <div className="flex items-center gap-2">
+                      <h4 className="font-bold text-white text-lg">Cyber Neon</h4>
+                      <span className="text-[10px] font-mono px-2 py-0.5 rounded-full bg-[#ff007f]/20 text-[#ff007f] border border-[#ff007f]/40 font-semibold">
+                        High Voltage
+                      </span>
+                    </div>
+                    <span className="text-[11px] font-mono text-cyan-300/80">Electric Cyan • Hot Magenta • High-Glow</span>
+                  </div>
+                </div>
+
+                {theme === 'neon' ? (
+                  <span className="flex items-center gap-1 text-[11px] font-mono px-3 py-1 rounded-full bg-[#00f0ff]/20 text-[#00f0ff] border border-[#00f0ff]/50 font-semibold shadow-[0_0_15px_rgba(0,240,255,0.35)]">
+                    <Check className="w-3.5 h-3.5 text-[#00f0ff]" /> Active
+                  </span>
+                ) : (
+                  <span className="text-[11px] font-mono text-slate-500 group-hover:text-cyan-300">
+                    Click to apply
+                  </span>
+                )}
+              </div>
+
+              <p className="text-xs text-slate-300 leading-relaxed mb-6">
+                Electrifying cyberpunk styling featuring glowing cyan borders, pulsating magenta ambient lasers, high-contrast terminal highlights, and vivid neon rim reflections.
+              </p>
+            </div>
+
+            {/* Swatches */}
+            <div className="flex items-center justify-between pt-4 border-t border-white/5">
+              <div className="flex items-center gap-2">
+                {['#02040a', '#00f0ff', '#ff007f', '#39ff14'].map((color, idx) => (
+                  <span
+                    key={idx}
+                    className="w-7 h-7 rounded-full border border-white/20 shadow-md inline-block transition-transform hover:scale-125"
+                    style={{ backgroundColor: color }}
+                    title={color}
+                  />
+                ))}
+              </div>
+              <span className="text-xs font-mono text-[#00f0ff] drop-shadow">Neon Glow</span>
+            </div>
+          </div>
         </div>
       </div>
     </section>
