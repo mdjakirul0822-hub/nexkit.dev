@@ -10,6 +10,9 @@ export const metadata: Metadata = {
   title: 'Terms of Service — NexKit',
   description:
     'Terms of Service for using NexKit.dev free developer micro-tools and workstation utilities.',
+  alternates: {
+    canonical: 'https://nexkit.dev/terms',
+  },
   openGraph: {
     title: 'NexKit Terms of Service',
     description: 'Free, permissive terms for commercial and private developer usage.',
@@ -18,6 +21,36 @@ export const metadata: Metadata = {
 };
 
 export default function TermsPage() {
+  const jsonLd = {
+    '@context': 'https://schema.org',
+    '@graph': [
+      {
+        '@type': 'WebPage',
+        '@id': 'https://nexkit.dev/terms#terms',
+        name: 'NexKit Terms of Service',
+        description: 'Terms of Service for using NexKit.dev free developer micro-tools and workstation utilities.',
+        url: 'https://nexkit.dev/terms',
+      },
+      {
+        '@type': 'BreadcrumbList',
+        itemListElement: [
+          {
+            '@type': 'ListItem',
+            position: 1,
+            name: 'Home',
+            item: 'https://nexkit.dev',
+          },
+          {
+            '@type': 'ListItem',
+            position: 2,
+            name: 'Terms of Service',
+            item: 'https://nexkit.dev/terms',
+          },
+        ],
+      },
+    ],
+  };
+
   const termsList = [
     {
       title: '1. Permitted Commercial & Personal Use',
@@ -43,6 +76,10 @@ export default function TermsPage() {
 
   return (
     <div className="min-h-screen bg-[#f4f3f0] text-[#111827] selection:bg-[#ff5722]/20 selection:text-[#ff5722]">
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
+      />
       <AutonixNavbar />
 
       <main className="max-w-[1360px] mx-auto px-4 sm:px-6 lg:px-8 py-10 sm:py-14 space-y-10">

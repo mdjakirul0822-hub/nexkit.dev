@@ -11,6 +11,9 @@ export const metadata: Metadata = {
   title: 'Blog — NexKit Engineering & Developer Insights',
   description:
     'Technical articles, privacy architecture deep dives, AI agent cost modeling, and modern web development workflows from the NexKit team.',
+  alternates: {
+    canonical: 'https://nexkit.dev/blog',
+  },
   openGraph: {
     title: 'NexKit Engineering Blog',
     description: 'Insights on 100% private client-side dev tools, AI agent architectures, and web productivity.',
@@ -19,8 +22,42 @@ export const metadata: Metadata = {
 };
 
 export default function BlogIndexPage() {
+  const jsonLd = {
+    '@context': 'https://schema.org',
+    '@graph': [
+      {
+        '@type': 'Blog',
+        '@id': 'https://nexkit.dev/blog#blog',
+        name: 'NexKit Engineering & Developer Insights',
+        description: 'Technical articles, privacy architecture deep dives, AI agent cost modeling, and modern web development workflows from the NexKit team.',
+        url: 'https://nexkit.dev/blog',
+      },
+      {
+        '@type': 'BreadcrumbList',
+        itemListElement: [
+          {
+            '@type': 'ListItem',
+            position: 1,
+            name: 'Home',
+            item: 'https://nexkit.dev',
+          },
+          {
+            '@type': 'ListItem',
+            position: 2,
+            name: 'Blog',
+            item: 'https://nexkit.dev/blog',
+          },
+        ],
+      },
+    ],
+  };
+
   return (
     <div className="min-h-screen bg-[#f4f3f0] text-[#111827] selection:bg-[#ff5722]/20 selection:text-[#ff5722]">
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
+      />
       <AutonixNavbar />
 
       <main className="max-w-[1360px] mx-auto px-4 sm:px-6 lg:px-8 py-10 sm:py-14 space-y-12">

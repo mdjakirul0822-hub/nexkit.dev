@@ -27,11 +27,23 @@ export async function generateMetadata({
   return {
     title: `${post.title} — NexKit Blog`,
     description: post.summary,
+    alternates: {
+      canonical: `https://nexkit.dev/blog/${slug}`,
+    },
     openGraph: {
       title: post.title,
       description: post.summary,
       url: `https://nexkit.dev/blog/${slug}`,
       siteName: 'NexKit',
+      type: 'article',
+      publishedTime: post.publishedAt,
+      authors: [post.author.name],
+      tags: post.tags,
+    },
+    twitter: {
+      card: 'summary_large_image',
+      title: post.title,
+      description: post.summary,
     },
   };
 }
@@ -50,8 +62,63 @@ export default async function BlogPostPage({
 
   const otherPosts = BLOG_POSTS.filter((p) => p.slug !== slug).slice(0, 2);
 
+  const jsonLd = {
+    '@context': 'https://schema.org',
+    '@graph': [
+      {
+        '@type': 'BlogPosting',
+        '@id': `https://nexkit.dev/blog/${slug}#article`,
+        headline: post.title,
+        description: post.summary,
+        url: `https://nexkit.dev/blog/${slug}`,
+        datePublished: post.publishedAt,
+        author: {
+          '@type': 'Organization',
+          name: post.author.name,
+        },
+        publisher: {
+          '@type': 'Organization',
+          name: 'NexKit',
+          url: 'https://nexkit.dev',
+        },
+        mainEntityOfPage: {
+          '@type': 'WebPage',
+          '@id': `https://nexkit.dev/blog/${slug}`,
+        },
+        keywords: post.tags.join(', '),
+      },
+      {
+        '@type': 'BreadcrumbList',
+        itemListElement: [
+          {
+            '@type': 'ListItem',
+            position: 1,
+            name: 'Home',
+            item: 'https://nexkit.dev',
+          },
+          {
+            '@type': 'ListItem',
+            position: 2,
+            name: 'Blog',
+            item: 'https://nexkit.dev/blog',
+          },
+          {
+            '@type': 'ListItem',
+            position: 3,
+            name: post.title,
+            item: `https://nexkit.dev/blog/${slug}`,
+          },
+        ],
+      },
+    ],
+  };
+
   return (
     <div className="min-h-screen bg-[#f4f3f0] text-[#111827] selection:bg-[#ff5722]/20 selection:text-[#ff5722]">
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
+      />
       <AutonixNavbar />
 
       <main className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 py-10 sm:py-14 space-y-10">

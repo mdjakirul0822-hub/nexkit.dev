@@ -25,6 +25,9 @@ export const metadata: Metadata = {
   title: 'Security & Compliance Architecture — 100% Client-Side | NexKit',
   description:
     'Comprehensive enterprise security audit and compliance posture for NexKit: Zero-telemetry execution, local browser V8 sandbox, GDPR, HIPAA and SOC 2 alignment.',
+  alternates: {
+    canonical: 'https://nexkit.dev/security',
+  },
   openGraph: {
     title: 'NexKit Security & Compliance Architecture',
     description: '100% Client-Side Private, Zero-Telemetry Developer Infrastructure.',
@@ -33,6 +36,35 @@ export const metadata: Metadata = {
 };
 
 export default function SecurityPage() {
+  const jsonLd = {
+    '@context': 'https://schema.org',
+    '@graph': [
+      {
+        '@type': 'WebPage',
+        '@id': 'https://nexkit.dev/security#page',
+        name: 'Security & Compliance Architecture — NexKit',
+        description: 'Comprehensive enterprise security audit and compliance posture for NexKit: Zero-telemetry execution, local browser V8 sandbox, GDPR, HIPAA and SOC 2 alignment.',
+        url: 'https://nexkit.dev/security',
+      },
+      {
+        '@type': 'BreadcrumbList',
+        itemListElement: [
+          {
+            '@type': 'ListItem',
+            position: 1,
+            name: 'Home',
+            item: 'https://nexkit.dev',
+          },
+          {
+            '@type': 'ListItem',
+            position: 2,
+            name: 'Security & Compliance',
+            item: 'https://nexkit.dev/security',
+          },
+        ],
+      },
+    ],
+  };
   const complianceFrameworks = [
     {
       framework: 'GDPR (EU 2016/679)',
@@ -89,6 +121,10 @@ export default function SecurityPage() {
 
   return (
     <div className="min-h-screen bg-[#f4f3f0] text-[#111827] selection:bg-[#ff5722]/20 selection:text-[#ff5722]">
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
+      />
       <AutonixNavbar />
 
       <main className="max-w-[1360px] mx-auto px-4 sm:px-6 lg:px-8 py-10 sm:py-14 space-y-12">

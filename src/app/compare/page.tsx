@@ -11,6 +11,9 @@ export const metadata: Metadata = {
   title: 'Top 10 AI Models Head-to-Head Comparison Hub | NexKit.dev',
   description:
     'Compare the World Top 10 Ranked AI Models side-by-side: Claude Opus 5.5, Gemini 4 Argon, GPT-6 Astra, DeepSeek V4.1 Flash, and more. Benchmark scores, token pricing, and architectural verdicts.',
+  alternates: {
+    canonical: 'https://nexkit.dev/compare',
+  },
   keywords: [
     'ai comparison',
     'claude opus 5.5 vs gpt-6 astra',
@@ -23,8 +26,42 @@ export const metadata: Metadata = {
 };
 
 export default function CompareHubPage() {
+  const jsonLd = {
+    '@context': 'https://schema.org',
+    '@graph': [
+      {
+        '@type': 'WebPage',
+        '@id': 'https://nexkit.dev/compare#hub',
+        name: 'Top 10 AI Models Comparison Hub — NexKit',
+        description: 'Compare the World Top 10 Ranked AI Models side-by-side: Claude Opus 5.5, Gemini 4 Argon, GPT-6 Astra, DeepSeek V4.1 Flash, and more.',
+        url: 'https://nexkit.dev/compare',
+      },
+      {
+        '@type': 'BreadcrumbList',
+        itemListElement: [
+          {
+            '@type': 'ListItem',
+            position: 1,
+            name: 'Home',
+            item: 'https://nexkit.dev',
+          },
+          {
+            '@type': 'ListItem',
+            position: 2,
+            name: 'AI Model Comparisons',
+            item: 'https://nexkit.dev/compare',
+          },
+        ],
+      },
+    ],
+  };
+
   return (
     <div className="min-h-screen bg-[#f4f3f0] text-[#111827] flex flex-col font-sans selection:bg-[#ff5722]/20 selection:text-[#ff5722]">
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
+      />
       <AutonixNavbar />
 
       <main className="flex-1 max-w-[1360px] w-full mx-auto px-4 sm:px-6 lg:px-8 py-10 sm:py-14 space-y-12">

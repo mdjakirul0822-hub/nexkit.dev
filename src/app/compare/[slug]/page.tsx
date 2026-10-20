@@ -40,6 +40,9 @@ export async function generateMetadata({
       'token pricing audit',
       'nexkit',
     ],
+    alternates: {
+      canonical: `https://nexkit.dev/compare/${slug}`,
+    },
     openGraph: {
       title: `${matchup.title} — NexKit.dev`,
       description: matchup.tagline,
@@ -73,8 +76,48 @@ export default async function CompareSlugPage({
     notFound();
   }
 
+  const jsonLd = {
+    '@context': 'https://schema.org',
+    '@graph': [
+      {
+        '@type': 'WebPage',
+        '@id': `https://nexkit.dev/compare/${slug}#webpage`,
+        name: matchup.title,
+        description: matchup.tagline,
+        url: `https://nexkit.dev/compare/${slug}`,
+      },
+      {
+        '@type': 'BreadcrumbList',
+        itemListElement: [
+          {
+            '@type': 'ListItem',
+            position: 1,
+            name: 'Home',
+            item: 'https://nexkit.dev',
+          },
+          {
+            '@type': 'ListItem',
+            position: 2,
+            name: 'Model Comparisons',
+            item: 'https://nexkit.dev/compare',
+          },
+          {
+            '@type': 'ListItem',
+            position: 3,
+            name: matchup.title,
+            item: `https://nexkit.dev/compare/${slug}`,
+          },
+        ],
+      },
+    ],
+  };
+
   return (
     <div className="min-h-screen bg-[#f4f3f0] text-[#111827] flex flex-col font-sans selection:bg-[#ff5722]/20 selection:text-[#ff5722]">
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
+      />
       <AutonixNavbar />
 
       <main className="flex-1 max-w-[1360px] w-full mx-auto px-4 sm:px-6 lg:px-8 py-10 sm:py-14 space-y-8">

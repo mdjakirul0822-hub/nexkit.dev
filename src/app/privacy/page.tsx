@@ -17,6 +17,9 @@ export const metadata: Metadata = {
   title: 'Privacy Policy — 100% Client-Side Guarantee | NexKit',
   description:
     'Our ironclad commitment to developer privacy: Zero server telemetry, zero storage, zero cookies. All tools execute 100% in your browser.',
+  alternates: {
+    canonical: 'https://nexkit.dev/privacy',
+  },
   openGraph: {
     title: 'NexKit Privacy Manifesto',
     description: '100% Client-Side Private developer micro-tools.',
@@ -25,6 +28,36 @@ export const metadata: Metadata = {
 };
 
 export default function PrivacyPage() {
+  const jsonLd = {
+    '@context': 'https://schema.org',
+    '@graph': [
+      {
+        '@type': 'WebPage',
+        '@id': 'https://nexkit.dev/privacy#policy',
+        name: 'NexKit Privacy Policy & Manifesto',
+        description: 'Our ironclad commitment to developer privacy: Zero server telemetry, zero storage, zero cookies.',
+        url: 'https://nexkit.dev/privacy',
+      },
+      {
+        '@type': 'BreadcrumbList',
+        itemListElement: [
+          {
+            '@type': 'ListItem',
+            position: 1,
+            name: 'Home',
+            item: 'https://nexkit.dev',
+          },
+          {
+            '@type': 'ListItem',
+            position: 2,
+            name: 'Privacy Policy',
+            item: 'https://nexkit.dev/privacy',
+          },
+        ],
+      },
+    ],
+  };
+
   const privacyPoints = [
     {
       icon: Lock,
@@ -50,6 +83,10 @@ export default function PrivacyPage() {
 
   return (
     <div className="min-h-screen bg-[#f4f3f0] text-[#111827] selection:bg-[#ff5722]/20 selection:text-[#ff5722]">
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
+      />
       <AutonixNavbar />
 
       <main className="max-w-[1360px] mx-auto px-4 sm:px-6 lg:px-8 py-10 sm:py-14 space-y-10">
