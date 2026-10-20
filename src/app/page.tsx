@@ -1,20 +1,21 @@
 "use client";
 
 import React, { useState, useEffect } from 'react';
-import { Navbar } from '@/components/layout/Navbar';
-import { Hero } from '@/components/Hero';
-import { HowNexKitWorks } from '@/components/HowNexKitWorks';
-import { CtaBanner } from '@/components/CtaBanner';
-import { Footer } from '@/components/layout/Footer';
+import { AutonixNavbar } from '@/components/autonix/AutonixNavbar';
+import { AutonixHero } from '@/components/autonix/AutonixHero';
+import { AutonixFeatures } from '@/components/autonix/AutonixFeatures';
+import { AutonixCommandCenter } from '@/components/autonix/AutonixCommandCenter';
+import { AutonixToolsGrid } from '@/components/autonix/AutonixToolsGrid';
+import { AutonixPricing } from '@/components/autonix/AutonixPricing';
+import { AutonixSplitCta } from '@/components/autonix/AutonixSplitCta';
+import { AutonixFooter } from '@/components/autonix/AutonixFooter';
 import { ActiveToolModal } from '@/components/ActiveToolModal';
 import { CommandPalette } from '@/components/CommandPalette';
 import { FeedbackModal } from '@/components/FeedbackModal';
 import { TOOLS } from '@/data/tools';
-import { MicroTool, ToolCategory } from '@/types';
+import { MicroTool } from '@/types';
 
 export default function HomePage() {
-  const [searchQuery, setSearchQuery] = useState('');
-  const [selectedCategory, setSelectedCategory] = useState<ToolCategory>('all');
   const [activeTool, setActiveTool] = useState<MicroTool | null>(null);
   const [isCommandOpen, setIsCommandOpen] = useState(false);
 
@@ -34,49 +35,79 @@ export default function HomePage() {
     if (found) {
       setActiveTool(found);
     } else {
-      // Fallback search
-      const fallback = TOOLS.find((t) =>
-        t.name.toLowerCase().includes(toolId.toLowerCase()) ||
-        t.id.includes(toolId.toLowerCase())
+      const fallback = TOOLS.find(
+        (t) =>
+          t.name.toLowerCase().includes(toolId.toLowerCase()) ||
+          t.id.includes(toolId.toLowerCase())
       );
       if (fallback) setActiveTool(fallback);
     }
   };
 
+  const handleOpenArena = () => {
+    handleOpenTool('multi-ai-playground');
+  };
+
+  const handleExploreTools = () => {
+    const el = document.getElementById('tools-showcase');
+    if (el) {
+      el.scrollIntoView({ behavior: 'smooth' });
+    } else {
+      setIsCommandOpen(true);
+    }
+  };
+
   return (
-    <div className="min-h-screen text-slate-100 selection:bg-cyan-500/30 selection:text-cyan-200">
-      {/* 1. Header / Navbar matching exact photo */}
-      <Navbar
+    <div className="min-h-screen bg-[#030712] text-slate-100 selection:bg-orange-500/30 selection:text-orange-200 font-sans">
+      {/* 1. Autonix-Style Luxury Header */}
+      <AutonixNavbar
         onOpenCommand={() => setIsCommandOpen(true)}
-        onSelectCategory={(cat) => setSelectedCategory(cat as ToolCategory)}
+        onOpenArena={handleOpenArena}
       />
 
-      <main>
-        {/* 2. Hero + Popular Categories + Featured Tools matching exact photo */}
-        <Hero
-          searchQuery={searchQuery}
-          onSearchChange={setSearchQuery}
-          selectedCategory={selectedCategory}
-          onSelectCategory={(cat) => {
-            setSelectedCategory(cat as ToolCategory);
-            // Optionally open command palette with category pre-filtered
-            setIsCommandOpen(true);
+      <main className="space-y-4">
+        {/* 2. Autonix-Style Iconic Hero Section */}
+        <AutonixHero
+          onOpenArena={handleOpenArena}
+          onExploreTools={handleExploreTools}
+        />
+
+        {/* 3. "More Than Chat. Real Work Gets Done." Feature Bento */}
+        <AutonixFeatures
+          onSelectFeature={(featId) => {
+            if (featId === 'connect') handleOpenTool('agent-router-studio');
+            else if (featId === 'secure') handleOpenTool('prompt-security-guard');
+            else handleOpenArena();
           }}
+        />
+
+        {/* 4. "A Command Center for Your AI Workforce" Dashboard Section */}
+        <AutonixCommandCenter
+          onActionClick={() => handleOpenTool('agent-router-studio')}
+        />
+
+        {/* 5. Complete 27+ Autonomous Tools Showcase Grid */}
+        <AutonixToolsGrid
           onOpenTool={handleOpenTool}
           onOpenCommand={() => setIsCommandOpen(true)}
         />
 
-        {/* 3. How NexKit Works matching exact photo */}
-        <HowNexKitWorks />
+        {/* 6. "Simple, Transparent Pricing" Section */}
+        <AutonixPricing
+          onSelectPlan={() => handleOpenArena()}
+        />
 
-        {/* 4. Ready to Boost Your Productivity? CTA Banner matching exact photo */}
-        <CtaBanner onExploreClick={() => setIsCommandOpen(true)} />
+        {/* 7. Split-Screen Bottom CTA with Live Chat Bubbles */}
+        <AutonixSplitCta
+          onDemoClick={handleOpenArena}
+          onExploreClick={handleExploreTools}
+        />
       </main>
 
-      {/* 5. Translucent Glass Footer matching exact photo */}
-      <Footer />
+      {/* 8. Autonix-Style Luxury Footer */}
+      <AutonixFooter />
 
-      {/* Interactive Tool Modal (Opens 100% Client-Side Micro-Tools) */}
+      {/* Interactive Tool Modal */}
       <ActiveToolModal
         tool={activeTool}
         onClose={() => setActiveTool(null)}
