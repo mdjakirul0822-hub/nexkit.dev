@@ -1,7 +1,7 @@
 "use client";
 
 import React, { useState, useEffect } from 'react';
-import { Copy, Check, Play, RefreshCw, FileCode, Shield } from 'lucide-react';
+import { Copy, Check, Play, RefreshCw, FileCode, Shield, Download, Share2, Lock, ShieldCheck } from 'lucide-react';
 
 const SAMPLE_JSON = `{
   "id": "usr_99a8b7c6",
@@ -27,6 +27,20 @@ export function JsonToTypeSafe() {
   const [zodOutput, setZodOutput] = useState('');
   const [error, setError] = useState<string | null>(null);
   const [copied, setCopied] = useState(false);
+  const [shared, setShared] = useState(false);
+
+  // Check URL hash for shared payload on mount (Client-side only, zero server storage)
+  useEffect(() => {
+    if (typeof window !== 'undefined' && window.location.hash.startsWith('#data=')) {
+      try {
+        const encoded = window.location.hash.replace('#data=', '');
+        const decoded = decodeURIComponent(escape(atob(encoded)));
+        if (decoded) {
+          setJsonInput(decoded);
+        }
+      } catch (_) {}
+    }
+  }, []);
 
   const convertJson = (input: string, name: string) => {
     try {
@@ -141,18 +155,36 @@ export function JsonToTypeSafe() {
     setTimeout(() => setCopied(false), 2000);
   };
 
+  const handleDownload = () => {
+    const content = activeTab === 'typescript' ? tsOutput : zodOutput;
+    const filename = `${rootName.toLowerCase()}.${activeTab === 'typescript' ? 'types.ts' : 'schema.ts'}`;
+    const blob = new Blob([content], { type: 'text/typescript;charset=utf-8' });
+    const url = URL.createObjectURL(blob);
+    const a = document.createElement('a');
+    a.href = url;
+    a.download = filename;
+    a.click();
+    URL.revokeObjectURL(url);
+  };
+
+  const handleShare = () => {
+    // Generate private client-side URL hash link (Never hits any database or external server)
+    try {
+      const base64 = btoa(unescape(encodeURIComponent(jsonInput)));
+      const shareUrl = `${window.location.origin}/tools/json-to-typescript-zod#data=${base64}`;
+      navigator.clipboard.writeText(shareUrl);
+      setShared(true);
+      setTimeout(() => setShared(false), 2500);
+    } catch (_) {}
+  };
+
   return (
     <div className="space-y-4">
-      {/* Top Bar Controls */}
-      <div className="flex flex-wrap items-center justify-between gap-3 p-3 rounded-xl bg-slate-900/60 border border-white/5">
-        <div className="flex items-center gap-2">
-          <label className="text-xs text-slate-400 font-mono">Root Interface:</label>
-          <input
-            type="text"
-            value={rootName}
-            onChange={(e) => setRootName(e.target.value || 'DataModel')}
-            className="px-2.5 py-1 text-xs font-mono bg-slate-950 border border-white/10 rounded-md text-cyan-300 focus:outline-none focus:border-cyan-500"
-          />
+      {/* Privacy guarantee banner */}
+      <div className="flex flex-wrap items-center justify-between p-3 rounded-xl bg-slate-900/60 border border-white/5 text-xs font-mono">
+        <div className="flex items-center gap-2 text-emerald-400">
+          <ShieldCheck className="w-4 h-4" />
+          <span className="font-semibold">Processed 100% locally in your browser. Zero data leaves your device.</span>
         </div>
         <div className="flex items-center gap-2">
           <button
@@ -173,6 +205,40 @@ export function JsonToTypeSafe() {
           >
             <Play className="w-3 h-3" />
             <span>Prettify</span>
+          </button>
+        </div>
+      </div>
+
+      {/* Top Bar Controls */}
+      <div className="flex flex-wrap items-center justify-between gap-3 p-3 rounded-xl bg-slate-900/60 border border-white/5 text-xs font-mono">
+        <div className="flex items-center gap-2">
+          <label className="text-slate-400">Root Interface Name:</label>
+          <input
+            type="text"
+            value={rootName}
+            onChange={(e) => setRootName(e.target.value || 'DataModel')}
+            className="px-2.5 py-1 text-xs font-mono bg-slate-950 border border-white/10 rounded-md text-cyan-300 focus:outline-none focus:border-cyan-500"
+          />
+        </div>
+
+        {/* Share & Download Actions */}
+        <div className="flex items-center gap-2">
+          <button
+            onClick={handleShare}
+            className="flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-slate-800 hover:bg-slate-700 text-slate-200 border border-white/5 transition-all text-xs"
+            title="Creates a client-side URL link containing your sample. No data stored on any server."
+          >
+            {shared ? <Check className="w-3.5 h-3.5 text-emerald-400" /> : <Share2 className="w-3.5 h-3.5 text-cyan-400" />}
+            <span>{shared ? 'Private Link Copied!' : 'Share Result'}</span>
+          </button>
+
+          <button
+            onClick={handleDownload}
+            className="flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-slate-800 hover:bg-slate-700 text-slate-200 border border-white/5 transition-all text-xs"
+            title="Download as .ts file"
+          >
+            <Download className="w-3.5 h-3.5 text-indigo-400" />
+            <span>Download .ts</span>
           </button>
         </div>
       </div>
