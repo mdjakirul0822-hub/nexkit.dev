@@ -6,6 +6,9 @@ import { Navbar } from '@/components/layout/Navbar';
 import { Footer } from '@/components/layout/Footer';
 import { ToolIcon } from '@/components/ToolIcon';
 import { ProBoilerplateSection } from '@/components/ProBoilerplateSection';
+import { AiAgentCostPlanner } from '@/components/tools/AiAgentCostPlanner';
+import { ApiBreakingChecker } from '@/components/tools/ApiBreakingChecker';
+import { PrivacyDataExposureChecker } from '@/components/tools/PrivacyDataExposureChecker';
 import { MarkdownCleaner } from '@/components/tools/MarkdownCleaner';
 import { PiiRedactor } from '@/components/tools/PiiRedactor';
 import { Teleprompter } from '@/components/tools/Teleprompter';
@@ -65,6 +68,12 @@ export default async function ToolPage({
 
   const renderTool = () => {
     switch (tool.id) {
+      case 'ai-agent-cost-planner':
+        return <AiAgentCostPlanner />;
+      case 'api-breaking-checker':
+        return <ApiBreakingChecker />;
+      case 'privacy-data-exposure-checker':
+        return <PrivacyDataExposureChecker />;
       case 'markdown-cleaner':
         return <MarkdownCleaner />;
       case 'pii-redactor':

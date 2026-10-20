@@ -8,6 +8,7 @@ import { PipelineCanvas } from '@/components/PipelineCanvas';
 import { ToolsGrid } from '@/components/ToolsGrid';
 import { ActiveToolModal } from '@/components/ActiveToolModal';
 import { CommandPalette } from '@/components/CommandPalette';
+import { FeedbackModal } from '@/components/FeedbackModal';
 import { ProBoilerplateSection } from '@/components/ProBoilerplateSection';
 import { Footer } from '@/components/layout/Footer';
 import { TOOLS } from '@/data/tools';
@@ -73,6 +74,9 @@ export default function HomePage() {
         onClose={() => setIsCommandOpen(false)}
         onSelectTool={(tool) => setActiveTool(tool)}
       />
+
+      {/* Audience Feedback & Feature Request Floating Widget */}
+      <FeedbackModal />
     </div>
   );
 }

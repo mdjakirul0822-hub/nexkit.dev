@@ -4,6 +4,9 @@ import React, { useEffect } from 'react';
 import { X, Sparkles, Terminal, ArrowRight, ShieldCheck } from 'lucide-react';
 import { MicroTool } from '@/types';
 import { ToolIcon } from './ToolIcon';
+import { AiAgentCostPlanner } from './tools/AiAgentCostPlanner';
+import { ApiBreakingChecker } from './tools/ApiBreakingChecker';
+import { PrivacyDataExposureChecker } from './tools/PrivacyDataExposureChecker';
 import { MarkdownCleaner } from './tools/MarkdownCleaner';
 import { PiiRedactor } from './tools/PiiRedactor';
 import { Teleprompter } from './tools/Teleprompter';
@@ -37,6 +40,12 @@ export function ActiveToolModal({ tool, onClose }: ActiveToolModalProps) {
 
   const renderToolComponent = () => {
     switch (tool.id) {
+      case 'ai-agent-cost-planner':
+        return <AiAgentCostPlanner />;
+      case 'api-breaking-checker':
+        return <ApiBreakingChecker />;
+      case 'privacy-data-exposure-checker':
+        return <PrivacyDataExposureChecker />;
       case 'markdown-cleaner':
         return <MarkdownCleaner />;
       case 'pii-redactor':

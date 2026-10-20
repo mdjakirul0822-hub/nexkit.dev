@@ -16,6 +16,8 @@ import {
   Video,
   Calculator,
   TrendingUp,
+  GitCompare,
+  ShieldAlert,
 } from 'lucide-react';
 
 interface ToolIconProps {
@@ -25,6 +27,10 @@ interface ToolIconProps {
 
 export function ToolIcon({ name, className = 'w-5 h-5' }: ToolIconProps) {
   switch (name) {
+    case 'GitCompare':
+      return <GitCompare className={className} />;
+    case 'ShieldAlert':
+      return <ShieldAlert className={className} />;
     case 'FileText':
       return <FileText className={className} />;
     case 'EyeOff':

@@ -1,7 +1,45 @@
 import { MicroTool } from '@/types';
 
 export const TOOLS: MicroTool[] = [
-  // --- The 4 Core MVP Flagships ---
+  // --- The 3 New Advanced Developer & AI Tools (From Phase 3) ---
+  {
+    id: 'ai-agent-cost-planner',
+    name: 'AI Agent Workload & Cost Planner',
+    tagline: 'Model daily agent tool calls, input/output token volume, prompt caching, and multi-provider monthly expenses.',
+    category: 'ai-schemas',
+    badge: 'Phase 3 Power',
+    iconName: 'Bot',
+    keywords: ['ai', 'agent', 'cost', 'workload', 'planner', 'openai', 'claude', 'gemini', 'tokens', 'caching'],
+    description: 'Calculate comprehensive AI agent costs across OpenAI, Claude, Gemini, and DeepSeek. Factors in daily task runs, tool invocation loops, prompt cache savings, and retry margins.',
+    isPopular: true,
+    isNew: true,
+  },
+  {
+    id: 'api-breaking-checker',
+    name: 'API Breaking-Change Checker',
+    tagline: 'Deep recursive diff comparison between old and new API contracts to prevent breaking production client apps.',
+    category: 'web-devops',
+    badge: 'Contract Guard',
+    iconName: 'GitCompare',
+    keywords: ['api', 'breaking change', 'diff', 'openapi', 'json', 'schema', 'contract', 'versioning'],
+    description: 'Instantly identify breaking field removals, unexpected type modifications, and new required properties before shipping API updates to production iOS/Android/Web clients.',
+    isPopular: true,
+    isNew: true,
+  },
+  {
+    id: 'privacy-data-exposure-checker',
+    name: 'Privacy & Data Exposure Checker',
+    tagline: 'Detect exposed API secrets, PII, internal IP topology, and credentials with actionable remediation steps.',
+    category: 'security-code',
+    badge: 'Security Audit',
+    iconName: 'ShieldAlert',
+    keywords: ['privacy', 'exposure', 'security', 'leak', 'audit', 'gdpr', 'pii', 'secrets', 'remediation'],
+    description: 'Audit text, JSON dumps, and config files for compromised Stripe keys, database passwords, SSNs, and internal network IP disclosures with root-cause explanations and fix suggestions.',
+    isPopular: true,
+    isNew: true,
+  },
+
+  // --- Core MVP Tools ---
   {
     id: 'markdown-cleaner',
     name: 'LLM Markdown Cleaner',
@@ -12,7 +50,6 @@ export const TOOLS: MicroTool[] = [
     keywords: ['markdown', 'cleaner', 'llm', 'chatgpt', 'claude', 'format', 'html', 'strip', 'md'],
     description: 'Clean polluted AI markdown in seconds. Removes outer code blocks, strips messy HTML, standardizes bullet points, and formats table spacing.',
     isPopular: true,
-    isNew: true,
   },
   {
     id: 'pii-redactor',
@@ -24,7 +61,6 @@ export const TOOLS: MicroTool[] = [
     keywords: ['pii', 'redact', 'privacy', 'mask', 'email', 'phone', 'card', 'security', 'anonymize'],
     description: 'Protect sensitive user and company data. Automatically detect and redact emails, credit cards, SSNs, and secrets strictly inside your browser.',
     isPopular: true,
-    isNew: true,
   },
   {
     id: 'teleprompter',
@@ -36,7 +72,6 @@ export const TOOLS: MicroTool[] = [
     keywords: ['teleprompter', 'script', 'creator', 'video', 'youtube', 'mirror', 'scroll', 'presenter'],
     description: 'Professional browser-based teleprompter for founders pitching demos, YouTube creators, and webinar presenters with spacebar controls and glass prompter mirror mode.',
     isPopular: true,
-    isNew: true,
   },
   {
     id: 'saas-cost-calculator',
@@ -48,10 +83,9 @@ export const TOOLS: MicroTool[] = [
     keywords: ['saas', 'calculator', 'mrr', 'arr', 'pricing', 'burn', 'break even', 'cogs', 'stripe', 'profit'],
     description: 'Calculate real-time SaaS profitability by factoring in paying customers, plan pricing, AI API consumption rates, hosting overhead, and payment gateway fees.',
     isPopular: true,
-    isNew: true,
   },
 
-  // --- Additional High-Velocity Developer Utilities ---
+  // --- Developer & Schema Tools ---
   {
     id: 'json-to-typescript-zod',
     name: 'JSON ➔ TypeScript & Zod',
@@ -159,8 +193,8 @@ export const TOOLS: MicroTool[] = [
 
 export const CATEGORIES = [
   { id: 'all', label: 'All Micro-Tools', count: TOOLS.length },
-  { id: 'security-code', label: 'Privacy & Security', count: TOOLS.filter(t => t.category === 'security-code').length },
   { id: 'ai-schemas', label: 'AI & Schemas', count: TOOLS.filter(t => t.category === 'ai-schemas').length },
   { id: 'web-devops', label: 'SaaS & DevOps', count: TOOLS.filter(t => t.category === 'web-devops').length },
+  { id: 'security-code', label: 'Privacy & Security', count: TOOLS.filter(t => t.category === 'security-code').length },
   { id: 'css-design', label: 'Creator & UI Design', count: TOOLS.filter(t => t.category === 'css-design').length },
 ];
