@@ -45,10 +45,10 @@ export function AutonixFooter() {
               Product
             </h4>
             <ul className="space-y-2 text-xs">
-              <li><a href="#features" className="hover:text-black transition-colors">Features</a></li>
-              <li><a href="#command-center" className="hover:text-black transition-colors">Integrations</a></li>
+              <li><Link href="/#features" className="hover:text-black transition-colors">Features</Link></li>
+              <li><Link href="/#command-center" className="hover:text-black transition-colors">Integrations</Link></li>
               <li><Link href="/compare" className="hover:text-black transition-colors">Comparison Hub</Link></li>
-              <li><a href="#tools" className="hover:text-black transition-colors">26 Free Tools</a></li>
+              <li><Link href="/#tools" className="hover:text-black transition-colors">26 Free Tools</Link></li>
             </ul>
           </div>
 

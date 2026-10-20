@@ -2,9 +2,9 @@
 
 import React, { useState, useEffect } from 'react';
 import Link from 'next/link';
+import { useRouter } from 'next/navigation';
 import { AutonixNavbar } from '@/components/autonix/AutonixNavbar';
 import { AutonixFooter } from '@/components/autonix/AutonixFooter';
-import { ActiveToolModal } from '@/components/ActiveToolModal';
 import { CommandPalette } from '@/components/CommandPalette';
 import { TOOLS } from '@/data/tools';
 import { MicroTool, ToolCategory } from '@/types';
@@ -12,9 +12,9 @@ import { ToolIcon } from '@/components/ToolIcon';
 import { Search, ArrowRight, ExternalLink, ShieldCheck, Zap } from 'lucide-react';
 
 export default function ToolsCatalogPage() {
+  const router = useRouter();
   const [searchQuery, setSearchQuery] = useState('');
   const [selectedCategory, setSelectedCategory] = useState<ToolCategory>('all');
-  const [activeTool, setActiveTool] = useState<MicroTool | null>(null);
   const [isCommandOpen, setIsCommandOpen] = useState(false);
 
   useEffect(() => {
@@ -108,13 +108,13 @@ export default function ToolsCatalogPage() {
           </div>
         </div>
 
-        {/* Tools Grid */}
+        {/* Tools Grid - Direct Full Page Navigation */}
         <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-5 mb-16">
           {filteredTools.map((tool) => (
-            <div
+            <Link
               key={tool.id}
-              onClick={() => setActiveTool(tool)}
-              className="p-5 rounded-2xl bg-white border border-[#e5e4df] hover:border-slate-300 hover:shadow-lg hover:-translate-y-1 transition-all duration-300 cursor-pointer group flex flex-col justify-between shadow-xs"
+              href={`/tools/${tool.id}`}
+              className="p-5 rounded-2xl bg-white border border-[#e5e4df] hover:border-[#ff5722]/50 hover:shadow-lg hover:-translate-y-1 transition-all duration-300 cursor-pointer group flex flex-col justify-between shadow-xs"
             >
               <div>
                 <div className="flex items-center justify-between mb-3">
@@ -138,22 +138,17 @@ export default function ToolsCatalogPage() {
               </div>
 
               <div className="mt-5 pt-3 border-t border-slate-100 flex items-center justify-between text-xs">
-                <span className="text-[11px] font-mono text-slate-400 uppercase tracking-wider group-hover:text-[#ff5722] flex items-center gap-1 transition-colors">
-                  Launch
+                <span className="text-[11px] font-mono text-slate-500 uppercase tracking-wider group-hover:text-[#ff5722] flex items-center gap-1 transition-colors">
+                  Open tool
                   <ArrowRight className="w-3 h-3 group-hover:translate-x-0.5 transition-transform" />
                 </span>
 
-                <Link
-                  href={`/tools/${tool.id}`}
-                  onClick={(e) => e.stopPropagation()}
-                  className="inline-flex items-center gap-1 text-[11px] font-mono font-medium text-slate-400 hover:text-[#111827] px-2 py-0.5 rounded-full bg-slate-100 hover:bg-slate-200 transition-colors"
-                  title="Open dedicated full page"
-                >
+                <span className="inline-flex items-center gap-1 text-[11px] font-mono font-medium text-slate-400 group-hover:text-[#ff5722] transition-colors">
                   <span>Full page</span>
-                  <ExternalLink className="w-3 h-3 text-slate-400" />
-                </Link>
+                  <ExternalLink className="w-3 h-3 text-slate-400 group-hover:text-[#ff5722]" />
+                </span>
               </div>
-            </div>
+            </Link>
           ))}
         </div>
 
@@ -190,17 +185,14 @@ export default function ToolsCatalogPage() {
 
       <AutonixFooter />
 
-      {/* Interactive Tool Modal */}
-      <ActiveToolModal
-        tool={activeTool}
-        onClose={() => setActiveTool(null)}
-      />
-
       {/* Command Palette */}
       <CommandPalette
         isOpen={isCommandOpen}
         onClose={() => setIsCommandOpen(false)}
-        onSelectTool={(tool) => setActiveTool(tool)}
+        onSelectTool={(tool) => {
+          setIsCommandOpen(false);
+          router.push(`/tools/${tool.id}`);
+        }}
       />
     </div>
   );

@@ -8,7 +8,7 @@ import { MicroTool, ToolCategory } from '@/types';
 import { ToolIcon } from '@/components/ToolIcon';
 
 interface AutonixToolsGridProps {
-  onSelectTool: (tool: MicroTool) => void;
+  onSelectTool?: (tool: MicroTool) => void;
   onOpenCommand?: () => void;
 }
 
@@ -88,13 +88,13 @@ export function AutonixToolsGrid({ onSelectTool, onOpenCommand }: AutonixToolsGr
           </div>
         </div>
 
-        {/* Tools Grid: Crisp White Cards on Porcelain */}
+        {/* Tools Grid: Crisp White Cards on Porcelain - Direct Full Page Navigation */}
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-5">
           {filteredTools.map((tool) => (
-            <div
+            <Link
               key={tool.id}
-              onClick={() => onSelectTool(tool)}
-              className="bg-white border border-[#e5e4df] rounded-2xl p-5 flex flex-col justify-between cursor-pointer group text-left shadow-[0_4px_20px_-2px_rgba(0,0,0,0.03)] hover:shadow-lg hover:-translate-y-1 transition-all"
+              href={`/tools/${tool.id}`}
+              className="bg-white border border-[#e5e4df] rounded-2xl p-5 flex flex-col justify-between cursor-pointer group text-left shadow-[0_4px_20px_-2px_rgba(0,0,0,0.03)] hover:shadow-lg hover:-translate-y-1 hover:border-[#ff5722]/50 transition-all"
             >
               <div className="space-y-3">
                 <div className="flex items-center justify-between">
@@ -119,22 +119,17 @@ export function AutonixToolsGrid({ onSelectTool, onOpenCommand }: AutonixToolsGr
               </div>
 
               <div className="pt-4 mt-4 border-t border-slate-100 flex items-center justify-between text-xs font-semibold">
-                <span className="text-[11px] font-mono text-slate-400 uppercase tracking-wider group-hover:text-[#ff5722] flex items-center gap-1 transition-colors">
-                  Launch tool
+                <span className="text-[11px] font-mono text-slate-500 uppercase tracking-wider group-hover:text-[#ff5722] flex items-center gap-1.5 transition-colors">
+                  Open tool
                   <ArrowRight className="w-3.5 h-3.5 group-hover:translate-x-1 transition-transform" />
                 </span>
 
-                <Link
-                  href={`/tools/${tool.id}`}
-                  onClick={(e) => e.stopPropagation()}
-                  className="inline-flex items-center gap-1 text-[11px] font-mono font-medium text-slate-400 hover:text-[#111827] px-2 py-0.5 rounded-full bg-slate-100 hover:bg-slate-200 transition-colors"
-                  title="Open dedicated full page"
-                >
+                <span className="inline-flex items-center gap-1 text-[11px] font-mono font-medium text-slate-400 group-hover:text-[#ff5722] transition-colors">
                   <span>Full page</span>
-                  <ExternalLink className="w-3 h-3 text-slate-400" />
-                </Link>
+                  <ExternalLink className="w-3 h-3 text-slate-400 group-hover:text-[#ff5722]" />
+                </span>
               </div>
-            </div>
+            </Link>
           ))}
         </div>
 

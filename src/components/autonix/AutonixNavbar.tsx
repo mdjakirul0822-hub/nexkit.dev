@@ -59,10 +59,10 @@ export function AutonixNavbar({ onOpenCommand }: AutonixNavbarProps) {
         {/* Right Action Buttons */}
         <div className="flex items-center gap-3">
           {/* Quick Search */}
-          {onOpenCommand && (
+          {onOpenCommand ? (
             <button
               onClick={onOpenCommand}
-              className="hidden sm:flex items-center gap-2 px-3 py-1.5 rounded-full bg-white border border-[#e5e4df] text-xs text-slate-500 hover:text-slate-900 hover:border-slate-300 transition-all shadow-sm"
+              className="hidden sm:flex items-center gap-2 px-3 py-1.5 rounded-full bg-white border border-[#e5e4df] text-xs text-slate-500 hover:text-slate-900 hover:border-slate-300 transition-all shadow-sm cursor-pointer"
               title="Search tools (⌘K)"
             >
               <Search className="w-3.5 h-3.5 text-slate-400" />
@@ -71,6 +71,15 @@ export function AutonixNavbar({ onOpenCommand }: AutonixNavbarProps) {
                 ⌘K
               </kbd>
             </button>
+          ) : (
+            <Link
+              href="/tools"
+              className="hidden sm:flex items-center gap-2 px-3 py-1.5 rounded-full bg-white border border-[#e5e4df] text-xs text-slate-500 hover:text-slate-900 hover:border-slate-300 transition-all shadow-sm"
+              title="Browse & search 26 tools"
+            >
+              <Search className="w-3.5 h-3.5 text-slate-400" />
+              <span>Search 26+ tools...</span>
+            </Link>
           )}
 
           <Link

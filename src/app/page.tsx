@@ -1,6 +1,7 @@
 "use client";
 
 import React, { useState, useEffect } from 'react';
+import { useRouter } from 'next/navigation';
 import { AutonixNavbar } from '@/components/autonix/AutonixNavbar';
 import { AutonixHero } from '@/components/autonix/AutonixHero';
 import { AutonixFeatures } from '@/components/autonix/AutonixFeatures';
@@ -9,14 +10,13 @@ import { AutonixToolsGrid } from '@/components/autonix/AutonixToolsGrid';
 import { NexvoroStudioBanner } from '@/components/autonix/NexvoroStudioBanner';
 import { AutonixSplitCta } from '@/components/autonix/AutonixSplitCta';
 import { AutonixFooter } from '@/components/autonix/AutonixFooter';
-import { ActiveToolModal } from '@/components/ActiveToolModal';
 import { CommandPalette } from '@/components/CommandPalette';
 import { FeedbackModal } from '@/components/FeedbackModal';
 import { TOOLS } from '@/data/tools';
 import { MicroTool } from '@/types';
 
 export default function HomePage() {
-  const [activeTool, setActiveTool] = useState<MicroTool | null>(null);
+  const router = useRouter();
   const [isCommandOpen, setIsCommandOpen] = useState(false);
 
   useEffect(() => {
@@ -58,9 +58,8 @@ export default function HomePage() {
         {/* 4. Command Center: "A Command Center for Your AI Workforce" */}
         <AutonixCommandCenter />
 
-        {/* 5. NexKit 26 Interactive Micro-Tools Suite on Light Porcelain */}
+        {/* 5. NexKit 26 Interactive Micro-Tools Suite on Light Porcelain - Direct Full Page Navigation */}
         <AutonixToolsGrid
-          onSelectTool={(tool) => setActiveTool(tool)}
           onOpenCommand={() => setIsCommandOpen(true)}
         />
 
@@ -74,17 +73,14 @@ export default function HomePage() {
       {/* 8. Autonix Light Porcelain Footer */}
       <AutonixFooter />
 
-      {/* Interactive Tool Execution Modal */}
-      <ActiveToolModal
-        tool={activeTool}
-        onClose={() => setActiveTool(null)}
-      />
-
-      {/* Command Palette (⌘K) */}
+      {/* Command Palette (⌘K) - Direct Full Page Navigation */}
       <CommandPalette
         isOpen={isCommandOpen}
         onClose={() => setIsCommandOpen(false)}
-        onSelectTool={(tool) => setActiveTool(tool)}
+        onSelectTool={(tool) => {
+          setIsCommandOpen(false);
+          router.push(`/tools/${tool.id}`);
+        }}
       />
 
       {/* Floating Audience Feedback & Feature Request Widget */}
