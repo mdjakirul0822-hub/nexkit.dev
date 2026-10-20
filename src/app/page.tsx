@@ -9,6 +9,7 @@ import { ToolsGrid } from '@/components/ToolsGrid';
 import { ActiveToolModal } from '@/components/ActiveToolModal';
 import { CommandPalette } from '@/components/CommandPalette';
 import { FeedbackModal } from '@/components/FeedbackModal';
+import { ThemeShowcaseBar } from '@/components/ThemeShowcaseBar';
 import { ProBoilerplateSection } from '@/components/ProBoilerplateSection';
 import { Footer } from '@/components/layout/Footer';
 import { TOOLS } from '@/data/tools';
@@ -29,12 +30,12 @@ export default function HomePage() {
       />
 
       <main>
-        {/* Hero Section */}
+        {/* Hero Section matching exact reference */}
         <Hero
           searchQuery={searchQuery}
           onSearchChange={setSearchQuery}
           selectedCategory={selectedCategory}
-          onSelectCategory={setSelectedCategory}
+          onSelectCategory={(cat) => setSelectedCategory(cat as ToolCategory)}
           onOpenCommand={() => setIsCommandOpen(true)}
         />
 
@@ -51,6 +52,9 @@ export default function HomePage() {
           searchQuery={searchQuery}
           onSelectTool={(tool) => setActiveTool(tool)}
         />
+
+        {/* 3 Color Themes Selector Bar matching reference image */}
+        <ThemeShowcaseBar />
 
         {/* Flagship Monetization Section: NexKit Pro Boilerplate */}
         <ProBoilerplateSection />

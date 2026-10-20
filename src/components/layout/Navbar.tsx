@@ -2,6 +2,7 @@
 
 import React from 'react';
 import { Terminal, Sparkles, Command, ShieldCheck, Zap } from 'lucide-react';
+import { ThemeSwitcher } from '@/components/ThemeSwitcher';
 
 interface NavbarProps {
   onOpenCommand?: () => void;
@@ -14,16 +15,16 @@ export function Navbar({ onOpenCommand }: NavbarProps) {
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between gap-4">
         {/* Brand */}
         <a href="/" className="flex items-center gap-2.5 group">
-          <div className="w-9 h-9 rounded-xl bg-gradient-to-br from-cyan-500 via-indigo-500 to-violet-600 p-[1px] shadow-lg shadow-cyan-500/25 group-hover:shadow-cyan-500/50 transition-all duration-300">
+          <div className="w-9 h-9 rounded-xl theme-btn-gradient p-[1px] shadow-lg group-hover:scale-105 transition-all duration-300">
             <div className="w-full h-full bg-[#090b12]/90 rounded-[11px] flex items-center justify-center backdrop-blur-md">
-              <Zap className="w-4 h-4 text-cyan-400 group-hover:scale-110 transition-transform" />
+              <span className="font-extrabold text-sm theme-accent-text">N</span>
             </div>
           </div>
           <div className="flex items-baseline gap-1.5">
-            <span className="font-bold text-lg tracking-tight text-white group-hover:text-cyan-300 transition-colors">
+            <span className="font-bold text-lg tracking-tight text-white transition-colors">
               NexKit
             </span>
-            <span className="text-[11px] font-mono px-1.5 py-0.5 rounded-md bg-cyan-950/40 text-cyan-400 border border-cyan-800/50 backdrop-blur-md">
+            <span className="text-[11px] font-mono px-1.5 py-0.5 rounded-md bg-white/[0.05] theme-accent-text border theme-accent-border backdrop-blur-md">
               .dev
             </span>
           </div>
@@ -31,36 +32,40 @@ export function Navbar({ onOpenCommand }: NavbarProps) {
 
         {/* Center Quick Navigation */}
         <nav className="hidden md:flex items-center gap-6 text-xs font-medium text-slate-300">
-          <a href="#pipeline" className="hover:text-cyan-400 transition-colors flex items-center gap-1.5">
-            <Sparkles className="w-3.5 h-3.5 text-cyan-400" />
+          <a href="/" className="hover:text-white transition-colors">
+            Home
+          </a>
+          <a href="#tools" className="hover:text-white transition-colors">
+            Tools
+          </a>
+          <a href="#categories" className="hover:text-white transition-colors">
+            Categories
+          </a>
+          <a href="#pipeline" className="hover:text-white transition-colors flex items-center gap-1.5">
+            <Sparkles className="w-3.5 h-3.5 theme-accent-text" />
             NexPipeline
           </a>
-          <a href="#tools" className="hover:text-cyan-400 transition-colors">
-            All Micro-Tools
-          </a>
-          <a href="#pro-starter" className="hover:text-violet-400 transition-colors flex items-center gap-1.5">
+          <a href="#pro-starter" className="hover:text-white transition-colors flex items-center gap-1.5">
             <span className="relative flex h-2 w-2">
-              <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-violet-400 opacity-75"></span>
-              <span className="relative inline-flex rounded-full h-2 w-2 bg-violet-500"></span>
+              <span className="animate-ping absolute inline-flex h-full w-full rounded-full theme-accent-bg opacity-75"></span>
+              <span className="relative inline-flex rounded-full h-2 w-2 theme-accent-bg"></span>
             </span>
-            Next.js Boilerplate
-          </a>
-          <a href="#privacy" className="hover:text-emerald-400 transition-colors flex items-center gap-1">
-            <ShieldCheck className="w-3.5 h-3.5 text-emerald-400" />
-            Zero-Server Privacy
+            Pro Kit
           </a>
         </nav>
 
-        {/* Right Action buttons */}
-        <div className="flex items-center gap-3">
+        {/* Right Action buttons: Search, Theme Switcher, CTA */}
+        <div className="flex items-center gap-2.5">
+          {/* Theme Switcher Toggle (Teal / Purple / Amber) */}
+          <ThemeSwitcher />
+
           {/* Command trigger */}
           <button
             onClick={onOpenCommand}
-            className="flex items-center gap-2 px-3 py-1.5 rounded-xl bg-white/[0.04] hover:bg-white/[0.08] border border-white/10 hover:border-cyan-500/40 text-xs text-slate-300 hover:text-white transition-all shadow-sm backdrop-blur-md"
+            className="hidden sm:flex items-center gap-2 px-3 py-1.5 rounded-xl bg-white/[0.04] hover:bg-white/[0.08] border border-white/10 text-xs text-slate-300 hover:text-white transition-all shadow-sm backdrop-blur-md"
           >
-            <Command className="w-3.5 h-3.5 text-cyan-400" />
-            <span className="hidden sm:inline">Search tools</span>
-            <kbd className="hidden sm:inline-block px-1.5 py-0.5 text-[10px] font-mono bg-black/40 text-slate-400 rounded border border-white/10">
+            <Command className="w-3.5 h-3.5 theme-accent-text" />
+            <kbd className="px-1.5 py-0.5 text-[10px] font-mono bg-black/40 text-slate-400 rounded border border-white/10">
               ⌘K
             </kbd>
           </button>
@@ -68,10 +73,11 @@ export function Navbar({ onOpenCommand }: NavbarProps) {
           {/* CTA Boilerplate */}
           <a
             href="#pro-starter"
-            className="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-xl text-xs font-semibold bg-gradient-to-r from-cyan-500 to-indigo-600 hover:from-cyan-400 hover:to-indigo-500 text-white shadow-lg shadow-cyan-500/25 hover:shadow-cyan-500/40 transition-all hover:scale-[1.02] active:scale-[0.98]"
+            className="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-xl text-xs font-semibold theme-btn-gradient text-white shadow-lg transition-all hover:scale-[1.02] active:scale-[0.98]"
           >
             <Terminal className="w-3.5 h-3.5" />
-            <span>Get Pro Kit</span>
+            <span className="hidden sm:inline">Get Started</span>
+            <span className="sm:hidden">Pro</span>
           </a>
         </div>
       </div>

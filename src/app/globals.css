@@ -3,14 +3,50 @@
 :root {
   --background: transparent;
   --foreground: #f1f5f9;
+
+  /* Default Teal Theme */
+  --accent-primary: #06b6d4;
+  --accent-secondary: #10b981;
+  --accent-glow: rgba(6, 182, 212, 0.25);
+  --accent-border: rgba(6, 182, 212, 0.4);
+  --accent-bg-subtle: rgba(6, 182, 212, 0.12);
+  --bg-gradient-orb1: rgba(6, 182, 212, 0.2);
+  --bg-gradient-orb2: rgba(16, 185, 129, 0.15);
+  --btn-gradient-from: #06b6d4;
+  --btn-gradient-to: #0d9488;
+}
+
+[data-theme="purple"] {
+  --accent-primary: #a855f7;
+  --accent-secondary: #6366f1;
+  --accent-glow: rgba(168, 85, 247, 0.25);
+  --accent-border: rgba(168, 85, 247, 0.4);
+  --accent-bg-subtle: rgba(168, 85, 247, 0.12);
+  --bg-gradient-orb1: rgba(168, 85, 247, 0.22);
+  --bg-gradient-orb2: rgba(99, 102, 241, 0.16);
+  --btn-gradient-from: #a855f7;
+  --btn-gradient-to: #6366f1;
+}
+
+[data-theme="amber"] {
+  --accent-primary: #f59e0b;
+  --accent-secondary: #ea580c;
+  --accent-glow: rgba(245, 158, 11, 0.25);
+  --accent-border: rgba(245, 158, 11, 0.4);
+  --accent-bg-subtle: rgba(245, 158, 11, 0.12);
+  --bg-gradient-orb1: rgba(245, 158, 11, 0.22);
+  --bg-gradient-orb2: rgba(234, 88, 12, 0.16);
+  --btn-gradient-from: #f59e0b;
+  --btn-gradient-to: #d97706;
 }
 
 body {
-  background-color: #05070c;
+  background-color: #04060a;
   color: #f1f5f9;
   font-family: system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, sans-serif;
   overflow-x: hidden;
   min-height: 100vh;
+  transition: background-color 0.4s ease, color 0.4s ease;
 }
 
 /* Custom scrollbars */
@@ -33,39 +69,39 @@ body {
 /* Cyber mesh grid */
 .cyber-grid {
   background-image: 
-    linear-gradient(to right, rgba(255, 255, 255, 0.04) 1px, transparent 1px),
-    linear-gradient(to bottom, rgba(255, 255, 255, 0.04) 1px, transparent 1px);
+    linear-gradient(to right, rgba(255, 255, 255, 0.035) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(255, 255, 255, 0.035) 1px, transparent 1px);
   background-size: 40px 40px;
 }
 
 /* Ultra-Transparent Frosted Obsidian Glass System */
 .glass-panel {
-  background: rgba(10, 14, 24, 0.45);
+  background: rgba(10, 14, 24, 0.42);
   backdrop-filter: blur(24px) saturate(190%);
   -webkit-backdrop-filter: blur(24px) saturate(190%);
-  border: 1px solid rgba(255, 255, 255, 0.1);
-  box-shadow: 0 8px 32px 0 rgba(0, 0, 0, 0.37), inset 0 1px 1px 0 rgba(255, 255, 255, 0.12);
+  border: 1px solid rgba(255, 255, 255, 0.09);
+  box-shadow: 0 8px 32px 0 rgba(0, 0, 0, 0.37), inset 0 1px 1px 0 rgba(255, 255, 255, 0.1);
 }
 
 .glass-panel:hover {
-  background: rgba(14, 20, 36, 0.55);
-  border-color: rgba(6, 182, 212, 0.35);
-  box-shadow: 0 12px 40px 0 rgba(6, 182, 212, 0.12), inset 0 1px 2px 0 rgba(255, 255, 255, 0.18);
+  background: rgba(14, 20, 36, 0.52);
+  border-color: var(--accent-border);
+  box-shadow: 0 12px 40px 0 var(--accent-glow), inset 0 1px 2px 0 rgba(255, 255, 255, 0.15);
 }
 
 .glass-card {
-  background: rgba(10, 14, 26, 0.42);
+  background: rgba(10, 14, 26, 0.4);
   backdrop-filter: blur(20px) saturate(180%);
   -webkit-backdrop-filter: blur(20px) saturate(180%);
-  border: 1px solid rgba(255, 255, 255, 0.09);
-  box-shadow: 0 8px 30px 0 rgba(0, 0, 0, 0.3), inset 0 1px 1px 0 rgba(255, 255, 255, 0.1);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  box-shadow: 0 8px 30px 0 rgba(0, 0, 0, 0.3), inset 0 1px 1px 0 rgba(255, 255, 255, 0.08);
   transition: all 0.3s cubic-bezier(0.16, 1, 0.3, 1);
 }
 
 .glass-card:hover {
   background: rgba(14, 22, 40, 0.55);
-  border-color: rgba(6, 182, 212, 0.45);
-  box-shadow: 0 16px 45px -10px rgba(6, 182, 212, 0.2), inset 0 1px 2px 0 rgba(255, 255, 255, 0.2);
+  border-color: var(--accent-border);
+  box-shadow: 0 16px 45px -10px var(--accent-glow), inset 0 1px 2px 0 rgba(255, 255, 255, 0.15);
   transform: translateY(-2px);
 }
 
@@ -78,8 +114,8 @@ body {
 
 .glass-input:focus {
   background: rgba(8, 12, 22, 0.7);
-  border-color: rgba(6, 182, 212, 0.5);
-  box-shadow: 0 0 15px rgba(6, 182, 212, 0.2);
+  border-color: var(--accent-primary);
+  box-shadow: 0 0 18px var(--accent-glow);
 }
 
 .glass-nav {
@@ -90,12 +126,20 @@ body {
   box-shadow: 0 4px 30px rgba(0, 0, 0, 0.2);
 }
 
-.glass-modal {
-  background: rgba(8, 11, 20, 0.65);
-  backdrop-filter: blur(36px) saturate(210%);
-  -webkit-backdrop-filter: blur(36px) saturate(210%);
-  border: 1px solid rgba(255, 255, 255, 0.14);
-  box-shadow: 0 24px 60px -10px rgba(0, 0, 0, 0.6), inset 0 1px 2px 0 rgba(255, 255, 255, 0.15);
+.theme-accent-text {
+  color: var(--accent-primary);
+}
+
+.theme-accent-bg {
+  background-color: var(--accent-primary);
+}
+
+.theme-accent-border {
+  border-color: var(--accent-border);
+}
+
+.theme-btn-gradient {
+  background: linear-gradient(135deg, var(--btn-gradient-from), var(--btn-gradient-to));
 }
 
 /* Code typography */
