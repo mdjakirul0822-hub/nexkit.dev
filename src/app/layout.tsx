@@ -1,5 +1,6 @@
 import type { Metadata, Viewport } from "next";
 import { Geist, Geist_Mono } from "next/font/google";
+import { Analytics } from "@vercel/analytics/next";
 import { ThemeProvider } from "@/context/ThemeContext";
 import { AnimatedBackground } from "@/components/AnimatedBackground";
 import "./globals.css";
@@ -150,6 +151,9 @@ export default function RootLayout({
           <div className="relative z-10">
             {children}
           </div>
+
+          {/* Vercel Web Analytics */}
+          <Analytics />
         </ThemeProvider>
       </body>
     </html>
