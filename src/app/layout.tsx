@@ -4,20 +4,25 @@ import { Analytics } from "@vercel/analytics/next";
 import { SpeedInsights } from "@vercel/speed-insights/next";
 import { ThemeProvider } from "@/context/ThemeContext";
 import { AnimatedBackground } from "@/components/AnimatedBackground";
+import { PwaRegistrar } from "@/components/PwaRegistrar";
 import "./globals.css";
 
 const geistSans = Geist({
   variable: "--font-geist-sans",
   subsets: ["latin"],
+  display: "swap",
 });
 
 const geistMono = Geist_Mono({
   variable: "--font-geist-mono",
   subsets: ["latin"],
+  display: "swap",
 });
 
 export const metadata: Metadata = {
   metadataBase: new URL("https://nexkit.dev"),
+  applicationName: "NexKit",
+  manifest: "/manifest.webmanifest",
   title: {
     default: "NexKit — 26+ Autonomous Developer Tools & AI Workflows | 100% Free & Client-Side",
     template: "%s | NexKit.dev",
@@ -43,6 +48,19 @@ export const metadata: Metadata = {
   authors: [{ name: "NexKit Engineering", url: "https://nexkit.dev" }],
   creator: "Nexvoro Studio",
   publisher: "NexKit",
+  icons: {
+    icon: [
+      { url: "/favicon.ico", sizes: "any" },
+      { url: "/icons/icon-192.png", sizes: "192x192", type: "image/png" },
+      { url: "/icons/icon-512.png", sizes: "512x512", type: "image/png" },
+    ],
+    apple: [{ url: "/icons/apple-touch-icon.png", sizes: "180x180", type: "image/png" }],
+  },
+  appleWebApp: {
+    capable: true,
+    statusBarStyle: "default",
+    title: "NexKit",
+  },
   alternates: {
     canonical: "https://nexkit.dev",
   },
@@ -59,7 +77,8 @@ export const metadata: Metadata = {
   },
   openGraph: {
     title: "NexKit — 26+ Autonomous Developer Tools & AI Workflows",
-    description: "100% private in-browser micro-tools, AI cascade routers, and typesafe generators. Free forever with zero telemetry.",
+    description:
+      "100% private in-browser micro-tools, AI cascade routers, and typesafe generators. Free forever with zero telemetry.",
     url: "https://nexkit.dev",
     siteName: "NexKit",
     locale: "en_US",
@@ -68,12 +87,18 @@ export const metadata: Metadata = {
   twitter: {
     card: "summary_large_image",
     title: "NexKit — 100% Client-Side Developer Workstation",
-    description: "Fast, secure, 100% browser-local developer utilities with zero server telemetry.",
+    description:
+      "Fast, secure, 100% browser-local developer utilities with zero server telemetry.",
   },
 };
 
 export const viewport: Viewport = {
-  themeColor: "#f4f3f0",
+  themeColor: [
+    { media: "(prefers-color-scheme: light)", color: "#f4f3f0" },
+    { media: "(prefers-color-scheme: dark)", color: "#111827" },
+  ],
+  width: "device-width",
+  initialScale: 1,
 };
 
 export default function RootLayout({
@@ -89,10 +114,10 @@ export default function RootLayout({
         "@id": "https://nexkit.dev/#organization",
         name: "NexKit",
         url: "https://nexkit.dev",
-        logo: "https://nexkit.dev/assets/3d/ai-robot.png",
+        logo: "https://nexkit.dev/icons/icon-512.png",
         sameAs: [
           "https://nexvoro.tech",
-          "https://github.com",
+          "https://github.com/mdjakirul0822-hub/nexkit.dev",
           "https://x.com",
         ],
         parentOrganization: {
@@ -144,19 +169,22 @@ export default function RootLayout({
         />
       </head>
       <body className="min-h-screen text-[#111827] antialiased bg-[#f4f3f0] relative">
+        <a
+          href="#main-content"
+          className="sr-only focus:not-sr-only focus:fixed focus:top-3 focus:left-3 focus:z-[100] focus:px-4 focus:py-2 focus:rounded-full focus:bg-[#111827] focus:text-white focus:text-xs focus:font-bold focus:shadow-lg"
+        >
+          Skip to main content
+        </a>
+
         <ThemeProvider>
-          {/* Subtle Ambient Background */}
           <AnimatedBackground />
 
-          {/* App Content */}
           <div className="relative z-10">
             {children}
           </div>
 
-          {/* Vercel Web Analytics */}
+          <PwaRegistrar />
           <Analytics />
-
-          {/* Vercel Speed Insights */}
           <SpeedInsights />
         </ThemeProvider>
       </body>

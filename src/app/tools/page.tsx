@@ -3,7 +3,7 @@ import type { Metadata } from 'next';
 import ToolsCatalogClient from './ToolsCatalogClient';
 
 export const metadata: Metadata = {
-  title: 'All 26 Developer Micro-Tools & AI Workflows | NexKit.dev',
+  title: 'All 26 Developer Micro-Tools & AI Workflows',
   description:
     'Explore the complete directory of 26+ client-side developer utilities, multi-AI playgrounds, token estimators, schema converters, and security checkers.',
   alternates: {
@@ -13,6 +13,12 @@ export const metadata: Metadata = {
     title: 'All 26 Developer Micro-Tools — NexKit.dev',
     description: '100% private in-browser micro-tools, AI routers, and typesafe converters.',
     url: 'https://nexkit.dev/tools',
+    siteName: 'NexKit',
+  },
+  twitter: {
+    card: 'summary_large_image',
+    title: 'All 26 Developer Micro-Tools — NexKit.dev',
+    description: '100% private in-browser micro-tools, AI routers, and typesafe converters.',
   },
 };
 

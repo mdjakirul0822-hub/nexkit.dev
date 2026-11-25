@@ -12,8 +12,6 @@ import { AutonixSplitCta } from '@/components/autonix/AutonixSplitCta';
 import { AutonixFooter } from '@/components/autonix/AutonixFooter';
 import { CommandPalette } from '@/components/CommandPalette';
 import { FeedbackModal } from '@/components/FeedbackModal';
-import { TOOLS } from '@/data/tools';
-import { MicroTool } from '@/types';
 
 export default function HomePage() {
   const router = useRouter();
@@ -32,13 +30,9 @@ export default function HomePage() {
 
   return (
     <div className="min-h-screen bg-[#f4f3f0] text-[#111827] selection:bg-[#ff5722]/20 selection:text-[#ff5722]">
-      {/* 1. Autonix Light Porcelain Navbar matching video */}
-      <AutonixNavbar
-        onOpenCommand={() => setIsCommandOpen(true)}
-      />
+      <AutonixNavbar onOpenCommand={() => setIsCommandOpen(true)} />
 
-      <main>
-        {/* 2. Autonix Hero Section: Orange Badge, Dark Title, Center 3D Agent, Floating Cards, Logos */}
+      <main id="main-content">
         <AutonixHero
           onOpenCommand={() => setIsCommandOpen(true)}
           onExploreTools={() => {
@@ -47,7 +41,6 @@ export default function HomePage() {
           }}
         />
 
-        {/* 3. Bento Features: "More Than Chat. Real Work Gets Done." */}
         <AutonixFeatures
           onSelectFeature={() => {
             const el = document.getElementById('tools');
@@ -55,25 +48,17 @@ export default function HomePage() {
           }}
         />
 
-        {/* 4. Command Center: "A Command Center for Your AI Workforce" */}
         <AutonixCommandCenter />
 
-        {/* 5. NexKit 26 Interactive Micro-Tools Suite on Light Porcelain - Direct Full Page Navigation */}
-        <AutonixToolsGrid
-          onOpenCommand={() => setIsCommandOpen(true)}
-        />
+        <AutonixToolsGrid onOpenCommand={() => setIsCommandOpen(true)} />
 
-        {/* 5.5. Nexvoro Studio Agency Services Showcase Banner */}
         <NexvoroStudioBanner />
 
-        {/* 6. Iconic Split Screen CTA: Obsidian Dark Left + Twilight Mountain Live Chat Right */}
         <AutonixSplitCta />
       </main>
 
-      {/* 8. Autonix Light Porcelain Footer */}
       <AutonixFooter />
 
-      {/* Command Palette (⌘K) - Direct Full Page Navigation */}
       <CommandPalette
         isOpen={isCommandOpen}
         onClose={() => setIsCommandOpen(false)}
@@ -83,7 +68,6 @@ export default function HomePage() {
         }}
       />
 
-      {/* Floating Audience Feedback & Feature Request Widget */}
       <FeedbackModal />
     </div>
   );

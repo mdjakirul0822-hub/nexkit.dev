@@ -8,7 +8,7 @@ import { BLOG_POSTS } from '@/data/blog';
 import { ArrowRight, Clock, Sparkles, ArrowLeft } from 'lucide-react';
 
 export const metadata: Metadata = {
-  title: 'Blog — NexKit Engineering & Developer Insights',
+  title: 'Engineering Blog & Developer Insights',
   description:
     'Technical articles, privacy architecture deep dives, AI agent cost modeling, and modern web development workflows from the NexKit team.',
   alternates: {
@@ -60,7 +60,7 @@ export default function BlogIndexPage() {
       />
       <AutonixNavbar />
 
-      <main className="max-w-[1360px] mx-auto px-4 sm:px-6 lg:px-8 py-10 sm:py-14 space-y-12">
+      <main id="main-content" className="max-w-[1360px] mx-auto px-4 sm:px-6 lg:px-8 py-10 sm:py-14 space-y-12">
         {/* Breadcrumb */}
         <div className="flex items-center justify-between">
           <Link

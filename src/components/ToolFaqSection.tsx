@@ -1,7 +1,7 @@
 "use client";
 
 import React, { useState } from 'react';
-import { ChevronDown, HelpCircle, ShieldCheck } from 'lucide-react';
+import { ChevronDown, HelpCircle } from 'lucide-react';
 import { MicroTool } from '@/types';
 
 interface ToolFaqSectionProps {
@@ -22,43 +22,53 @@ export function ToolFaqSection({ tool }: ToolFaqSectionProps) {
     },
     {
       q: `How fast is this tool compared to traditional cloud tools?`,
-      a: `Because execution is 100% client-side, response latency is typically under 10 milliseconds. You do not wait on server roundtrips or queue processing.`,
+      a: `Because execution is 100% client-side, response latency is typically under 10 milliseconds. You do not wait on server roundtrips or queue processing, and visited tools continue working offline.`,
     },
     {
-      q: `How do I share the results with a colleague safely?`,
-      a: `You can use the 'Share Result' button to create a client-side URL hash link. The parameters are encoded in the URL hash fragment (#) which is never transmitted over the network to any web server.`,
+      q: `Is ${tool.name} completely free without an account?`,
+      a: `Yes. Every tool on NexKit is 100% free forever with zero login walls, zero credit cards, and zero artificial rate limits.`,
     },
   ];
 
   return (
-    <section className="mt-12 rounded-3xl border border-[#e5e4df] bg-white p-6 sm:p-8 shadow-xs">
+    <section aria-labelledby="tool-faq-heading" className="mt-12 rounded-3xl border border-[#e5e4df] bg-white p-6 sm:p-8 shadow-xs">
       <div className="flex items-center gap-2 mb-6 text-[#111827]">
-        <HelpCircle className="w-5 h-5 text-[#ff5722]" />
-        <h3 className="text-lg font-bold">Frequently Asked Questions</h3>
+        <HelpCircle className="w-5 h-5 text-[#ff5722]" aria-hidden="true" />
+        <h2 id="tool-faq-heading" className="text-lg font-bold">
+          Frequently Asked Questions
+        </h2>
       </div>
 
       <div className="space-y-3">
         {faqs.map((faq, idx) => {
           const isOpen = openIdx === idx;
+          const panelId = `faq-panel-${idx}`;
           return (
             <div
               key={idx}
               className="rounded-2xl border border-[#e5e4df] bg-[#faf9f6] overflow-hidden transition-all"
             >
               <button
+                type="button"
+                aria-expanded={isOpen}
+                aria-controls={panelId}
                 onClick={() => setOpenIdx(isOpen ? null : idx)}
-                className="w-full p-4 text-left flex items-center justify-between gap-4 text-xs sm:text-sm font-semibold text-[#111827] hover:text-[#ff5722] transition-colors"
+                className="w-full p-4 text-left flex items-center justify-between gap-4 text-xs sm:text-sm font-semibold text-[#111827] hover:text-[#c2410c] transition-colors cursor-pointer"
               >
                 <span>{faq.q}</span>
                 <ChevronDown
-                  className={`w-4 h-4 text-slate-400 shrink-0 transition-transform duration-200 ${
+                  aria-hidden="true"
+                  className={`w-4 h-4 text-slate-500 shrink-0 transition-transform duration-200 ${
                     isOpen ? 'rotate-180 text-[#ff5722]' : ''
                   }`}
                 />
               </button>
 
               {isOpen && (
-                <div className="px-4 pb-4 pt-1 text-xs text-slate-600 leading-relaxed font-sans border-t border-[#e5e4df]">
+                <div
+                  id={panelId}
+                  className="px-4 pb-4 pt-2 text-xs text-slate-600 leading-relaxed font-sans border-t border-[#e5e4df]"
+                >
                   {faq.a}
                 </div>
               )}

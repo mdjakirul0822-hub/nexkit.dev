@@ -8,11 +8,24 @@ import { TOP_10_MODELS_DATA, FEATURED_MATCHUPS } from '@/data/aiModels';
 import { Award, Zap, ArrowRight, DollarSign, ExternalLink, BarChart3, ArrowLeft } from 'lucide-react';
 
 export const metadata: Metadata = {
-  title: 'Top 10 AI Models Head-to-Head Comparison Hub | NexKit.dev',
+  title: 'Top 10 AI Models Head-to-Head Comparison Hub',
   description:
     'Compare the World Top 10 Ranked AI Models side-by-side: Claude Opus 5.5, Gemini 4 Argon, GPT-6 Astra, DeepSeek V4.1 Flash, and more. Benchmark scores, token pricing, and architectural verdicts.',
   alternates: {
     canonical: 'https://nexkit.dev/compare',
+  },
+  openGraph: {
+    title: 'Top 10 AI Models Head-to-Head Comparison Hub — NexKit.dev',
+    description:
+      'Side-by-side Arena Elo, token pricing, context windows, and cascade routing benchmarks for the World Top 10 AI Models.',
+    url: 'https://nexkit.dev/compare',
+    siteName: 'NexKit',
+  },
+  twitter: {
+    card: 'summary_large_image',
+    title: 'Top 10 AI Models Comparison Hub — NexKit.dev',
+    description:
+      'Side-by-side Arena Elo, token pricing, and architectural verdicts across the World Top 10 AI Models.',
   },
   keywords: [
     'ai comparison',
@@ -64,7 +77,7 @@ export default function CompareHubPage() {
       />
       <AutonixNavbar />
 
-      <main className="flex-1 max-w-[1360px] w-full mx-auto px-4 sm:px-6 lg:px-8 py-10 sm:py-14 space-y-12">
+      <main id="main-content" className="flex-1 max-w-[1360px] w-full mx-auto px-4 sm:px-6 lg:px-8 py-10 sm:py-14 space-y-12">
         {/* Breadcrumb */}
         <div className="flex items-center justify-between">
           <Link

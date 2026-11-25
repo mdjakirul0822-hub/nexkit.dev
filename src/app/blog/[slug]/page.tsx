@@ -21,11 +21,11 @@ export async function generateMetadata({
   const post = BLOG_POSTS.find((p) => p.slug === slug);
 
   if (!post) {
-    return { title: 'Article Not Found — NexKit Blog' };
+    return { title: 'Article Not Found' };
   }
 
   return {
-    title: `${post.title} — NexKit Blog`,
+    title: post.title,
     description: post.summary,
     alternates: {
       canonical: `https://nexkit.dev/blog/${slug}`,
@@ -121,7 +121,7 @@ export default async function BlogPostPage({
       />
       <AutonixNavbar />
 
-      <main className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 py-10 sm:py-14 space-y-10">
+      <main id="main-content" className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 py-10 sm:py-14 space-y-10">
         {/* Back Link */}
         <div>
           <Link

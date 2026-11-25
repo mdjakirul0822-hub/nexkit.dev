@@ -22,14 +22,14 @@ export async function generateMetadata({
   const matchup = getMatchupBySlug(slug);
 
   if (!matchup) {
-    return { title: 'Matchup Not Found — NexKit' };
+    return { title: 'Matchup Not Found' };
   }
 
   const modelA = getModelById(matchup.modelAId);
   const modelB = getModelById(matchup.modelBId);
 
   return {
-    title: `${matchup.title} — Comprehensive AI Benchmark & Pricing Audit | NexKit.dev`,
+    title: `${matchup.title} — AI Benchmark & Pricing Audit`,
     description: `${matchup.tagline} Compare ${modelA?.name} vs ${modelB?.name} on Arena Elo, coding benchmarks, output velocity, and token economics.`,
     keywords: [
       matchup.slug.replace(/-/g, ' '),
@@ -120,7 +120,7 @@ export default async function CompareSlugPage({
       />
       <AutonixNavbar />
 
-      <main className="flex-1 max-w-[1360px] w-full mx-auto px-4 sm:px-6 lg:px-8 py-10 sm:py-14 space-y-8">
+      <main id="main-content" className="flex-1 max-w-[1360px] w-full mx-auto px-4 sm:px-6 lg:px-8 py-10 sm:py-14 space-y-8">
         {/* Breadcrumbs */}
         <div className="flex items-center gap-2 text-xs font-mono text-slate-500">
           <Link href="/" className="hover:text-black transition-colors">

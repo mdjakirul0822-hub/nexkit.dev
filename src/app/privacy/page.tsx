@@ -14,7 +14,7 @@ import {
 } from 'lucide-react';
 
 export const metadata: Metadata = {
-  title: 'Privacy Policy — 100% Client-Side Guarantee | NexKit',
+  title: 'Privacy Policy — 100% Client-Side Guarantee',
   description:
     'Our ironclad commitment to developer privacy: Zero server telemetry, zero storage, zero cookies. All tools execute 100% in your browser.',
   alternates: {
@@ -89,7 +89,7 @@ export default function PrivacyPage() {
       />
       <AutonixNavbar />
 
-      <main className="max-w-[1360px] mx-auto px-4 sm:px-6 lg:px-8 py-10 sm:py-14 space-y-10">
+      <main id="main-content" className="max-w-[1360px] mx-auto px-4 sm:px-6 lg:px-8 py-10 sm:py-14 space-y-10">
         {/* Breadcrumb */}
         <div className="flex items-center justify-between">
           <Link

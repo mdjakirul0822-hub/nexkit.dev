@@ -39,13 +39,46 @@
   --accent-secondary: #ff007f;
 }
 
+html {
+  scroll-behavior: smooth;
+}
+
 body {
   background-color: #f4f3f0;
   color: #111827;
-  font-family: system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, sans-serif;
+  font-family: var(--font-geist-sans), system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
   overflow-x: hidden;
   min-height: 100vh;
-  transition: background-color 0.3s ease, color 0.3s ease;
+}
+
+code,
+pre,
+kbd,
+.font-mono {
+  font-family: var(--font-geist-mono), ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+}
+
+/* Accessible high-contrast keyboard focus ring */
+a:focus-visible,
+button:focus-visible,
+select:focus-visible,
+summary:focus-visible {
+  outline: 2px solid #ff5722;
+  outline-offset: 2px;
+}
+
+/* Respect user OS motion preferences */
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
 }
 
 /* Custom scrollbars */
@@ -65,7 +98,7 @@ body {
   background: #94a3b8;
 }
 
-/* Autonix Luxury Porcelain Cards */
+/* Luxury Porcelain Cards */
 .autonix-card {
   background-color: #ffffff;
   border: 1px solid #e5e4df;
@@ -81,7 +114,6 @@ body {
   border-color: #d1d0c9;
 }
 
-/* Autonix Badge */
 .autonix-badge {
   display: inline-flex;
   align-items: center;
@@ -97,7 +129,6 @@ body {
   text-transform: uppercase;
 }
 
-/* Autonix Primary Black Pill Button with Orange Arrow */
 .autonix-btn-primary {
   display: inline-flex;
   align-items: center;
@@ -117,7 +148,6 @@ body {
   box-shadow: 0 6px 20px rgba(0, 0, 0, 0.18);
 }
 
-/* Autonix Secondary White Button */
 .autonix-btn-secondary {
   display: inline-flex;
   align-items: center;
@@ -137,7 +167,6 @@ body {
   border-color: #d1d5db;
 }
 
-/* Orange circular accent dot/arrow */
 .autonix-orange-circle {
   width: 1.625rem;
   height: 1.625rem;

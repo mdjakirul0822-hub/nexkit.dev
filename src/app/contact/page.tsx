@@ -3,7 +3,7 @@ import type { Metadata } from 'next';
 import ContactClient from './ContactClient';
 
 export const metadata: Metadata = {
-  title: 'Contact Engineering & Support — NexKit',
+  title: 'Contact Engineering & Support',
   description:
     'Get in touch with the NexKit engineering team and Nexvoro Studio for feature requests, bug reports, custom AI agent integrations, and enterprise support.',
   alternates: {

@@ -1,5 +1,6 @@
 import React from 'react';
 import type { Metadata } from 'next';
+import Image from 'next/image';
 import Link from 'next/link';
 import { AutonixNavbar } from '@/components/autonix/AutonixNavbar';
 import { AutonixFooter } from '@/components/autonix/AutonixFooter';
@@ -17,7 +18,7 @@ import {
 } from 'lucide-react';
 
 export const metadata: Metadata = {
-  title: 'About — NexKit Developer Workstation & Architecture',
+  title: 'About NexKit — Zero-Telemetry Developer Workstation',
   description:
     'Learn about NexKit: our 100% client-side privacy philosophy, zero-telemetry architecture, and mission to build the fastest micro-tools for modern developers.',
   alternates: {
@@ -96,7 +97,7 @@ export default function AboutPage() {
       />
       <AutonixNavbar />
 
-      <main className="max-w-[1360px] mx-auto px-4 sm:px-6 lg:px-8 py-10 sm:py-14 space-y-12">
+      <main id="main-content" className="max-w-[1360px] mx-auto px-4 sm:px-6 lg:px-8 py-10 sm:py-14 space-y-12">
         {/* Breadcrumb */}
         <div className="flex items-center justify-between">
           <Link
@@ -137,9 +138,12 @@ export default function AboutPage() {
               className="p-6 sm:p-8 rounded-3xl bg-white border border-[#e5e4df] shadow-xs hover:shadow-md hover:-translate-y-1 transition-all group space-y-4"
             >
               <div className="w-14 h-14 rounded-2xl bg-[#faf9f6] border border-[#e5e4df] p-2 flex items-center justify-center shadow-xs group-hover:scale-110 transition-transform">
-                <img
+                <Image
                   src={item.image3d}
                   alt={item.title}
+                  width={48}
+                  height={48}
+                  sizes="48px"
                   className="w-full h-full object-contain drop-shadow-sm"
                 />
               </div>

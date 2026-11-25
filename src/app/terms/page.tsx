@@ -7,7 +7,7 @@ import { NexvoroStudioBanner } from '@/components/autonix/NexvoroStudioBanner';
 import { Scale, ArrowLeft, ShieldCheck, CheckCircle2 } from 'lucide-react';
 
 export const metadata: Metadata = {
-  title: 'Terms of Service — NexKit',
+  title: 'Terms of Service',
   description:
     'Terms of Service for using NexKit.dev free developer micro-tools and workstation utilities.',
   alternates: {
@@ -82,7 +82,7 @@ export default function TermsPage() {
       />
       <AutonixNavbar />
 
-      <main className="max-w-[1360px] mx-auto px-4 sm:px-6 lg:px-8 py-10 sm:py-14 space-y-10">
+      <main id="main-content" className="max-w-[1360px] mx-auto px-4 sm:px-6 lg:px-8 py-10 sm:py-14 space-y-10">
         {/* Breadcrumb */}
         <div className="flex items-center justify-between">
           <Link

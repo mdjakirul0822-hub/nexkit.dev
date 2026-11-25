@@ -50,11 +50,11 @@ export async function generateMetadata({
   const tool = TOOLS.find((t) => t.id === slug);
 
   if (!tool) {
-    return { title: 'Tool Not Found — NexKit' };
+    return { title: 'Tool Not Found' };
   }
 
   return {
-    title: `${tool.name} — 100% Private Client-Side | NexKit.dev`,
+    title: `${tool.name} — Free 100% Client-Side Tool`,
     description: `${tool.description} Free, browser-side developer utility with zero telemetry and instant output.`,
     keywords: [...tool.keywords, 'developer tool', 'nexkit', 'client side', 'free tool', 'open source'],
     alternates: {
@@ -176,7 +176,7 @@ export default async function ToolPage({
             '@type': 'ListItem',
             position: 2,
             name: 'Tools',
-            item: 'https://nexkit.dev/#tools',
+            item: 'https://nexkit.dev/tools',
           },
           {
             '@type': 'ListItem',
@@ -227,18 +227,18 @@ export default async function ToolPage({
 
       <AutonixNavbar />
 
-      <main className="max-w-[1360px] mx-auto px-4 sm:px-6 lg:px-8 py-8 sm:py-12">
+      <main id="main-content" className="max-w-[1360px] mx-auto px-4 sm:px-6 lg:px-8 py-8 sm:py-12">
         {/* Back navigation & Quick breadcrumb */}
         <div className="mb-6 flex items-center justify-between">
           <Link
-            href="/#tools"
+            href="/tools"
             className="inline-flex items-center gap-2 text-xs font-mono font-semibold text-slate-600 hover:text-[#111827] px-3.5 py-2 rounded-full bg-white border border-[#e5e4df] shadow-xs hover:border-slate-300 transition-all"
           >
-            <ArrowLeft className="w-3.5 h-3.5" />
-            <span>← Back to All 26 Micro-Tools</span>
+            <ArrowLeft className="w-3.5 h-3.5" aria-hidden="true" />
+            <span>Back to All {TOOLS.length} Micro-Tools</span>
           </Link>
 
-          <span className="text-[11px] font-mono text-slate-400 uppercase tracking-wider hidden sm:inline">
+          <span className="text-[11px] font-mono text-slate-600 uppercase tracking-wider hidden sm:inline">
             Standalone Full-Page Mode
           </span>
         </div>

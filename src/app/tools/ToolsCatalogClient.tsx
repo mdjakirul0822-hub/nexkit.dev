@@ -17,6 +17,17 @@ export default function ToolsCatalogClient() {
   const [selectedCategory, setSelectedCategory] = useState<ToolCategory>('all');
   const [isCommandOpen, setIsCommandOpen] = useState(false);
 
+  // Hydrate initial search & category from URL (?q= & ?category=) without blocking static prerendering
+  useEffect(() => {
+    const params = new URLSearchParams(window.location.search);
+    const q = params.get('q');
+    const cat = params.get('category') as ToolCategory | null;
+    if (q) setSearchQuery(q);
+    if (cat && ['all', 'ai-schemas', 'security-code', 'css-design', 'web-devops'].includes(cat)) {
+      setSelectedCategory(cat);
+    }
+  }, []);
+
   useEffect(() => {
     const handleGlobalKey = (e: KeyboardEvent) => {
       if ((e.metaKey || e.ctrlKey) && e.key.toLowerCase() === 'k') {
@@ -36,13 +47,14 @@ export default function ToolsCatalogClient() {
     { id: 'web-devops', label: 'Web & DevOps', count: TOOLS.filter((t) => t.category === 'web-devops').length },
   ];
 
+  const q = searchQuery.trim().toLowerCase();
   const filteredTools = TOOLS.filter((tool) => {
     const matchesCategory = selectedCategory === 'all' || tool.category === selectedCategory;
     const matchesQuery =
-      searchQuery.trim() === '' ||
-      tool.name.toLowerCase().includes(searchQuery.toLowerCase()) ||
-      tool.description.toLowerCase().includes(searchQuery.toLowerCase()) ||
-      tool.keywords.some((k) => k.toLowerCase().includes(searchQuery.toLowerCase()));
+      q === '' ||
+      tool.name.toLowerCase().includes(q) ||
+      tool.description.toLowerCase().includes(q) ||
+      tool.keywords.some((k) => k.toLowerCase().includes(q));
     return matchesCategory && matchesQuery;
   });
 
@@ -50,16 +62,16 @@ export default function ToolsCatalogClient() {
     <div className="min-h-screen bg-[#f4f3f0] text-[#111827] selection:bg-[#ff5722]/20 selection:text-[#ff5722]">
       <AutonixNavbar onOpenCommand={() => setIsCommandOpen(true)} />
 
-      <main className="max-w-[1360px] mx-auto px-4 sm:px-6 lg:px-8 py-10 sm:py-14">
+      <main id="main-content" className="max-w-[1360px] mx-auto px-4 sm:px-6 lg:px-8 py-10 sm:py-14">
         {/* Header */}
         <div className="text-left mb-10 space-y-3">
           <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-[#ffedd5] text-[#c2410c] border border-[#fed7aa] text-xs font-mono font-semibold shadow-xs">
-            <Zap className="w-3.5 h-3.5 text-[#ea580c]" />
+            <Zap className="w-3.5 h-3.5 text-[#ea580c]" aria-hidden="true" />
             <span>Complete Developer Micro-Tool Suite • 100% Free</span>
           </div>
 
           <h1 className="text-3xl sm:text-4xl lg:text-5xl font-black text-[#111827] tracking-tight">
-            Explore All 26+ Autonomous Micro-Tools
+            Explore All {TOOLS.length} Autonomous Micro-Tools
           </h1>
 
           <p className="text-slate-600 text-sm sm:text-base max-w-2xl leading-relaxed">
@@ -68,20 +80,24 @@ export default function ToolsCatalogClient() {
 
           {/* Search & Filter Bar */}
           <div className="pt-4 flex flex-col sm:flex-row items-stretch sm:items-center gap-4 max-w-3xl">
-            <div className="relative flex-1 flex items-center rounded-full bg-white border border-[#e5e4df] px-4 py-2.5 shadow-xs focus-within:border-[#ff5722] focus-within:ring-2 focus-within:ring-[#ff5722]/10 transition-all">
-              <Search className="w-4 h-4 text-slate-400 shrink-0" />
+            <div className="relative flex-1 flex items-center rounded-full bg-white border border-[#e5e4df] px-4 py-2.5 shadow-xs focus-within:border-[#ff5722] focus-within:ring-2 focus-within:ring-[#ff5722]/15 transition-all">
+              <Search className="w-4 h-4 text-slate-500 shrink-0" aria-hidden="true" />
+              <label htmlFor="catalog-search-input" className="sr-only">
+                Search developer micro-tools
+              </label>
               <input
-                type="text"
+                id="catalog-search-input"
+                type="search"
                 value={searchQuery}
                 onChange={(e) => setSearchQuery(e.target.value)}
                 placeholder="Search tools by name, keyword, or payload..."
-                className="w-full bg-transparent px-3 text-xs sm:text-sm text-[#111827] placeholder-slate-400 focus:outline-none font-sans"
+                className="w-full bg-transparent px-3 text-xs sm:text-sm text-[#111827] placeholder-slate-500 focus:outline-none font-sans"
               />
               {searchQuery && (
                 <button
                   type="button"
                   onClick={() => setSearchQuery('')}
-                  className="px-2 text-xs text-slate-400 hover:text-black"
+                  className="px-2 text-xs font-semibold text-slate-600 hover:text-black cursor-pointer"
                 >
                   Clear
                 </button>
@@ -90,19 +106,21 @@ export default function ToolsCatalogClient() {
           </div>
 
           {/* Category Filter Pills */}
-          <div className="flex flex-wrap items-center gap-2 pt-2">
+          <div className="flex flex-wrap items-center gap-2 pt-2" role="group" aria-label="Filter tools by category">
             {categories.map((cat) => (
               <button
                 key={cat.id}
+                type="button"
+                aria-pressed={selectedCategory === cat.id}
                 onClick={() => setSelectedCategory(cat.id as ToolCategory)}
                 className={`px-4 py-2 rounded-full text-xs font-semibold transition-all flex items-center gap-1.5 cursor-pointer ${
                   selectedCategory === cat.id
                     ? 'bg-[#111827] text-white shadow-xs'
-                    : 'bg-white text-slate-600 hover:text-black border border-[#e5e4df]'
+                    : 'bg-white text-slate-700 hover:text-black border border-[#e5e4df]'
                 }`}
               >
                 <span>{cat.label}</span>
-                <span className="text-[10px] font-mono opacity-70">({cat.count})</span>
+                <span className="text-[10px] font-mono opacity-75">({cat.count})</span>
               </button>
             ))}
           </div>
@@ -128,24 +146,24 @@ export default function ToolsCatalogClient() {
                   )}
                 </div>
 
-                <h3 className="text-sm font-bold text-[#111827] group-hover:text-[#ff5722] transition-colors line-clamp-1">
+                <h2 className="text-sm font-bold text-[#111827] group-hover:text-[#c2410c] transition-colors line-clamp-1">
                   {tool.name}
-                </h3>
+                </h2>
 
-                <p className="text-xs text-slate-500 mt-1.5 leading-relaxed line-clamp-2">
+                <p className="text-xs text-slate-600 mt-1.5 leading-relaxed line-clamp-2">
                   {tool.description}
                 </p>
               </div>
 
               <div className="mt-5 pt-3 border-t border-slate-100 flex items-center justify-between text-xs">
-                <span className="text-[11px] font-mono text-slate-500 uppercase tracking-wider group-hover:text-[#ff5722] flex items-center gap-1 transition-colors">
+                <span className="text-[11px] font-mono text-slate-600 uppercase tracking-wider group-hover:text-[#c2410c] flex items-center gap-1 transition-colors">
                   Open tool
-                  <ArrowRight className="w-3 h-3 group-hover:translate-x-0.5 transition-transform" />
+                  <ArrowRight className="w-3 h-3 group-hover:translate-x-0.5 transition-transform" aria-hidden="true" />
                 </span>
 
-                <span className="inline-flex items-center gap-1 text-[11px] font-mono font-medium text-slate-400 group-hover:text-[#ff5722] transition-colors">
+                <span className="inline-flex items-center gap-1 text-[11px] font-mono font-medium text-slate-500 group-hover:text-[#c2410c] transition-colors">
                   <span>Full page</span>
-                  <ExternalLink className="w-3 h-3 text-slate-400 group-hover:text-[#ff5722]" />
+                  <ExternalLink className="w-3 h-3" aria-hidden="true" />
                 </span>
               </div>
             </Link>
@@ -153,14 +171,17 @@ export default function ToolsCatalogClient() {
         </div>
 
         {filteredTools.length === 0 && (
-          <div className="text-center py-16 bg-white rounded-3xl border border-[#e5e4df] p-8 shadow-xs">
-            <p className="text-slate-600 text-sm">No tools match your search &quot;{searchQuery}&quot;.</p>
+          <div className="text-center py-16 bg-white rounded-3xl border border-[#e5e4df] p-8 shadow-xs mb-12">
+            <p className="text-slate-700 text-sm font-medium">
+              No tools match your search &ldquo;{searchQuery}&rdquo;.
+            </p>
             <button
+              type="button"
               onClick={() => {
                 setSearchQuery('');
                 setSelectedCategory('all');
               }}
-              className="mt-4 px-4 py-2 rounded-full bg-[#111827] text-white text-xs font-semibold hover:bg-black transition-all"
+              className="mt-4 px-4 py-2 rounded-full bg-[#111827] text-white text-xs font-semibold hover:bg-black transition-all cursor-pointer"
             >
               Reset Filters
             </button>
@@ -170,22 +191,24 @@ export default function ToolsCatalogClient() {
         {/* Security / Privacy Bottom Bar */}
         <div className="p-4 rounded-2xl bg-white border border-[#e5e4df] flex flex-col sm:flex-row items-center justify-between gap-3 text-xs text-slate-600 shadow-xs mb-10">
           <div className="flex items-center gap-2">
-            <ShieldCheck className="w-4 h-4 text-emerald-600 shrink-0" />
-            <span>All 26+ tools execute client-side with zero tracking and zero cloud data leakage.</span>
+            <ShieldCheck className="w-4 h-4 text-emerald-600 shrink-0" aria-hidden="true" />
+            <span>
+              All {TOOLS.length} tools execute client-side with zero tracking and zero cloud data leakage.
+            </span>
           </div>
           <button
+            type="button"
             onClick={() => setIsCommandOpen(true)}
-            className="font-bold text-[#ff5722] hover:text-[#ea580c] flex items-center gap-1 shrink-0"
+            className="font-bold text-[#c2410c] hover:text-[#9a3412] flex items-center gap-1 shrink-0 cursor-pointer"
           >
             <span>Open Command Palette (⌘K)</span>
-            <ArrowRight className="w-3.5 h-3.5" />
+            <ArrowRight className="w-3.5 h-3.5" aria-hidden="true" />
           </button>
         </div>
       </main>
 
       <AutonixFooter />
 
-      {/* Command Palette */}
       <CommandPalette
         isOpen={isCommandOpen}
         onClose={() => setIsCommandOpen(false)}

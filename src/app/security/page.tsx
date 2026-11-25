@@ -1,5 +1,6 @@
 import React from 'react';
 import type { Metadata } from 'next';
+import Image from 'next/image';
 import Link from 'next/link';
 import { AutonixNavbar } from '@/components/autonix/AutonixNavbar';
 import { AutonixFooter } from '@/components/autonix/AutonixFooter';
@@ -22,7 +23,7 @@ import {
 } from 'lucide-react';
 
 export const metadata: Metadata = {
-  title: 'Security & Compliance Architecture — 100% Client-Side | NexKit',
+  title: 'Security & Compliance Architecture — 100% Client-Side',
   description:
     'Comprehensive enterprise security audit and compliance posture for NexKit: Zero-telemetry execution, local browser V8 sandbox, GDPR, HIPAA and SOC 2 alignment.',
   alternates: {
@@ -127,7 +128,7 @@ export default function SecurityPage() {
       />
       <AutonixNavbar />
 
-      <main className="max-w-[1360px] mx-auto px-4 sm:px-6 lg:px-8 py-10 sm:py-14 space-y-12">
+      <main id="main-content" className="max-w-[1360px] mx-auto px-4 sm:px-6 lg:px-8 py-10 sm:py-14 space-y-12">
         {/* Breadcrumb / Back */}
         <div className="flex items-center justify-between">
           <Link
@@ -162,9 +163,13 @@ export default function SecurityPage() {
           </div>
 
           <div className="w-32 h-32 md:w-40 md:h-40 shrink-0 mx-auto md:mx-0 p-3 rounded-3xl bg-[#faf9f6] border border-[#e5e4df] flex items-center justify-center shadow-xs">
-            <img
+            <Image
               src="/assets/3d/security-shield.png"
-              alt="Security Shield"
+              alt="NexKit Zero-Trust Security Shield"
+              width={144}
+              height={144}
+              priority
+              sizes="(max-width: 768px) 128px, 144px"
               className="w-full h-full object-contain drop-shadow-md"
             />
           </div>
