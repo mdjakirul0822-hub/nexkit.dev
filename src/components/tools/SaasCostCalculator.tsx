@@ -22,17 +22,20 @@ export function SaasCostCalculator() {
   // Load URL state params on mount if present
   useEffect(() => {
     if (typeof window === 'undefined') return;
-    try {
-      const params = new URLSearchParams(window.location.search);
-      const u = params.get('users');
-      const p = params.get('price');
-      const t = params.get('tokens');
-      const ai = params.get('aiRate');
-      if (u && !isNaN(Number(u))) setCustomerCount(Math.max(1, Number(u)));
-      if (p && !isNaN(Number(p))) setSubscriptionPrice(Math.max(1, Number(p)));
-      if (t && !isNaN(Number(t))) setTokensPerUser(Math.max(1, Number(t)));
-      if (ai && !isNaN(Number(ai))) setAiCostPerMillion(Math.max(0.01, Number(ai)));
-    } catch (_) {}
+    const raf = window.requestAnimationFrame(() => {
+      try {
+        const params = new URLSearchParams(window.location.search);
+        const u = params.get('users');
+        const p = params.get('price');
+        const t = params.get('tokens');
+        const ai = params.get('aiRate');
+        if (u && !isNaN(Number(u))) setCustomerCount(Math.max(1, Number(u)));
+        if (p && !isNaN(Number(p))) setSubscriptionPrice(Math.max(1, Number(p)));
+        if (t && !isNaN(Number(t))) setTokensPerUser(Math.max(1, Number(t)));
+        if (ai && !isNaN(Number(ai))) setAiCostPerMillion(Math.max(0.01, Number(ai)));
+      } catch {}
+    });
+    return () => window.cancelAnimationFrame(raf);
   }, []);
 
   const handleShareLink = () => {

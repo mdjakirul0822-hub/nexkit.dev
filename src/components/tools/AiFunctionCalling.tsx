@@ -57,14 +57,14 @@ export function AiFunctionCalling() {
     setParams(params.filter((p) => p.id !== id));
   };
 
-  const updateParam = (id: string, field: keyof ToolParam, value: any) => {
+  const updateParam = <K extends keyof ToolParam>(id: string, field: K, value: ToolParam[K]) => {
     setParams(
       params.map((p) => (p.id === id ? { ...p, [field]: value } : p))
     );
   };
 
   // Build JSON Schema properties
-  const propertiesObj: Record<string, any> = {};
+  const propertiesObj: Record<string, { type: string; description: string }> = {};
   const requiredArr: string[] = [];
 
   params.forEach((p) => {
@@ -156,15 +156,18 @@ export function AiFunctionCalling() {
           <Bot className="w-4 h-4 text-violet-400" />
           <span className="text-xs text-slate-300 font-medium">Model Standard:</span>
           <div className="flex items-center gap-1 bg-slate-950 p-1 rounded-lg border border-white/5">
-            {[
-              { id: 'claude', label: 'Claude Opus 5.5' },
-              { id: 'gemini', label: 'Gemini 4 Argon' },
-              { id: 'openai', label: 'GPT-6 Astra' },
-              { id: 'deepseek', label: 'DeepSeek V4.1' },
-            ].map((p) => (
+            {(
+              [
+                { id: 'claude', label: 'Claude Opus 5.5' },
+                { id: 'gemini', label: 'Gemini 4 Argon' },
+                { id: 'openai', label: 'GPT-6 Astra' },
+                { id: 'deepseek', label: 'DeepSeek V4.1' },
+              ] as const
+            ).map((p) => (
               <button
                 key={p.id}
-                onClick={() => setProvider(p.id as any)}
+                type="button"
+                onClick={() => setProvider(p.id)}
                 className={`px-2.5 py-1 rounded text-xs font-mono transition-all cursor-pointer ${
                   provider === p.id
                     ? 'bg-violet-500/20 text-violet-300 border border-violet-500/40 font-semibold'
@@ -241,7 +244,9 @@ export function AiFunctionCalling() {
                     />
                     <select
                       value={param.type}
-                      onChange={(e) => updateParam(param.id, 'type', e.target.value)}
+                      onChange={(e) =>
+                        updateParam(param.id, 'type', e.target.value as ToolParam['type'])
+                      }
                       className="px-2 py-1 bg-slate-900 border border-white/10 rounded text-slate-300 text-xs font-mono"
                     >
                       <option value="string">string</option>

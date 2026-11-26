@@ -17,19 +17,22 @@ export function AgentRouterStudio() {
   // Load URL state params on mount
   useEffect(() => {
     if (typeof window === 'undefined') return;
-    try {
-      const p = new URLSearchParams(window.location.search);
-      const t1 = p.get('t1');
-      const t2 = p.get('t2');
-      const t3 = p.get('t3');
-      const traffic = p.get('traffic');
-      const tasks = p.get('tasks');
-      if (t1 && TOP_10_MODELS_DATA.some(m => m.id === t1)) setTier1Model(t1);
-      if (t2 && TOP_10_MODELS_DATA.some(m => m.id === t2)) setTier2Model(t2);
-      if (t3 && TOP_10_MODELS_DATA.some(m => m.id === t3)) setTier3Model(t3);
-      if (traffic && !isNaN(Number(traffic))) setTier1TrafficPercent(Number(traffic));
-      if (tasks && !isNaN(Number(tasks))) setTotalMonthlyTasks(Number(tasks));
-    } catch (_) {}
+    const raf = window.requestAnimationFrame(() => {
+      try {
+        const p = new URLSearchParams(window.location.search);
+        const t1 = p.get('t1');
+        const t2 = p.get('t2');
+        const t3 = p.get('t3');
+        const traffic = p.get('traffic');
+        const tasks = p.get('tasks');
+        if (t1 && TOP_10_MODELS_DATA.some((m) => m.id === t1)) setTier1Model(t1);
+        if (t2 && TOP_10_MODELS_DATA.some((m) => m.id === t2)) setTier2Model(t2);
+        if (t3 && TOP_10_MODELS_DATA.some((m) => m.id === t3)) setTier3Model(t3);
+        if (traffic && !isNaN(Number(traffic))) setTier1TrafficPercent(Number(traffic));
+        if (tasks && !isNaN(Number(tasks))) setTotalMonthlyTasks(Number(tasks));
+      } catch {}
+    });
+    return () => window.cancelAnimationFrame(raf);
   }, []);
 
   const handleShareLink = () => {

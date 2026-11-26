@@ -28,17 +28,20 @@ export default function ContactClient() {
   const [copiedAddress, setCopiedAddress] = useState<string | null>(null);
 
   useEffect(() => {
-    const params = new URLSearchParams(window.location.search);
-    const cat = params.get('category');
-    const subject = params.get('subject');
-    if (cat && ['general', 'agency', 'security', 'careers', 'partnership'].includes(cat)) {
-      setCategory(cat);
-    } else if (subject?.toLowerCase().includes('security')) {
-      setCategory('security');
-    }
-    if (subject) {
-      setMessage(`[${subject}]\n\n`);
-    }
+    const raf = window.requestAnimationFrame(() => {
+      const params = new URLSearchParams(window.location.search);
+      const cat = params.get('category');
+      const subject = params.get('subject');
+      if (cat && ['general', 'agency', 'security', 'careers', 'partnership'].includes(cat)) {
+        setCategory(cat);
+      } else if (subject?.toLowerCase().includes('security')) {
+        setCategory('security');
+      }
+      if (subject) {
+        setMessage(`[${subject}]\n\n`);
+      }
+    });
+    return () => window.cancelAnimationFrame(raf);
   }, []);
 
   const handleSubmit = (e: React.FormEvent) => {

@@ -373,7 +373,9 @@ export function MultiAiPlayground() {
   ]);
   const [prompt, setPrompt] = useState(BENCHMARK_SCENARIOS[0].prompt);
   const [isRunning, setIsRunning] = useState(false);
-  const [responses, setResponses] = useState<Record<string, string>>({});
+  const [responses, setResponses] = useState<Record<string, string>>(
+    () => BENCHMARK_SCENARIOS[0].responses
+  );
   const [streamingModel, setStreamingModel] = useState<string | null>(null);
   const [activeTab, setActiveTab] = useState<'arena' | 'byok'>('arena');
   const [copiedModel, setCopiedModel] = useState<string | null>(null);
@@ -388,13 +390,13 @@ export function MultiAiPlayground() {
 
   useEffect(() => {
     if (typeof window === 'undefined') return;
-    try {
-      const stored = localStorage.getItem('nexkit_byok_keys');
-      if (stored) setApiKeys(JSON.parse(stored));
-    } catch (_) {}
-
-    // Initialize with default preset response
-    setResponses(BENCHMARK_SCENARIOS[0].responses);
+    const raf = window.requestAnimationFrame(() => {
+      try {
+        const stored = localStorage.getItem('nexkit_byok_keys');
+        if (stored) setApiKeys(JSON.parse(stored));
+      } catch {}
+    });
+    return () => window.cancelAnimationFrame(raf);
   }, []);
 
   const saveKeys = (newKeys: typeof apiKeys) => {

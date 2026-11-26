@@ -1,6 +1,6 @@
 "use client";
 
-import React, { useState, useEffect } from 'react';
+import React, { useState, useMemo } from 'react';
 import { ShieldAlert, ShieldCheck, AlertOctagon, AlertTriangle, Info, Copy, Check, RefreshCw, Lock, Sparkles, Wrench } from 'lucide-react';
 
 interface ExposureFinding {
@@ -33,11 +33,11 @@ Authorization: Bearer sk-proj-982173abcdef1234567890abcdef1234567890
 
 export function PrivacyDataExposureChecker() {
   const [inputText, setInputText] = useState(SAMPLE_EXPOSURE_INPUT);
-  const [findings, setFindings] = useState<ExposureFinding[]>([]);
   const [filter, setFilter] = useState<'all' | 'critical' | 'high'>('all');
   const [copied, setCopied] = useState(false);
 
-  const scanForExposures = (text: string) => {
+  const findings = useMemo(() => {
+    const text = inputText;
     const list: ExposureFinding[] = [];
 
     // 1. Stripe Live Secret Keys (Critical)
@@ -145,11 +145,7 @@ export function PrivacyDataExposureChecker() {
       });
     }
 
-    setFindings(list);
-  };
-
-  useEffect(() => {
-    scanForExposures(inputText);
+    return list;
   }, [inputText]);
 
   // Scoring logic (100 - penalties)

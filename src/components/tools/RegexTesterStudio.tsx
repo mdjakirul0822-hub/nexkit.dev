@@ -28,8 +28,8 @@ Also reached out to founder@indie.tech and team@domain.io.`);
       }
 
       return { matches: allMatches, error: null };
-    } catch (err: any) {
-      return { matches: [], error: err.message };
+    } catch (err: unknown) {
+      return { matches: [], error: err instanceof Error ? err.message : 'Invalid regular expression' };
     }
   }, [pattern, flags, testString]);
 

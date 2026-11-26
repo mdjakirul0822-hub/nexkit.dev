@@ -1,6 +1,6 @@
 "use client";
 
-import React, { useState, useEffect } from 'react';
+import React, { useState, useMemo } from 'react';
 import { AlertTriangle, CheckCircle2, AlertOctagon, Info, Copy, Check, RefreshCw, GitCompare } from 'lucide-react';
 
 const SAMPLE_OLD_SCHEMA = `{
@@ -43,20 +43,16 @@ interface DiffIssue {
 export function ApiBreakingChecker() {
   const [oldInput, setOldInput] = useState(SAMPLE_OLD_SCHEMA);
   const [newInput, setNewInput] = useState(SAMPLE_NEW_SCHEMA);
-  const [issues, setIssues] = useState<DiffIssue[]>([]);
   const [filter, setFilter] = useState<'all' | 'breaking' | 'safe'>('all');
-  const [error, setError] = useState<string | null>(null);
   const [copied, setCopied] = useState(false);
 
-  const compareSchemas = (oldStr: string, newStr: string) => {
+  const { issues, error } = useMemo(() => {
     try {
-      setError(null);
-      const oldObj = JSON.parse(oldStr);
-      const newObj = JSON.parse(newStr);
+      const oldObj: unknown = JSON.parse(oldInput);
+      const newObj: unknown = JSON.parse(newInput);
       const diffList: DiffIssue[] = [];
 
-      const walk = (oldVal: any, newVal: any, path: string) => {
-        // 1. If old is an object and new is not
+      const walk = (oldVal: unknown, newVal: unknown, path: string) => {
         if (typeof oldVal !== typeof newVal) {
           diffList.push({
             type: 'breaking',
@@ -67,7 +63,6 @@ export function ApiBreakingChecker() {
           return;
         }
 
-        // 2. Arrays
         if (Array.isArray(oldVal) && Array.isArray(newVal)) {
           if (oldVal.length > 0 && newVal.length > 0) {
             walk(oldVal[0], newVal[0], `${path}[]`);
@@ -75,15 +70,15 @@ export function ApiBreakingChecker() {
           return;
         }
 
-        // 3. Objects
         if (typeof oldVal === 'object' && oldVal !== null && typeof newVal === 'object' && newVal !== null) {
-          const oldKeys = Object.keys(oldVal);
-          const newKeys = Object.keys(newVal);
+          const oldRec = oldVal as Record<string, unknown>;
+          const newRec = newVal as Record<string, unknown>;
+          const oldKeys = Object.keys(oldRec);
+          const newKeys = Object.keys(newRec);
 
-          // Check for removed fields in new (BREAKING)
           oldKeys.forEach((key) => {
             const currentPath = path ? `${path}.${key}` : key;
-            if (!(key in newVal)) {
+            if (!(key in newRec)) {
               diffList.push({
                 type: 'breaking',
                 path: currentPath,
@@ -91,15 +86,13 @@ export function ApiBreakingChecker() {
                 detail: `Field "${key}" was removed. Client apps expecting this key will throw undefined errors.`,
               });
             } else {
-              // Both have the key -> compare recursively
-              walk(oldVal[key], newVal[key], currentPath);
+              walk(oldRec[key], newRec[key], currentPath);
             }
           });
 
-          // Check for added fields in new (SAFE or WARNING)
           newKeys.forEach((key) => {
             const currentPath = path ? `${path}.${key}` : key;
-            if (!(key in oldVal)) {
+            if (!(key in oldRec)) {
               diffList.push({
                 type: 'safe',
                 path: currentPath,
@@ -112,15 +105,13 @@ export function ApiBreakingChecker() {
       };
 
       walk(oldObj, newObj, '');
-      setIssues(diffList);
-    } catch (err: any) {
-      setError(err.message || 'Invalid JSON syntax in one of the inputs');
-      setIssues([]);
+      return { issues: diffList, error: null as string | null };
+    } catch (err: unknown) {
+      return {
+        issues: [] as DiffIssue[],
+        error: err instanceof Error ? err.message : 'Invalid JSON syntax in one of the inputs',
+      };
     }
-  };
-
-  useEffect(() => {
-    compareSchemas(oldInput, newInput);
   }, [oldInput, newInput]);
 
   const breakingCount = issues.filter((i) => i.type === 'breaking').length;

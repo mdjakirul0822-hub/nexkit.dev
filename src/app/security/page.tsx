@@ -10,16 +10,10 @@ import {
   Lock,
   EyeOff,
   Server,
-  HardDrive,
-  CheckCircle2,
   ArrowLeft,
-  FileCheck,
   Cpu,
   Terminal,
-  AlertTriangle,
   Mail,
-  Zap,
-  Globe2,
 } from 'lucide-react';
 
 export const metadata: Metadata = {

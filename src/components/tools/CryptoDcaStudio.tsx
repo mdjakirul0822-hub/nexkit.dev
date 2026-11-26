@@ -14,19 +14,22 @@ export function CryptoDcaStudio() {
   // Load URL state params on mount if present
   useEffect(() => {
     if (typeof window === 'undefined') return;
-    try {
-      const params = new URLSearchParams(window.location.search);
-      const init = params.get('init');
-      const dca = params.get('dca');
-      const mos = params.get('months');
-      const apr = params.get('apr');
-      const tax = params.get('tax');
-      if (init && !isNaN(Number(init))) setInitialInvestment(Math.max(0, Number(init)));
-      if (dca && !isNaN(Number(dca))) setMonthlyDca(Math.max(5, Number(dca)));
-      if (mos && !isNaN(Number(mos))) setDurationMonths(Math.max(1, Number(mos)));
-      if (apr && !isNaN(Number(apr))) setExpectedAnnualReturn(Number(apr));
-      if (tax && !isNaN(Number(tax))) setTaxRate(Number(tax));
-    } catch (_) {}
+    const raf = window.requestAnimationFrame(() => {
+      try {
+        const params = new URLSearchParams(window.location.search);
+        const init = params.get('init');
+        const dca = params.get('dca');
+        const mos = params.get('months');
+        const apr = params.get('apr');
+        const tax = params.get('tax');
+        if (init && !isNaN(Number(init))) setInitialInvestment(Math.max(0, Number(init)));
+        if (dca && !isNaN(Number(dca))) setMonthlyDca(Math.max(5, Number(dca)));
+        if (mos && !isNaN(Number(mos))) setDurationMonths(Math.max(1, Number(mos)));
+        if (apr && !isNaN(Number(apr))) setExpectedAnnualReturn(Number(apr));
+        if (tax && !isNaN(Number(tax))) setTaxRate(Number(tax));
+      } catch {}
+    });
+    return () => window.cancelAnimationFrame(raf);
   }, []);
 
   const handleShareLink = () => {

@@ -27,9 +27,8 @@ export function CommandPalette({ isOpen, onClose, onSelectTool }: CommandPalette
     );
   }, [query]);
 
-  useEffect(() => {
-    setActiveIndex(0);
-  }, [query, isOpen]);
+  const safeActiveIndex =
+    filtered.length > 0 ? Math.min(activeIndex, filtered.length - 1) : 0;
 
   useEffect(() => {
     if (!isOpen) return;
@@ -45,15 +44,15 @@ export function CommandPalette({ isOpen, onClose, onSelectTool }: CommandPalette
         setActiveIndex((prev) =>
           filtered.length > 0 ? (prev - 1 + filtered.length) % filtered.length : 0
         );
-      } else if (e.key === 'Enter' && filtered[activeIndex]) {
+      } else if (e.key === 'Enter' && filtered[safeActiveIndex]) {
         e.preventDefault();
-        onSelectTool(filtered[activeIndex]);
+        onSelectTool(filtered[safeActiveIndex]);
         onClose();
       }
     };
     window.addEventListener('keydown', handleKeyDown);
     return () => window.removeEventListener('keydown', handleKeyDown);
-  }, [isOpen, onClose, onSelectTool, filtered, activeIndex]);
+  }, [isOpen, onClose, onSelectTool, filtered, safeActiveIndex]);
 
   if (!isOpen) return null;
 
@@ -79,7 +78,10 @@ export function CommandPalette({ isOpen, onClose, onSelectTool }: CommandPalette
             id="command-palette-input"
             type="search"
             value={query}
-            onChange={(e) => setQuery(e.target.value)}
+            onChange={(e) => {
+              setQuery(e.target.value);
+              setActiveIndex(0);
+            }}
             placeholder="Search 26 micro-tools, schemas, AI routers..."
             className="w-full bg-transparent text-sm text-[#111827] placeholder-slate-500 focus:outline-none"
             autoFocus
@@ -102,7 +104,7 @@ export function CommandPalette({ isOpen, onClose, onSelectTool }: CommandPalette
             </div>
           ) : (
             filtered.map((tool, idx) => {
-              const isSelected = idx === activeIndex;
+              const isSelected = idx === safeActiveIndex;
               return (
                 <button
                   key={tool.id}

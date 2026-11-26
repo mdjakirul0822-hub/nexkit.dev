@@ -19,13 +19,16 @@ export default function ToolsCatalogClient() {
 
   // Hydrate initial search & category from URL (?q= & ?category=) without blocking static prerendering
   useEffect(() => {
-    const params = new URLSearchParams(window.location.search);
-    const q = params.get('q');
-    const cat = params.get('category') as ToolCategory | null;
-    if (q) setSearchQuery(q);
-    if (cat && ['all', 'ai-schemas', 'security-code', 'css-design', 'web-devops'].includes(cat)) {
-      setSelectedCategory(cat);
-    }
+    const raf = window.requestAnimationFrame(() => {
+      const params = new URLSearchParams(window.location.search);
+      const qParam = params.get('q');
+      const cat = params.get('category') as ToolCategory | null;
+      if (qParam) setSearchQuery(qParam);
+      if (cat && ['all', 'ai-schemas', 'security-code', 'css-design', 'web-devops'].includes(cat)) {
+        setSelectedCategory(cat);
+      }
+    });
+    return () => window.cancelAnimationFrame(raf);
   }, []);
 
   useEffect(() => {

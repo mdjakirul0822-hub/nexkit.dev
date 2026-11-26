@@ -34,7 +34,7 @@ export function ContractInvoiceStudio() {
     setItems(items.filter((item) => item.id !== id));
   };
 
-  const updateItem = (id: string, field: keyof LineItem, value: any) => {
+  const updateItem = <K extends keyof LineItem>(id: string, field: K, value: LineItem[K]) => {
     setItems(items.map((item) => (item.id === id ? { ...item, [field]: value } : item)));
   };
 

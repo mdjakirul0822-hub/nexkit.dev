@@ -7,14 +7,9 @@ import { AutonixFooter } from '@/components/autonix/AutonixFooter';
 import { NexvoroStudioBanner } from '@/components/autonix/NexvoroStudioBanner';
 import {
   Zap,
-  ShieldCheck,
-  Cpu,
   Code2,
-  Lock,
   ArrowRight,
-  Sparkles,
   ArrowLeft,
-  CheckCircle2,
 } from 'lucide-react';
 
 export const metadata: Metadata = {

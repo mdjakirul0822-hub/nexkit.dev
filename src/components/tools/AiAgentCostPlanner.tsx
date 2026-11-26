@@ -175,21 +175,24 @@ export function AiAgentCostPlanner() {
   // Load URL state params on mount if present
   useEffect(() => {
     if (typeof window === 'undefined') return;
-    try {
-      const params = new URLSearchParams(window.location.search);
-      const r = params.get('runs');
-      const c = params.get('calls');
-      const it = params.get('inTok');
-      const ot = params.get('outTok');
-      const ch = params.get('cache');
-      const rt = params.get('retry');
-      if (r && !isNaN(Number(r))) setDailyAgentRuns(Math.max(10, Number(r)));
-      if (c && !isNaN(Number(c))) setToolCallsPerRun(Math.max(1, Number(c)));
-      if (it && !isNaN(Number(it))) setInputTokensPerCall(Math.max(100, Number(it)));
-      if (ot && !isNaN(Number(ot))) setOutputTokensPerCall(Math.max(50, Number(ot)));
-      if (ch && !isNaN(Number(ch))) setCacheHitRate(Math.min(99, Math.max(0, Number(ch))));
-      if (rt && !isNaN(Number(rt))) setRetryRate(Math.min(50, Math.max(0, Number(rt))));
-    } catch (_) {}
+    const raf = window.requestAnimationFrame(() => {
+      try {
+        const params = new URLSearchParams(window.location.search);
+        const r = params.get('runs');
+        const c = params.get('calls');
+        const it = params.get('inTok');
+        const ot = params.get('outTok');
+        const ch = params.get('cache');
+        const rt = params.get('retry');
+        if (r && !isNaN(Number(r))) setDailyAgentRuns(Math.max(10, Number(r)));
+        if (c && !isNaN(Number(c))) setToolCallsPerRun(Math.max(1, Number(c)));
+        if (it && !isNaN(Number(it))) setInputTokensPerCall(Math.max(100, Number(it)));
+        if (ot && !isNaN(Number(ot))) setOutputTokensPerCall(Math.max(50, Number(ot)));
+        if (ch && !isNaN(Number(ch))) setCacheHitRate(Math.min(99, Math.max(0, Number(ch))));
+        if (rt && !isNaN(Number(rt))) setRetryRate(Math.min(50, Math.max(0, Number(rt))));
+      } catch {}
+    });
+    return () => window.cancelAnimationFrame(raf);
   }, []);
 
   const handleShareLink = () => {

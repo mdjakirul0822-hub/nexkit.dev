@@ -14,13 +14,14 @@ interface AutonixNavbarProps {
 export function AutonixNavbar({ onOpenCommand }: AutonixNavbarProps) {
   const pathname = usePathname();
   const router = useRouter();
-  const [mobileOpen, setMobileOpen] = useState(false);
+  const [mobileOpenPath, setMobileOpenPath] = useState<string | null>(null);
   const [internalCommandOpen, setInternalCommandOpen] = useState(false);
 
-  // Close mobile menu on route change
-  useEffect(() => {
-    setMobileOpen(false);
-  }, [pathname]);
+  const mobileOpen = mobileOpenPath !== null && mobileOpenPath === (pathname || '/');
+  const setMobileOpen = (next: boolean | ((prev: boolean) => boolean)) => {
+    const resolved = typeof next === 'function' ? next(mobileOpen) : next;
+    setMobileOpenPath(resolved ? pathname || '/' : null);
+  };
 
   // Global Cmd/Ctrl+K shortcut when parent page does not manage its own CommandPalette
   useEffect(() => {
@@ -30,7 +31,7 @@ export function AutonixNavbar({ onOpenCommand }: AutonixNavbarProps) {
         setInternalCommandOpen((prev) => !prev);
       }
       if (e.key === 'Escape' && mobileOpen) {
-        setMobileOpen(false);
+        setMobileOpenPath(null);
       }
     };
     window.addEventListener('keydown', handleKey);

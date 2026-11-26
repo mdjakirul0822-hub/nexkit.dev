@@ -4,7 +4,7 @@ import Link from 'next/link';
 import { AutonixNavbar } from '@/components/autonix/AutonixNavbar';
 import { AutonixFooter } from '@/components/autonix/AutonixFooter';
 import { NexvoroStudioBanner } from '@/components/autonix/NexvoroStudioBanner';
-import { Scale, ArrowLeft, ShieldCheck, CheckCircle2 } from 'lucide-react';
+import { Scale, ArrowLeft } from 'lucide-react';
 
 export const metadata: Metadata = {
   title: 'Terms of Service',

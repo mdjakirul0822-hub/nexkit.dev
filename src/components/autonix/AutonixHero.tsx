@@ -236,7 +236,7 @@ export function AutonixHero({ onOpenCommand, onExploreTools }: AutonixHeroProps)
               <span className="text-black font-serif text-xl" aria-hidden="true">N</span> Notion
             </span>
             <span className="text-base sm:text-lg font-black tracking-tight text-slate-700 hover:text-black transition-colors flex items-center gap-1.5">
-              <span className="text-indigo-600 font-bold" aria-hidden="true">///</span> Stripe
+              <span className="text-indigo-600 font-bold" aria-hidden="true">{'///'}</span> Stripe
             </span>
             <span className="text-base sm:text-lg font-black tracking-tight text-slate-700 hover:text-black transition-colors flex items-center gap-1.5">
               <span className="text-blue-600" aria-hidden="true">❖</span> Anthropic

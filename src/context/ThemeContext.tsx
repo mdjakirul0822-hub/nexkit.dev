@@ -55,13 +55,12 @@ export function ThemeProvider({ children }: { children: React.ReactNode }) {
 
   useEffect(() => {
     const saved = localStorage.getItem('nexkit_theme') as ColorTheme | null;
-    if (saved === 'neon') {
-      setThemeState('neon');
-      document.documentElement.setAttribute('data-theme', 'neon');
-    } else {
-      setThemeState('dark');
-      document.documentElement.setAttribute('data-theme', 'dark');
-    }
+    const resolved: ColorTheme = saved === 'neon' ? 'neon' : 'dark';
+    document.documentElement.setAttribute('data-theme', resolved);
+    const raf = window.requestAnimationFrame(() => {
+      setThemeState(resolved);
+    });
+    return () => window.cancelAnimationFrame(raf);
   }, []);
 
   const setTheme = (newTheme: ColorTheme) => {

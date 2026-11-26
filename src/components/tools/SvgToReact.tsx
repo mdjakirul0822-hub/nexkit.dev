@@ -1,6 +1,6 @@
 "use client";
 
-import React, { useState, useEffect } from 'react';
+import React, { useState, useMemo } from 'react';
 import { Copy, Check, Component, Sparkles } from 'lucide-react';
 
 const SAMPLE_SVG = `<svg width="24" height="24" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
@@ -12,14 +12,12 @@ const SAMPLE_SVG = `<svg width="24" height="24" viewBox="0 0 24 24" fill="none" 
 export function SvgToReact() {
   const [svgInput, setSvgInput] = useState(SAMPLE_SVG);
   const [componentName, setComponentName] = useState('CubeIcon');
-  const [reactOutput, setReactOutput] = useState('');
   const [copied, setCopied] = useState(false);
 
-  const convertSvg = (raw: string, name: string) => {
+  const reactOutput = useMemo(() => {
     try {
-      let clean = raw.trim();
+      let clean = svgInput.trim();
 
-      // Convert common kebab-case attributes to camelCase
       const replacements: Record<string, string> = {
         'stroke-width': 'strokeWidth',
         'stroke-linecap': 'strokeLinecap',
@@ -42,25 +40,19 @@ export function SvgToReact() {
         clean = clean.replace(regex, camel);
       });
 
-      // Inject {...props} into root <svg
       clean = clean.replace(/<svg\b([^>]*)>/, '<svg $1 {...props}>');
 
-      const template = `import React from 'react';
+      return `import React from 'react';
 
-export function ${name}(props: React.SVGProps<SVGSVGElement>) {
+export function ${componentName}(props: React.SVGProps<SVGSVGElement>) {
   return (
     ${clean.split('\n').map((l, i) => (i === 0 ? l : '    ' + l)).join('\n')}
   );
 }
 `;
-      setReactOutput(template);
-    } catch (_) {
-      setReactOutput('// Invalid SVG input');
+    } catch {
+      return '// Invalid SVG input';
     }
-  };
-
-  useEffect(() => {
-    convertSvg(svgInput, componentName);
   }, [svgInput, componentName]);
 
   const handleCopy = () => {

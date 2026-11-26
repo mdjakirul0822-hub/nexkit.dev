@@ -1,6 +1,6 @@
 "use client";
 
-import React, { useState, useEffect } from 'react';
+import React, { useState, useEffect, useMemo } from 'react';
 import { Copy, Check, Play, RefreshCw, FileCode, Shield, Download, Share2, Lock, ShieldCheck } from 'lucide-react';
 
 const SAMPLE_JSON = `{
@@ -23,48 +23,51 @@ export function JsonToTypeSafe() {
   const [jsonInput, setJsonInput] = useState(SAMPLE_JSON);
   const [rootName, setRootName] = useState('UserProfile');
   const [activeTab, setActiveTab] = useState<'typescript' | 'zod'>('typescript');
-  const [tsOutput, setTsOutput] = useState('');
-  const [zodOutput, setZodOutput] = useState('');
-  const [error, setError] = useState<string | null>(null);
   const [copied, setCopied] = useState(false);
   const [shared, setShared] = useState(false);
 
   // Check URL hash for shared payload on mount (Client-side only, zero server storage)
   useEffect(() => {
     if (typeof window !== 'undefined' && window.location.hash.startsWith('#data=')) {
-      try {
-        const encoded = window.location.hash.replace('#data=', '');
-        const decoded = decodeURIComponent(escape(atob(encoded)));
-        if (decoded) {
-          setJsonInput(decoded);
-        }
-      } catch (_) {}
+      const raf = window.requestAnimationFrame(() => {
+        try {
+          const encoded = window.location.hash.replace('#data=', '');
+          const decoded = decodeURIComponent(escape(atob(encoded)));
+          if (decoded) {
+            setJsonInput(decoded);
+          }
+        } catch {}
+      });
+      return () => window.cancelAnimationFrame(raf);
     }
   }, []);
 
-  const convertJson = (input: string, name: string) => {
-    try {
-      setError(null);
-      const parsed = JSON.parse(input);
+  const capitalize = (s: string) =>
+    s.charAt(0).toUpperCase() + s.slice(1).replace(/[^a-zA-Z0-9]/g, '');
 
-      // Generate TypeScript
+  const { tsOutput, zodOutput, error } = useMemo(() => {
+    try {
+      const parsed: unknown = JSON.parse(jsonInput);
+      const name = rootName || 'Root';
+
       const interfaces: string[] = [];
-      const generateTs = (obj: any, typeName: string): string => {
+      const generateTs = (obj: unknown, typeName: string): string => {
         if (Array.isArray(obj)) {
-          if (obj.length === 0) return 'any[]';
-          const itemType = typeof obj[0] === 'object' && obj[0] !== null ? `${typeName}Item` : typeof obj[0];
+          if (obj.length === 0) return 'unknown[]';
+          const itemType =
+            typeof obj[0] === 'object' && obj[0] !== null ? `${typeName}Item` : typeof obj[0];
           if (typeof obj[0] === 'object' && obj[0] !== null) {
             generateTs(obj[0], `${typeName}Item`);
           }
           return `${itemType}[]`;
         }
         if (typeof obj === 'object' && obj !== null) {
-          const lines = Object.entries(obj).map(([key, val]) => {
+          const lines = Object.entries(obj as Record<string, unknown>).map(([key, val]) => {
             const safeKey = /^[a-zA-Z_$][a-zA-Z0-9_$]*$/.test(key) ? key : `"${key}"`;
             if (val === null) return `  ${safeKey}: string | null;`;
             if (Array.isArray(val)) {
-              if (val.length === 0) return `  ${safeKey}: any[];`;
-              const first = val[0];
+              if (val.length === 0) return `  ${safeKey}: unknown[];`;
+              const first: unknown = val[0];
               if (typeof first === 'object' && first !== null) {
                 const nestedName = `${typeName}${capitalize(key)}Item`;
                 generateTs(first, nestedName);
@@ -86,14 +89,12 @@ export function JsonToTypeSafe() {
       };
 
       generateTs(parsed, name);
-      setTsOutput(interfaces.join('\n\n'));
 
-      // Generate Zod Schema
       const zodSchemas: string[] = [];
-      const generateZod = (obj: any, schemaName: string): string => {
+      const generateZod = (obj: unknown, schemaName: string): string => {
         if (Array.isArray(obj)) {
-          if (obj.length === 0) return 'z.array(z.any())';
-          const first = obj[0];
+          if (obj.length === 0) return 'z.array(z.unknown())';
+          const first: unknown = obj[0];
           if (typeof first === 'object' && first !== null) {
             const nestedName = `${schemaName}ItemSchema`;
             generateZod(first, nestedName);
@@ -102,12 +103,12 @@ export function JsonToTypeSafe() {
           return `z.array(z.${typeof first}())`;
         }
         if (typeof obj === 'object' && obj !== null) {
-          const lines = Object.entries(obj).map(([key, val]) => {
+          const lines = Object.entries(obj as Record<string, unknown>).map(([key, val]) => {
             const safeKey = /^[a-zA-Z_$][a-zA-Z0-9_$]*$/.test(key) ? key : `"${key}"`;
             if (val === null) return `  ${safeKey}: z.string().nullable(),`;
             if (Array.isArray(val)) {
-              if (val.length === 0) return `  ${safeKey}: z.array(z.any()),`;
-              const first = val[0];
+              if (val.length === 0) return `  ${safeKey}: z.array(z.unknown()),`;
+              const first: unknown = val[0];
               if (typeof first === 'object' && first !== null) {
                 const nestedName = `${schemaName}${capitalize(key)}ItemSchema`;
                 generateZod(first, nestedName);
@@ -132,20 +133,23 @@ export function JsonToTypeSafe() {
       };
 
       generateZod(parsed, `${name}Schema`);
-      const finalZod = `import { z } from "zod";\n\n` + 
-        zodSchemas.join('\n\n') + 
+      const finalZod =
+        `import { z } from "zod";\n\n` +
+        zodSchemas.join('\n\n') +
         `\n\nexport type ${name} = z.infer<typeof ${name}Schema>;`;
-      setZodOutput(finalZod);
 
-    } catch (err: any) {
-      setError(err.message || 'Invalid JSON syntax');
+      return {
+        tsOutput: interfaces.join('\n\n'),
+        zodOutput: finalZod,
+        error: null as string | null,
+      };
+    } catch (err: unknown) {
+      return {
+        tsOutput: '',
+        zodOutput: '',
+        error: err instanceof Error ? err.message : 'Invalid JSON syntax',
+      };
     }
-  };
-
-  const capitalize = (s: string) => s.charAt(0).toUpperCase() + s.slice(1).replace(/[^a-zA-Z0-9]/g, '');
-
-  useEffect(() => {
-    convertJson(jsonInput, rootName);
   }, [jsonInput, rootName]);
 
   const handleCopy = () => {

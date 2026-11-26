@@ -1,6 +1,7 @@
 "use client";
 
 import React from 'react';
+import Link from 'next/link';
 
 export default function GlobalError({
   reset,
@@ -30,12 +31,12 @@ export default function GlobalError({
             >
               Reload Workspace
             </button>
-            <a
+            <Link
               href="/"
               className="px-5 py-2.5 rounded-full bg-white border border-[#e5e4df] text-[#111827] text-xs font-semibold"
             >
               Go Home
-            </a>
+            </Link>
           </div>
         </div>
       </body>

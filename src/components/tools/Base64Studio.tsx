@@ -1,30 +1,27 @@
 "use client";
 
-import React, { useState } from 'react';
+import React, { useState, useMemo } from 'react';
 import { Copy, Check, RotateCcw, ArrowRightLeft, ShieldCheck } from 'lucide-react';
 
 export function Base64Studio() {
   const [mode, setMode] = useState<'encode' | 'decode'>('encode');
   const [input, setInput] = useState('Hello NexKit! Secure developer workstation.');
-  const [output, setOutput] = useState('');
   const [isCopied, setIsCopied] = useState(false);
-  const [error, setError] = useState<string | null>(null);
 
-  React.useEffect(() => {
+  const { output, error } = useMemo(() => {
     try {
-      setError(null);
       if (!input) {
-        setOutput('');
-        return;
+        return { output: '', error: null as string | null };
       }
       if (mode === 'encode') {
-        setOutput(btoa(unescape(encodeURIComponent(input))));
-      } else {
-        setOutput(decodeURIComponent(escape(atob(input))));
+        return { output: btoa(unescape(encodeURIComponent(input))), error: null as string | null };
       }
-    } catch (err: any) {
-      setError(mode === 'decode' ? 'Invalid Base64 string for decoding.' : 'Encoding error.');
-      setOutput('');
+      return { output: decodeURIComponent(escape(atob(input))), error: null as string | null };
+    } catch {
+      return {
+        output: '',
+        error: mode === 'decode' ? 'Invalid Base64 string for decoding.' : 'Encoding error.',
+      };
     }
   }, [input, mode]);
 

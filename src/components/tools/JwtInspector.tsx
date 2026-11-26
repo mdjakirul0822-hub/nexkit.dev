@@ -1,51 +1,51 @@
 "use client";
 
-import React, { useState, useEffect } from 'react';
+import React, { useState, useEffect, useMemo } from 'react';
 import { ShieldCheck, Copy, Check, Clock, AlertTriangle } from 'lucide-react';
 
 const SAMPLE_JWT = `eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJzdWIiOiJ1c3JfMTI4OTI4MSIsIm5hbWUiOiJBbGV4IFZlcmNlbCIsImVtYWlsIjoiYWxleEBuZXhraXQuZGV2Iiwicm9sZSI6ImFkbWluIiwicGxhbiI6InBybyIsImlhdCI6MTc2MDk1MjAwMCwiZXhwIjoxNzYxNTU2ODAwfQ.sJ_6G7Q179mZ7xY8w82XlQn007_demo_signature`;
 
 export function JwtInspector() {
   const [tokenInput, setTokenInput] = useState(SAMPLE_JWT);
-  const [header, setHeader] = useState<any>(null);
-  const [payload, setPayload] = useState<any>(null);
-  const [error, setError] = useState<string | null>(null);
-  const [expirationStatus, setExpirationStatus] = useState<{
-    isExpired: boolean;
-    timeLeft: string;
-    expDate: string;
-    iatDate: string;
-  } | null>(null);
   const [copied, setCopied] = useState(false);
+  const [referenceNowMs, setReferenceNowMs] = useState(1795651200000);
 
-  const decodeJwt = (jwt: string) => {
+  useEffect(() => {
+    const raf = window.requestAnimationFrame(() => {
+      setReferenceNowMs(Date.now());
+    });
+    return () => window.cancelAnimationFrame(raf);
+  }, []);
+
+  const { header, payload, error, expirationStatus } = useMemo(() => {
     try {
-      setError(null);
-      const clean = jwt.trim();
+      const clean = tokenInput.trim();
       const parts = clean.split('.');
       if (parts.length !== 3) {
         throw new Error('Invalid JWT format. Must contain exactly 3 dot-separated segments.');
       }
 
-      const decodeBase64Url = (str: string) => {
+      const decodeBase64Url = (str: string): Record<string, unknown> => {
         let base64 = str.replace(/-/g, '+').replace(/_/g, '/');
         while (base64.length % 4) {
           base64 += '=';
         }
-        return JSON.parse(decodeURIComponent(escape(atob(base64))));
+        return JSON.parse(decodeURIComponent(escape(atob(base64)))) as Record<string, unknown>;
       };
 
       const parsedHeader = decodeBase64Url(parts[0]);
       const parsedPayload = decodeBase64Url(parts[1]);
 
-      setHeader(parsedHeader);
-      setPayload(parsedPayload);
+      let expStatus: {
+        isExpired: boolean;
+        timeLeft: string;
+        expDate: string;
+        iatDate: string;
+      } | null = null;
 
-      // Check expiration
-      if (parsedPayload.exp) {
+      if (typeof parsedPayload.exp === 'number') {
         const expMs = parsedPayload.exp * 1000;
-        const nowMs = Date.now();
-        const diffMs = expMs - nowMs;
+        const diffMs = expMs - referenceNowMs;
         const isExpired = diffMs <= 0;
 
         let timeLeft = '';
@@ -61,26 +61,32 @@ export function JwtInspector() {
           timeLeft = days > 0 ? `${days}d ${hours % 24}h remaining` : `${hours}h ${minutes}m remaining`;
         }
 
-        setExpirationStatus({
+        expStatus = {
           isExpired,
           timeLeft,
           expDate: new Date(expMs).toLocaleString(),
-          iatDate: parsedPayload.iat ? new Date(parsedPayload.iat * 1000).toLocaleString() : 'N/A',
-        });
-      } else {
-        setExpirationStatus(null);
+          iatDate:
+            typeof parsedPayload.iat === 'number'
+              ? new Date(parsedPayload.iat * 1000).toLocaleString()
+              : 'N/A',
+        };
       }
-    } catch (err: any) {
-      setError(err.message || 'Malformed token');
-      setHeader(null);
-      setPayload(null);
-      setExpirationStatus(null);
-    }
-  };
 
-  useEffect(() => {
-    decodeJwt(tokenInput);
-  }, [tokenInput]);
+      return {
+        header: parsedHeader,
+        payload: parsedPayload,
+        error: null as string | null,
+        expirationStatus: expStatus,
+      };
+    } catch (err: unknown) {
+      return {
+        header: null,
+        payload: null,
+        error: err instanceof Error ? err.message : 'Malformed token',
+        expirationStatus: null,
+      };
+    }
+  }, [tokenInput, referenceNowMs]);
 
   const handleCopyPayload = () => {
     navigator.clipboard.writeText(JSON.stringify(payload, null, 2));

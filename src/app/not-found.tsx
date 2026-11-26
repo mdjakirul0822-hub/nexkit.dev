@@ -5,7 +5,7 @@ import { AutonixNavbar } from '@/components/autonix/AutonixNavbar';
 import { AutonixFooter } from '@/components/autonix/AutonixFooter';
 import { ToolIcon } from '@/components/ToolIcon';
 import { TOOLS } from '@/data/tools';
-import { ArrowLeft, ArrowRight, Compass, Home, Search, Sparkles } from 'lucide-react';
+import { ArrowRight, Compass, Home, Search, Sparkles } from 'lucide-react';
 
 export const metadata: Metadata = {
   title: 'Page Not Found (404)',

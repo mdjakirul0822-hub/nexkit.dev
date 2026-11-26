@@ -10,7 +10,6 @@ import {
   EyeOff,
   Server,
   ArrowLeft,
-  CheckCircle2,
 } from 'lucide-react';
 
 export const metadata: Metadata = {
